@@ -32,19 +32,19 @@ type Quote = {
 
 const QUOTES: Quote[] = [
   {
-    eyebrow: 'El futuro está aquí',
-    text: 'La IA puede detectar Alzheimer 7 años antes de que aparezcan los síntomas.',
-    attribution: 'Eric Topol · Scripps Research',
+    eyebrow: 'Qué es la obesidad',
+    text: 'Una enfermedad crónica, con tendencia a recaer.',
+    attribution: 'Organización Mundial de la Salud, 2025',
   },
   {
-    eyebrow: 'La velocidad del cambio',
-    text: 'En 5 años, la medicina dará un salto mayor que en cualquier década anterior.',
-    attribution: 'Avance de IA, genómica y wearables',
+    eyebrow: 'A cuántos afecta',
+    text: 'Más de la mitad de los adultos en España tiene sobrepeso u obesidad.',
+    attribution: 'AESAN, estudio ENE-COVID, 2020',
   },
   {
-    eyebrow: 'La evidencia numérica',
-    text: 'De 10 años a 24 horas. De 5.000 M€ a 1.500 €.',
-    attribution: 'Coste de secuenciar un genoma humano · 2003 → 2024',
+    eyebrow: 'Quién decide',
+    text: 'La tecnología prepara la visita. Las decisiones las toma tu médico.',
+    attribution: 'Cómo trabajamos en Diettissima',
   },
 ]
 

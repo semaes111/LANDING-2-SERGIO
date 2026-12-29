@@ -71,7 +71,7 @@ export default function Hero() {
    */
   const handleWhatsAppClick = () => {
     const text = encodeURIComponent(
-      'Hola, me interesa Centro NextHorizont Health y querría preguntar por una consulta.',
+      'Hola, me interesa Diettissima y querría preguntar por una consulta.',
     )
     const url = `https://wa.me/34640056272?text=${text}`
     window.open(url, '_blank', 'noopener,noreferrer')
@@ -82,7 +82,12 @@ export default function Hero() {
     const host = canvasHostRef.current
     if (!canvas || !host) return
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false })
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false })
+    } catch {
+      return // sin WebGL se queda el fondo negro
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     rendererRef.current = renderer
 
@@ -199,7 +204,7 @@ export default function Hero() {
               textTransform: 'uppercase',
             }}
           >
-            NEXTHORIZONT · Consultas & Reservas
+            DIETTISSIMA · Consultas & Reservas
           </p>
         </div>
       </div>

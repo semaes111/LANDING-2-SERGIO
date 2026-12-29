@@ -2,6 +2,7 @@ import { useEffect, useRef, useCallback } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { rooms, type Room } from '../data/rooms'
+import AvisoIA from '../components/AvisoIA'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -192,11 +193,8 @@ function RoomCard({
   setCanvasRef: (el: HTMLCanvasElement | null, index: number) => void
   onClick: () => void
 }) {
-  return (
-    <button
-      onClick={onClick}
-      className="work-item"
-      style={{
+  const estilo: React.CSSProperties = {
+        textDecoration: 'none',
         border: '1px solid #000000',
         backgroundColor: '#ffffff',
         padding: 0,
@@ -204,8 +202,9 @@ function RoomCard({
         textAlign: 'left',
         display: 'block',
         fontFamily: 'inherit',
-      }}
-    >
+      }
+  const contenido = (
+    <>
       <div
         style={{
           position: 'relative',
@@ -226,6 +225,7 @@ function RoomCard({
             display: 'block',
           }}
         />
+        <AvisoIA />
       </div>
       <div
         style={{
@@ -270,9 +270,22 @@ function RoomCard({
             whiteSpace: 'nowrap',
           }}
         >
-          Ver más →
+          {room.href ? 'Ver libros →' : room.pronto ? 'Próximamente →' : 'Ver más →'}
         </span>
       </div>
+    </>
+  )
+
+  if (room.href) {
+    return (
+      <a href={room.href} className="work-item" style={estilo}>
+        {contenido}
+      </a>
+    )
+  }
+  return (
+    <button onClick={onClick} className="work-item" style={estilo}>
+      {contenido}
     </button>
   )
 }

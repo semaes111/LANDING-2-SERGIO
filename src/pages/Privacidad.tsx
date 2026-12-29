@@ -6,28 +6,29 @@ export default function Privacidad() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>1. Responsable del tratamiento</h2>
         <p>
-          <strong>Responsable:</strong> NextHorizont AI SL
+          <strong>Responsable:</strong> NEXT HORIZONT AI, S.L.
           <br />
-          <strong>CIF:</strong> [pendiente de completar]
+          <strong>CIF:</strong> B22793418
           <br />
           <strong>Dirección:</strong> C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería), España
           <br />
-          <strong>Email DPO:</strong> dpo@nexthorizont.com
+          <strong>Email DPO:</strong> privacidad@diettissima.es
           <br />
-          <strong>Delegado de Protección de Datos (DPO):</strong> dpo@nexthorizont.com
+          <strong>Delegado de Protección de Datos (DPO):</strong> privacidad@diettissima.es
         </p>
       </section>
 
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>2. Datos que tratamos y finalidad</h2>
         <p style={{ marginBottom: '16px' }}>
-          Tratamos los datos personales que nos proporcionas directamente a través de formularios
-          de contacto, calculadora IMC, solicitud de consulta o suscripción a programas:
+          Tratamos los datos personales que nos das en el cuestionario clínico, al pedir consulta, por
+          correo o por WhatsApp y al contratar un programa. La calculadora de IMC no guarda ni envía lo
+          que escribes. Los datos son:
         </p>
         <ul style={{ listStyle: 'disc', paddingLeft: '24px', marginBottom: '16px' }}>
           <li>Datos de contacto: nombre, email, teléfono</li>
           <li>Datos de salud: peso, altura, edad, sexo, comorbilidades (categoría especial RGPD art. 9)</li>
-          <li>Datos de navegación: cookies técnicas y analíticas (con consentimiento)</li>
+          <li>Datos de navegación: cookies técnicas y, si lo aceptas, las de Google Maps</li>
         </ul>
         <p>
           <strong>Finalidades:</strong> gestión de citas médicas, envío de informes de pre-evaluación,
@@ -75,7 +76,7 @@ export default function Privacidad() {
           <li>Retirar el consentimiento otorgado en cualquier momento</li>
         </ul>
         <p>
-          Para ejercer estos derechos, envía un email a <strong>dpo@nexthorizont.com</strong> indicando
+          Para ejercer estos derechos, envía un email a <strong>privacidad@diettissima.es</strong> indicando
           claramente qué derecho deseas ejercer. Te responderemos en un plazo máximo de 30 días.
         </p>
       </section>

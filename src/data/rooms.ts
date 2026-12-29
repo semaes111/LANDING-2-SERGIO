@@ -6,11 +6,16 @@ export interface Room {
   tagline: string
   description: string[]
   features: string[]
-  price: string
+  /** Codigo del producto en la tabla diettissima_products */
+  priceCode: string
   priceNote: string
   sqm: string
   occupancy: string
   bed: string
+  /** Enlace externo: la tarjeta no abre ficha */
+  href?: string
+  /** Todavia no se puede contratar */
+  pronto?: boolean
 }
 
 export const rooms: Room[] = [
@@ -19,10 +24,10 @@ export const rooms: Room[] = [
     title: 'Reset Metabólico 90 días',
     client: 'Pacientes',
     img: '/images/program-reset.jpg',
-    tagline: 'Programa integral de transformación metabólica con seguimiento médico continuo.',
+    tagline: 'Programa de 90 días para tratar la obesidad con seguimiento médico continuo.',
     description: [
-      'El programa Reset Metabólico 90 días es el protocolo principal de Centro NextHorizont Health. Diseñado en torno a una evaluación metabólica completa, combina tratamiento farmacológico individualizado (GLP-1), educación nutricional personalizada y seguimiento asistido por IA.',
-      'Cada paciente recibe un plan de dosis escalonado, recordatorios de adherencia, revisiones médicas programadas y acceso a la comunidad privada. La medicina del siglo XXI combina rigor clínico, tecnología responsable y trato humano.',
+      'Reset Metabólico 90 días es el programa principal de Diettissima. Empieza con una valoración médica completa y combina un plan de nutrición individual, seguimiento médico y apoyo de inteligencia artificial. Si hay un medicamento indicado, lo prescribe el médico y se compra aparte, en la farmacia y con receta.',
+      'Incluye 1 primera consulta y 4 seguimientos, la app con recordatorios y la comunidad privada de pacientes.',
     ],
     features: [
       'Evaluación completa y plan individualizado',
@@ -32,7 +37,7 @@ export const rooms: Room[] = [
       'Garantía de satisfacción 30 días',
       'Telemedicina incluida',
     ],
-    price: '499€',
+    priceCode: 'reset_metabolico_90',
     priceNote: 'pago único, incluye 90 días',
     sqm: '90 días',
     occupancy: '1 paciente',
@@ -40,24 +45,24 @@ export const rooms: Room[] = [
   },
   {
     id: '02',
-    title: 'Consulta Médica GLP-1',
+    title: 'Primera consulta',
     client: 'Pacientes',
     img: '/images/program-glp1.jpg',
-    tagline: 'Primera consulta especializada en tratamiento con análogos de GLP-1.',
+    tagline: 'Valoración médica completa para decidir contigo el tratamiento de la obesidad.',
     description: [
-      'La consulta médica inicial con el Dr. Sergio Martínez Escobar incluye anamnesis completa, evaluación de candidatura a tratamiento con Semaglutida (Wegovy) o Tirzepatida (Mounjaro), y prescripción individualizada si procede.',
-      'Se realiza pre-evaluación asistida por IA que ahorra tiempo en la consulta y se entrega un plan nutricional inicial. El medicamento se prescribe y se adquiere en farmacia con receta privada.',
+      'La primera consulta con el Dr. Sergio Martínez Escobar incluye la historia clínica completa, la valoración de tu caso y un plan de tratamiento individual. Si hay un medicamento indicado, te lo prescribe.',
+      'Antes de venir rellenas un cuestionario clínico, con apoyo de inteligencia artificial, y el médico lo lee antes de verte. Sales con un plan de nutrición inicial. Los medicamentos no están incluidos: se compran en la farmacia con receta privada.',
     ],
     features: [
       'Consulta médica con Dr. Martínez Escobar',
       'Pre-evaluación IA gratuita',
-      'Prescripción Wegovy / Mounjaro si procede',
+      'Prescripción del tratamiento si está indicado',
       'Plan nutricional inicial personalizado',
       'Receta privada para farmacia',
       'WhatsApp directo para preguntas',
       'Seguimiento telefónico a 7 días',
     ],
-    price: '99€',
+    priceCode: 'primera_consulta',
     priceNote: 'primera visita',
     sqm: 'Consulta',
     occupancy: '1 paciente',
@@ -68,10 +73,10 @@ export const rooms: Room[] = [
     title: 'Curso de Nutrición Clínica',
     client: 'Pacientes',
     img: '/images/program-nutricion.jpg',
-    tagline: 'Aprende a comer desde la evidencia científica, no desde la moda.',
+    tagline: 'Para aprender a comer desde la evidencia científica, no desde la moda.',
     description: [
-      'Curso digital de nutrición clínica basado en evidencia científica. Pensado para pacientes que quieren entender qué comer, cuándo y por qué, sin dogmas ni dietas milagro. Contenido actualizado con las últimas guías SEEDO y AEMPS.',
-      'Incluye módulos interactivos sobre metabolismo, macronutrientes, ayuno intermitente, lectura de etiquetas, planificación de menús y estrategias para comer fuera de casa. Acceso de por vida con actualizaciones.',
+      'Curso digital en preparación, pensado para pacientes que quieren entender qué comer, cuándo y por qué, sin dogmas ni dietas milagro.',
+      'Incluirá módulos sobre metabolismo, macronutrientes, ayuno intermitente, lectura de etiquetas, planificación de menús y estrategias para comer fuera de casa.',
     ],
     features: [
       '12 módulos en video con el equipo médico',
@@ -81,31 +86,33 @@ export const rooms: Room[] = [
       'Actualizaciones de contenido gratuitas',
       'Acceso desde app y web',
     ],
-    price: '149€',
-    priceNote: 'pago único, acceso de por vida',
+    pronto: true,
+    priceCode: 'curso_nutricion_clinica',
+    priceNote: 'todavía no se puede contratar',
     sqm: '12 módulos',
     occupancy: '1 estudiante',
     bed: '100% online',
   },
   {
     id: '04',
+    href: 'https://libros.diettissima.es/',
     title: 'Guía para Aprender a Comer',
     client: 'Pacientes',
     img: '/images/program-guias.jpg',
     tagline: 'Una guía práctica para reconstruir tu relación con la comida.',
     description: [
       'Guía digital práctica enfocada en la reeducación alimentaria: comer con atención plena, identificar hambre emocional, gestionar antojos y construir hábitos sostenibles. Basada en terapia cognitivo-conductual y nutrición conductual.',
-      'Diseñada para pacientes que han terminado el programa Reset o que buscan un recurso autónomo para mantener resultados. Incluye ejercicios diarios, diario de alimentación estructurado y checklists de progreso.',
+      'Diseñada para pacientes que han terminado el Reset Metabólico 90 días o que buscan un recurso autónomo para mantener resultados. Incluye ejercicios diarios, diario de alimentación estructurado y checklists de progreso.',
     ],
     features: [
       'Guía PDF interactiva + ejercicios',
       'Diario de alimentación estructurado',
       'Estrategias para antojos y hambre emocional',
       'Plan de 21 días de hábitos',
-      'Compatible con programa Reset',
+      'Compatible con Reset Metabólico 90 días',
       'Acceso inmediato tras compra',
     ],
-    price: '49€',
+    priceCode: 'guia_aprender_comer',
     priceNote: 'guía digital descargable',
     sqm: '1 guía',
     occupancy: '1 usuario',
@@ -116,22 +123,22 @@ export const rooms: Room[] = [
     title: 'Control del Peso Premium',
     client: 'Pacientes',
     img: '/images/program-peso.jpg',
-    tagline: 'Seguimiento mensual médico para mantener resultados a largo plazo.',
+    tagline: 'Seguimiento médico mensual para consolidar lo conseguido.',
     description: [
-      'Membership de control del peso con seguimiento mensual por el Dr. Martínez Escobar. Incluye revisión de biomarcadores, ajuste de dosis, análisis de composición corporal y acceso completo a la app de seguimiento.',
-      'Ideal para pacientes que han completado el Reset Metabólico o que requieren supervisión continua. El objetivo es prevenir el rebote y consolidar hábitos metabólicos saludables con apoyo médico real.',
+      'Plan mensual con el Dr. Martínez Escobar. Incluye una revisión médica al mes, control de la analítica, ajuste del tratamiento, análisis de composición corporal y acceso a la app de seguimiento.',
+      'Pensado para quien ha terminado el Reset Metabólico 90 días o necesita supervisión continua. El objetivo es reducir el riesgo de recuperar peso y consolidar hábitos, con apoyo médico.',
     ],
     features: [
       'Revisión médica mensual',
-      'Ajuste continuo de dosis y plan',
+      'Ajuste continuo del plan y del tratamiento',
       'Análisis de composición corporal',
       'App de seguimiento con dashboards',
       'WhatsApp directo para preguntas',
-      'Acceso a sesiones live grupales',
+      'Acceso a sesiones grupales en directo',
       'Cancelable en cualquier momento',
     ],
-    price: '79€',
-    priceNote: '/ mes, sin permanencia',
+    priceCode: 'control_peso_premium',
+    priceNote: 'sin permanencia',
     sqm: 'Mensual',
     occupancy: '1 paciente',
     bed: 'Online + Presencial',
@@ -141,9 +148,9 @@ export const rooms: Room[] = [
     title: 'Programa para Profesionales',
     client: 'Profesionales',
     img: '/images/dr-receta-biomarcadores.png',
-    tagline: 'Formación avanzada en medicina metabólica y manejo de GLP-1.',
+    tagline: 'Formación avanzada en medicina metabólica y tratamiento de la obesidad.',
     description: [
-      'Programa de formación continua para médicos, endocrinos, nutricionistas y farmacéuticos que desean incorporar el manejo clínico de análogos de GLP-1 a su práctica. Incluye casos clínicos reales, protocolos de dosis y manejo de efectos adversos.',
+      'Programa de formación continua para médicos, endocrinos, nutricionistas y farmacéuticos que desean incorporar el tratamiento farmacológico de la obesidad a su práctica. Incluye casos clínicos reales, protocolos de tratamiento y manejo de efectos adversos.',
       'Dictado por el Dr. Sergio Martínez Escobar con ponentes invitados de SEEDO y SEMICYUC. Incluye acceso a bibliografía indexada, foro privado de profesionales y certificado con créditos de formación.',
     ],
     features: [
@@ -154,7 +161,7 @@ export const rooms: Room[] = [
       'Foro privado de profesionales',
       'Certificado con créditos de formación',
     ],
-    price: '299€',
+    priceCode: 'programa_profesionales',
     priceNote: 'pago único, acceso 1 año',
     sqm: '20 h',
     occupancy: '1 profesional',

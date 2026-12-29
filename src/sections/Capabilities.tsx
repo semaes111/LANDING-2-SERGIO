@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { Stethoscope, Syringe, BrainCog, GraduationCap, Activity, Video, Bot, Smartphone } from 'lucide-react'
 import { BentoGrid, BentoCard, BENTO_RESPONSIVE_CSS } from '../components/effects/BentoGrid'
-import WeightLossChart from '../components/effects/WeightLossChart'
 
 // Bento Grid layout — 4 columns × variable rows. Each card declares colSpan/rowSpan.
 // Asymmetric layout: hero card (Reset Metabólico 90D) takes 2x2, others fill around.
@@ -22,8 +21,8 @@ export default function Capabilities() {
       }}
     >
       <img
-        src="/images/equipo-medico.jpg"
-        alt="Equipo médico de Centro NextHorizont Health en reunión clínica"
+        src="/images/program-glp1.jpg"
+        alt=""
         style={{
           position: 'absolute',
           top: 0,
@@ -97,7 +96,7 @@ export default function Capabilities() {
                 maxWidth: '640px',
               }}
             >
-              Desde la primera consulta médica hasta el seguimiento a largo plazo, cada servicio de Centro NextHorizont Health está diseñado con rigor clínico y tecnología responsable. Un resumen de lo que ofrecemos a pacientes y profesionales:
+              Desde la primera consulta médica hasta el seguimiento a largo plazo, cada servicio de Diettissima está diseñado con rigor clínico y tecnología responsable. Un resumen de lo que ofrecemos a pacientes y profesionales:
             </p>
           </div>
           <div
@@ -125,7 +124,7 @@ export default function Capabilities() {
                   Reset Metabólico 90 días
                 </h3>
                 <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'rgba(255,255,255,0.72)', margin: 0 }}>
-                  Programa integral con GLP-1 (Wegovy/Mounjaro), nutrición personalizada y seguimiento médico continuo. Diseñado para resultados sostenibles a 12+ meses.
+                  Programa de 90 días con valoración médica, plan de nutrición y seguimiento. Si hay un medicamento indicado, lo prescribe el médico.
                 </p>
               </div>
               <div
@@ -145,20 +144,38 @@ export default function Capabilities() {
                     margin: '0 0 4px',
                   }}
                 >
-                  Pérdida prevista — 12 semanas
+                  Qué incluye
                 </p>
-                <WeightLossChart startWeight={100} totalLoss={12} />
-                <p
+                <ul
                   style={{
-                    fontSize: '10px',
-                    color: 'rgba(255,255,255,0.45)',
-                    fontStyle: 'italic',
-                    margin: '4px 0 0',
-                    lineHeight: 1.3,
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '12px 0 0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px',
                   }}
                 >
-                  Datos representativos basados en ensayos STEP-1/SURMOUNT-1. Resultados individuales varían.
-                </p>
+                  {[
+                    '1 primera consulta y 4 seguimientos',
+                    'Plan de nutrición individual',
+                    'App de seguimiento con recordatorios',
+                    'Sesiones en directo y comunidad privada',
+                  ].map((t) => (
+                    <li
+                      key={t}
+                      style={{
+                        fontSize: '14px',
+                        lineHeight: 1.5,
+                        color: 'rgba(255,255,255,0.8)',
+                        paddingLeft: '14px',
+                        borderLeft: '1px solid rgba(255,255,255,0.3)',
+                      }}
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </BentoCard>
@@ -168,10 +185,10 @@ export default function Capabilities() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <Stethoscope size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />
               <h3 style={{ fontSize: '20px', fontWeight: 400, color: '#ffffff', margin: 0, letterSpacing: '-0.01em' }}>
-                Consulta GLP-1
+                Primera consulta
               </h3>
               <p style={{ fontSize: '14px', lineHeight: 1.5, color: 'rgba(255,255,255,0.7)', margin: 0 }}>
-                Primera visita con evaluación de candidatura y prescripción individualizada. Desde 99€.
+                Historia clínica completa, valoración de tu caso y plan de tratamiento individual.
               </p>
             </div>
           </BentoCard>
@@ -211,10 +228,10 @@ export default function Capabilities() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <Activity size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />
               <h3 style={{ fontSize: '20px', fontWeight: 400, color: '#ffffff', margin: 0, letterSpacing: '-0.01em' }}>
-                Membership Reset
+                Control del Peso Premium
               </h3>
               <p style={{ fontSize: '14px', lineHeight: 1.5, color: 'rgba(255,255,255,0.7)', margin: 0 }}>
-                Revisión mensual, ajuste de dosis, app de seguimiento y WhatsApp directo. 79€/mes.
+                Revisión médica mensual, ajuste del tratamiento, app de seguimiento y WhatsApp directo.
               </p>
             </div>
           </BentoCard>
@@ -224,10 +241,10 @@ export default function Capabilities() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <GraduationCap size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />
               <h3 style={{ fontSize: '20px', fontWeight: 400, color: '#ffffff', margin: 0, letterSpacing: '-0.01em' }}>
-                Cursos de nutrición
+                Curso de Nutrición Clínica
               </h3>
               <p style={{ fontSize: '14px', lineHeight: 1.5, color: 'rgba(255,255,255,0.7)', margin: 0 }}>
-                Formación clínica basada en evidencia. Acceso al campus en cursos.nexthorizont.com.
+                Para pacientes, basado en la evidencia científica. Próximamente.
               </p>
             </div>
           </BentoCard>
@@ -238,10 +255,10 @@ export default function Capabilities() {
               <BrainCog size={26} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />
               <div style={{ marginTop: 'auto' }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 400, color: '#ffffff', margin: 0, marginBottom: '6px' }}>
-                  Formación
+                  Programa para Profesionales
                 </h3>
                 <p style={{ fontSize: '13px', lineHeight: 1.45, color: 'rgba(255,255,255,0.65)', margin: 0 }}>
-                  Para profesionales.
+                  Formación en medicina metabólica.
                 </p>
               </div>
             </div>
@@ -253,10 +270,10 @@ export default function Capabilities() {
               <Smartphone size={26} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />
               <div style={{ marginTop: 'auto' }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 400, color: '#ffffff', margin: 0, marginBottom: '6px' }}>
-                  App móvil
+                  App de seguimiento
                 </h3>
                 <p style={{ fontSize: '13px', lineHeight: 1.45, color: 'rgba(255,255,255,0.65)', margin: 0 }}>
-                  Próximamente.
+                  Con tu código de paciente.
                 </p>
               </div>
             </div>
@@ -283,7 +300,7 @@ function OrbitalBadge() {
     path.setAttribute('id', pathId)
     path.setAttribute('fill', 'none')
 
-    const textContent = 'NEXTHORIZONT \u2022 SALUD METABOLICA \u2022 CENTRO NEXTHORIZONT HEALTH \u2022 '
+    const textContent = 'DIETTISSIMA \u2022 SALUD METABOLICA \u2022 DIETTISSIMA EL EJIDO \u2022 '
 
     const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text')
     textEl.setAttribute('fill', '#ffffff')

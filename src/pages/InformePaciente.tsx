@@ -13,6 +13,7 @@ import {
   AlertOctagon,
 } from 'lucide-react'
 import WordsPullUp from '../components/effects/WordsPullUp'
+import { FUNCTIONS_URL, supabaseHeaders } from '../lib/supabase'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger)
  *      after they complete the questionnaire).
  *   2. They click the link, browser navigates here.
  *   3. We extract :token from URL params.
- *   4. We call /api/informe?token=XXX (Vercel Edge Function).
+ *   4. Se llama a landing-informe?token=XXX (Edge Function de Supabase).
  *   5. Edge Function validates token, increments view counter, returns JSON.
  *   6. We render one of FOUR visual states based on `informe.estado`:
  *        - 'verde'      → green: indication candidate
@@ -161,9 +162,9 @@ export default function InformePaciente() {
       }
 
       try {
-        const res = await fetch(`/api/informe?token=${encodeURIComponent(token)}`, {
+        const res = await fetch(`${FUNCTIONS_URL}/landing-informe?token=${encodeURIComponent(token)}`, {
           method: 'GET',
-          headers: { Accept: 'application/json' },
+          headers: { ...supabaseHeaders, Accept: 'application/json' },
         })
         const data = (await res.json().catch(() => ({}))) as
           | InformeResponse

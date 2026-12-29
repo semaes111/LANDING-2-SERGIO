@@ -6,14 +6,12 @@ export default function AvisoLegal() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>1. Información general</h2>
         <p style={{ marginBottom: '16px' }}>
-          El presente sitio web <strong>nexthorizont.com</strong> es titularidad de <strong>NextHorizont AI SL</strong>,
-          sociedad mercantil inscrita en el Registro Mercantil de Almería, con domicilio social en
-          C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería), España.
+          El presente sitio web <strong>diettissima.es</strong> es titularidad de <strong>NEXT HORIZONT AI, S.L.</strong>, con CIF B22793418, inscrita en el Registro Mercantil de
+          Almería (hoja AL-65047) y con domicilio social en C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería), España.
         </p>
         <p>
           El sitio es operado por el <strong>Dr. Sergio Martínez Escobar</strong>, especialista en Medicina
           Intensiva, Nº Colegiado <strong>04/1809464</strong>, Colegio Oficial de Médicos de Almería.
-          Centro autorizado por la Consejería de Salud de la Junta de Andalucía.
         </p>
       </section>
 
@@ -25,8 +23,7 @@ export default function AvisoLegal() {
           presencial con un profesional de la salud cualificado.
         </p>
         <p>
-          La información relativa a tratamientos farmacológicos (incluidos análogos de GLP-1 como
-          Semaglutida / Wegovy o Tirzepatida / Mounjaro) se ofrece en contexto educativo, siempre
+          La información sobre tratamientos farmacológicos se ofrece con fines educativos y siempre está
           sujeta a <strong>evaluación médica individualizada y prescripción individual</strong>. No se debe
           iniciar ningún tratamiento sin la supervisión de un médico colegiado.
         </p>
@@ -79,7 +76,7 @@ export default function AvisoLegal() {
         <p>
           Para cualquier consulta legal, puede dirigirse a:
           <br />
-          <strong>Email:</strong> dpo@nexthorizont.com
+          <strong>Email:</strong> privacidad@diettissima.es
           <br />
           <strong>Dirección:</strong> C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería), España
         </p>

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { rooms } from '../data/rooms'
+import AvisoIA from '../components/AvisoIA'
+import { textoPrecio, usePrecios } from '../lib/precios'
 
 interface RoomDetailProps {
   roomId: string
@@ -7,7 +9,7 @@ interface RoomDetailProps {
 }
 
 /**
- * WhatsApp number for inquiries (Centro NextHorizont Health).
+ * WhatsApp number for inquiries (Diettissima).
  * Same number used by WhatsAppFloat and MobileStickyCTA — Evolution API
  * instance 'alma'. Hardcoded as constant to keep the helper free of env vars
  * (this is a frontend-only deploy without backend secrets management).
@@ -16,12 +18,13 @@ const WHATSAPP_NUMBER = '34640056272'
 
 function buildWhatsAppUrl(roomTitle: string) {
   const message = encodeURIComponent(
-    `Hola, me interesa el programa "${roomTitle}" del Centro NextHorizont Health. ¿Pueden darme más información?`,
+    `Hola, me interesa el programa "${roomTitle}" de Diettissima. ¿Pueden darme más información?`,
   )
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
 }
 
 export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
+  const { prices } = usePrecios()
   const room = rooms.find((r) => r.id === roomId)
   const [hovered, setHovered] = useState(false)
 
@@ -90,6 +93,7 @@ export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
             objectFit: 'cover',
           }}
         />
+        <AvisoIA posicion={{ top: 'clamp(108px, 15vh, 148px)', right: 'clamp(24px, 4vw, 60px)' }} />
         <div
           style={{
             position: 'absolute',
@@ -274,11 +278,11 @@ export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
               marginBottom: '12px',
             }}
           >
-            Desde
+            {room.pronto ? 'Disponibilidad' : 'Desde'}
           </p>
           <p
             style={{
-              fontSize: 'clamp(36px, 4vw, 52px)',
+              fontSize: room.pronto ? '30px' : 'clamp(36px, 4vw, 52px)',
               fontWeight: 400,
               letterSpacing: '-0.03em',
               lineHeight: 1,
@@ -286,7 +290,7 @@ export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
               marginBottom: '6px',
             }}
           >
-            {room.price}
+            {room.pronto ? 'Próximamente' : textoPrecio(prices?.[room.priceCode])}
           </p>
           <p
             style={{

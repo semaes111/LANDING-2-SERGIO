@@ -6,10 +6,10 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>1. Alcance y aplicabilidad</h2>
         <p>
-          El presente documento describe el cumplimiento de NextHorizont AI SL con el
+          El presente documento describe el cumplimiento de NextHorizont AI SL con el{' '}
           <strong>Reglamento (UE) 2024/1689</strong> del Parlamento Europeo y del Consejo, de 13 de
           junio de 2024, por el que se establecen normas armonizadas en materia de sistemas de
-          inteligencia artificial (EU AI Act), cuya vigencia plena se producirá el
+          inteligencia artificial (EU AI Act), aplicable con carácter general desde el{' '}
           <strong>2 de agosto de 2026</strong>.
         </p>
       </section>
@@ -17,13 +17,13 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>2. Clasificación del sistema de IA</h2>
         <p style={{ marginBottom: '16px' }}>
-          Los sistemas de inteligencia artificial desplegados por NextHorizont AI SL en el sitio
-          web nexthorizont.com y en la plataforma de seguimiento clínico se clasifican en la
-          <strong>zona verde (Green Zone)</strong> del EU AI Act, concretamente como:
+          Los sistemas de inteligencia artificial que NextHorizont AI SL usa en diettissima.es y en la
+          plataforma de seguimiento clínico son de <strong>apoyo, sin decisión clínica</strong>. En
+          concreto:
         </p>
         <ul style={{ listStyle: 'disc', paddingLeft: '24px', marginBottom: '16px' }}>
           <li>
-            <strong>Sistemas de IA de uso limitado (Art. 52):</strong> pre-consulta inteligente
+            <strong>Sistemas con obligación de transparencia (art. 50):</strong> pre-consulta inteligente
             que recoge síntomas y datos de salud para preparar la visita médica.
           </li>
           <li>
@@ -42,7 +42,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>3. Transparencia hacia los usuarios</h2>
         <p style={{ marginBottom: '16px' }}>
-          De conformidad con el artículo 52 del EU AI Act, informamos expresamente a los usuarios
+          De conformidad con el artículo 50 del EU AI Act, informamos expresamente a los usuarios
           cuando interactúan con un sistema de inteligencia artificial:
         </p>
         <ul style={{ listStyle: 'disc', paddingLeft: '24px', marginBottom: '16px' }}>
@@ -51,12 +51,17 @@ export default function ComplianceAI() {
             indica: "Sistema educativo y administrativo. No toma decisiones clínicas autónomas."
           </li>
           <li>
-            La calculadora de IMC y la pre-evaluación incluyen el <strong>disclaimer</strong>:
+            La pre-evaluación incluye el <strong>aviso</strong>:
             "Este informe es educativo y no constituye diagnóstico médico."
           </li>
           <li>
             Los resultados generados por IA están claramente <strong>etiquetados</strong> y son
             revisados por personal médico antes de cualquier acción clínica.
+          </li>
+          <li>
+            Las imágenes y los vídeos de esta web están creados con inteligencia artificial; los que
+            podrían parecer reales llevan un aviso. El Dr. Sergio Martínez Escobar ha revisado los
+            textos.
           </li>
         </ul>
       </section>
@@ -64,8 +69,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>4. Medidas de mitigación de riesgos</h2>
         <p style={{ marginBottom: '16px' }}>
-          Aunque clasificados en zona verde, NextHorizont AI SL implementa las siguientes medidas
-          de gobernanza de IA:
+          NextHorizont AI SL aplica las siguientes medidas de gobernanza de IA:
         </p>
         <ul style={{ listStyle: 'disc', paddingLeft: '24px', marginBottom: '16px' }}>
           <li>
@@ -116,9 +120,9 @@ export default function ComplianceAI() {
           NextHorizont AI SL se compromete a reevaluar la clasificación de sus sistemas de IA
           ante cualquier cambio significativo en su funcionalidad o en la regulación aplicable.
           En caso de que un sistema de IA evolucione hacia una categoría de riesgo superior
-          (por ejemplo, sistema de IA de alto riesgo en el ámbito sanitario), se procederá a
-          su registro conforme al art. 6 del Reglamento y a la implementación de los requisitos
-          exigidos para dicha categoría.
+          (por ejemplo, sistema de IA de alto riesgo en el ámbito sanitario), se aplicarán
+          las reglas de clasificación del art. 6 del Reglamento y los requisitos exigidos para esa
+          categoría.
         </p>
       </section>
 
@@ -128,7 +132,7 @@ export default function ComplianceAI() {
           Para cualquier consulta relacionada con el cumplimiento del EU AI Act, puedes
           contactar con nuestro Delegado de Protección de Datos y responsable de compliance:
           <br />
-          <strong>Email:</strong> dpo@nexthorizont.com
+          <strong>Email:</strong> privacidad@diettissima.es
           <br />
           <strong>Dirección postal:</strong> C/ Bulevar de El Ejido 231, Portal I, 3B,
           04700 El Ejido (Almería), España

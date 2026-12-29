@@ -1,5 +1,6 @@
 import ContainerScroll from '../components/effects/ContainerScroll'
 import VideoQuoteOverlay from '../components/effects/VideoQuoteOverlay'
+import AvisoIA from '../components/AvisoIA'
 
 /**
  * Tech Showcase section — uses Container Scroll to present the technology
@@ -88,6 +89,7 @@ export default function TechShowcase() {
             display: 'block',
           }}
         />
+        <AvisoIA texto="Vídeo creado con IA" />
         <div
           aria-hidden="true"
           style={{

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import AvisoIA from '../components/AvisoIA'
 import NumberTicker from '../components/effects/NumberTicker'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -60,6 +61,7 @@ export default function DoctorSection() {
               display: 'block',
             }}
           />
+          <AvisoIA />
           <div
             style={{
               position: 'absolute',
@@ -78,7 +80,7 @@ export default function DoctorSection() {
                 textTransform: 'uppercase',
               }}
             >
-              Director Médico · Centro NextHorizont Health
+              Director Médico · Diettissima
             </p>
           </div>
         </div>
@@ -141,7 +143,7 @@ export default function DoctorSection() {
               'Postdoctorado en Arizona State University',
               'Postdoctorado en Georgia Institute of Technology',
               '50+ publicaciones internacionales indexadas',
-              'Director de Centro NextHorizont Health (480 pacientes/mes)',
+              'Director de Diettissima (480 pacientes/mes)',
               'Ponente en congresos SEEDO y SEMICYUC',
             ].map((item) => (
               <li
@@ -239,7 +241,7 @@ export default function DoctorSection() {
 
             <div style={{ textAlign: 'left' }}>
               <NumberTicker
-                value={15}
+                value={25}
                 suffix="+"
                 style={{
                   fontSize: 'clamp(36px, 4vw, 48px)',
@@ -261,7 +263,7 @@ export default function DoctorSection() {
                   margin: '8px 0 0',
                 }}
               >
-                Años de experiencia
+                Años en medicina hospitalaria
               </p>
             </div>
           </div>

@@ -67,36 +67,13 @@ export default function Footer() {
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <FooterLink to="/quienes-somos">Sobre nosotros</FooterLink>
             <FooterLink to="/#equipo">Equipo</FooterLink>
-            <FooterLink to="/#ubicacion">Centro NextHorizont Health</FooterLink>
+            <FooterLink to="/#ubicacion">Diettissima</FooterLink>
             <FooterLink to="/#hero">Telemedicina</FooterLink>
-            <FooterLink to="https://cursos.nexthorizont.com" external>Campus de cursos ↗</FooterLink>
             <FooterLink to="/#ubicacion">Contacto</FooterLink>
           </ul>
         </div>
 
-        {/* Col 3: Compañía */}
-        <div>
-          <p
-            style={{
-              fontSize: '12px',
-              fontWeight: 500,
-              letterSpacing: '0.18em',
-              color: '#000000',
-              marginBottom: '20px',
-              textTransform: 'uppercase',
-            }}
-          >
-            Compañía
-          </p>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <FooterLink to="/">Sobre NextHorizont</FooterLink>
-            <FooterLink to="/">Press kit</FooterLink>
-            <FooterLink to="/">Carreras</FooterLink>
-            <FooterLink to="/">Blog</FooterLink>
-          </ul>
-        </div>
-
-        {/* Col 4: Legal */}
+        {/* Col 3: Legal */}
         <div>
           <p
             style={{
@@ -141,11 +118,10 @@ export default function Footer() {
               </button>
             </li>
             <FooterLink to="/compliance-ai">Compliance AI Act</FooterLink>
-            <FooterLink to="/">Política sanitaria</FooterLink>
           </ul>
         </div>
 
-        {/* Col 5: Contact */}
+        {/* Col 4: Contacto */}
         <div>
           <p
             style={{
@@ -160,7 +136,7 @@ export default function Footer() {
             Contacto
           </p>
           <p style={{ fontSize: '14px', color: '#666666', lineHeight: 2 }}>
-            hola@nexthorizont.com
+            hola@diettissima.es
             <br />
             WhatsApp Business
             <br />
@@ -182,17 +158,27 @@ export default function Footer() {
       >
         <p
           style={{
+            fontSize: '13px',
+            color: '#444444',
+            lineHeight: 1.6,
+            maxWidth: '900px',
+            marginBottom: '12px',
+          }}
+        >
+          Textos revisados por el Dr. Sergio Martínez Escobar, especialista en Medicina Intensiva, el 29 de diciembre de
+          2026. Imágenes y vídeos creados con inteligencia artificial.
+        </p>
+        <p
+          style={{
             fontSize: '11px',
             color: '#888888',
             lineHeight: 1.6,
             maxWidth: '900px',
           }}
         >
-          NextHorizont AI SL · Centro autorizado por la Consejería de Salud ·
-          Dr. Sergio Martínez Escobar · Médico colegiado nº 04/1809464 · Colegio de Médicos de Almería.
+          NEXT HORIZONT AI, S.L. · CIF B22793418 · Dr. Sergio Martínez Escobar · Médico colegiado nº 04/1809464 · Colegio de Médicos de Almería.
           Información médica con finalidad informativa y educativa; no sustituye consulta presencial.
-          Tratamientos farmacológicos sujetos a prescripción individualizada. Cumplimiento RGPD y EU AI Act.
-          DPO: dpo@nexthorizont.com
+          Tratamientos farmacológicos sujetos a prescripción individualizada. Cumplimiento RGPD y EU AI Act. · DPO: privacidad@diettissima.es
         </p>
       </div>
 
@@ -217,7 +203,7 @@ export default function Footer() {
             userSelect: 'none',
           }}
         >
-          NEXTHORIZONT
+          DIETTISSIMA
         </span>
       </div>
     </footer>

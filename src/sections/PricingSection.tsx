@@ -7,18 +7,20 @@ import WordsPullUp from '../components/effects/WordsPullUp'
 import TiltCard from '../components/effects/TiltCard'
 import GlareCard from '../components/effects/GlareCard'
 import { Card, CardContent, CardHeader } from '../components/ui/card'
+import { usePrecios } from '../lib/precios'
 
 gsap.registerPlugin(ScrollTrigger)
 
 /**
- * Pricing Section — Centro NextHorizont Health
+ * Pricing Section — Diettissima
  *
  * Visual style adapted from a 21st.dev/shadcn pricing component, but tailored
  * for a sober medical brand:
  *   - Black/white palette (no blue gradients) — matches the rest of the site
  *   - €, not $
  *   - 3 plans (no Monthly/Yearly toggle — irrelevant for a clinic)
- *   - secondaryPrice on Seguimiento card (79€ visit + 29€ prescription renewal)
+ *   - los importes salen de la tabla diettissima_products (ver src/lib/precios.ts)
+ *   - secondaryPrice en la tarjeta Seguimiento: plan de mantenimiento mensual
  *   - Programa 90D is the highlighted plan (Glare Card sheen + thick black border + 'Recomendado' badge)
  *   - 3D TiltCard wraps every card (max 6° tilt — subtle medical feel)
  *   - WordsPullUp on the section heading (kept from previous implementation)
@@ -36,9 +38,9 @@ type Feature = { text: string; icon: React.ReactNode }
 type Plan = {
   name: string
   description: string
-  price: number
+  priceCode: string
   period: string
-  secondaryPrice: { price: number; label: string } | null
+  secondaryPrice: { priceCode: string; label: string } | null
   buttonText: string
   highlighted: boolean
   features: Feature[]
@@ -49,7 +51,7 @@ const plans: Plan[] = [
   {
     name: 'Primera consulta',
     description: 'Para quienes empiezan: evaluación clínica completa y plan personalizado.',
-    price: 99,
+    priceCode: 'primera_consulta',
     period: 'primera visita',
     secondaryPrice: null,
     buttonText: 'Reservar',
@@ -57,7 +59,7 @@ const plans: Plan[] = [
     features: [
       { text: 'Pre-evaluación con IA (gratuita)', icon: <Sparkles size={18} /> },
       { text: 'Consulta médica con Dr. Martínez Escobar', icon: <Stethoscope size={18} /> },
-      { text: 'Plan individualizado y receta GLP-1 si procede', icon: <Pill size={18} /> },
+      { text: 'Plan individualizado y receta si está indicada', icon: <Pill size={18} /> },
     ],
     includes: [
       'Incluye:',
@@ -68,15 +70,15 @@ const plans: Plan[] = [
   },
   {
     name: 'Seguimiento',
-    description: 'Para pacientes en tratamiento: revisión clínica continua y ajuste de dosis.',
-    price: 79,
+    description: 'Para pacientes en tratamiento: revisión clínica y ajuste del plan.',
+    priceCode: 'seguimiento',
     period: 'visita seguimiento',
-    secondaryPrice: { price: 29, label: 'renovación de receta sin consulta' },
+    secondaryPrice: { priceCode: 'mantenimiento_mensual', label: 'plan de mantenimiento mensual' },
     buttonText: 'Reservar',
     highlighted: false,
     features: [
       { text: 'Revisión clínica con el Dr.', icon: <ClipboardCheck size={18} /> },
-      { text: 'Ajuste de dosis y evaluación de tolerancia', icon: <Pill size={18} /> },
+      { text: 'Ajuste del tratamiento y revisión de la tolerancia', icon: <Pill size={18} /> },
       { text: 'Renovación de prescripción incluida', icon: <ShieldCheck size={18} /> },
     ],
     includes: [
@@ -87,22 +89,23 @@ const plans: Plan[] = [
     ],
   },
   {
-    name: 'Programa 90D',
-    description: 'El programa completo: acompañamiento médico durante 90 días con resultados sostenibles.',
-    price: 499,
+    name: 'Reset Metabólico 90 días',
+    description: 'El programa completo: acompañamiento médico durante 90 días.',
+    priceCode: 'reset_metabolico_90',
     period: 'pago único',
     secondaryPrice: null,
     buttonText: 'Inscribirme',
     highlighted: true,
     features: [
       { text: '1 primera consulta + 4 seguimientos', icon: <Stethoscope size={18} /> },
-      { text: 'Curso digital Reset 90 días', icon: <ClipboardCheck size={18} /> },
-      { text: 'Sesiones live con el equipo médico', icon: <Video size={18} /> },
+      { text: 'App de seguimiento con recordatorios', icon: <ClipboardCheck size={18} /> },
+      { text: 'Sesiones en directo con el equipo médico', icon: <Video size={18} /> },
     ],
     includes: [
       'Todo lo anterior, más:',
       'Comunidad privada premium',
       'WhatsApp directo prioritario',
+      'Curso digital (próximamente)',
       'Garantía 30 días',
     ],
   },
@@ -223,15 +226,15 @@ export default function PricingSection() {
           </p>
           <FAQItem
             q="¿Incluye el medicamento?"
-            a="No. El medicamento se prescribe y se compra en farmacia con receta privada."
+            a="No. Si hay un medicamento indicado, se compra aparte en la farmacia con receta privada."
           />
           <FAQItem
             q="¿Hay financiación?"
-            a="Sí. Pago en 3 plazos sin intereses con Klarna disponible en el checkout."
+            a="Consulta las opciones de pago y financiación disponibles al reservar tu consulta."
           />
           <FAQItem
             q="¿Reembolso?"
-            a="30 días de garantía en el programa 90D. Cancelable en cualquier momento."
+            a="30 días de garantía en Reset Metabólico 90 días. Cancelable en cualquier momento."
           />
           <FAQItem
             q="¿Telemedicina?"
@@ -245,6 +248,9 @@ export default function PricingSection() {
 
 function PricingCardContent({ plan }: { plan: Plan }) {
   const isHighlight = plan.highlighted
+  const { prices } = usePrecios()
+  const precio = prices?.[plan.priceCode]
+  const precioSecundario = plan.secondaryPrice ? prices?.[plan.secondaryPrice.priceCode] : undefined
 
   const handleCTA = () => {
     document.querySelector('#hero')?.scrollIntoView({ behavior: 'smooth' })
@@ -318,7 +324,7 @@ function PricingCardContent({ plan }: { plan: Plan }) {
               alignItems: 'baseline',
             }}
           >
-            <NumberFlow value={plan.price} />
+            {precio ? <NumberFlow value={precio.priceEur} /> : <span>—</span>}
             <span style={{ marginLeft: '2px' }}>€</span>
           </span>
           <span
@@ -355,8 +361,8 @@ function PricingCardContent({ plan }: { plan: Plan }) {
                 alignItems: 'baseline',
               }}
             >
-              <NumberFlow value={plan.secondaryPrice.price} />
-              <span style={{ marginLeft: '2px' }}>€</span>
+              {precioSecundario ? <NumberFlow value={precioSecundario.priceEur} /> : <span>—</span>}
+              <span style={{ marginLeft: '2px' }}>€/mes</span>
             </span>
             <span
               style={{

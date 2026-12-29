@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
 /**
- * Cookie Banner — AEPD-compliant consent banner for Centro NextHorizont Health.
+ * Cookie Banner — AEPD-compliant consent banner for Diettissima.
  *
  * Compliance checklist (AEPD Guía Cookies 2023 + RGPD art. 7 + LSSI-CE art. 22.2):
  *
@@ -24,7 +24,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
  *
  * Storage shape in localStorage['nh_cookie_consent']:
  *   {
- *     version: 1,
+ *     version: 2,
  *     timestamp: 1730000000000,
  *     functional: true,    // always true (essential)
  *     maps: true | false,
@@ -40,7 +40,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
  */
 
 const STORAGE_KEY = 'nh_cookie_consent'
-const CURRENT_VERSION = 1
+const CURRENT_VERSION = 2
 const REFRESH_INTERVAL_MS = 365 * 24 * 60 * 60 * 1000
 
 export type CookieCategory = 'functional' | 'maps' | 'analytics' | 'marketing'
@@ -57,8 +57,8 @@ export type CookieConsent = {
 const DEFAULT_ACCEPT_ALL: Omit<CookieConsent, 'version' | 'timestamp'> = {
   functional: true,
   maps: true,
-  analytics: true,
-  marketing: true,
+  analytics: false,
+  marketing: false,
 }
 
 const DEFAULT_REJECT_ALL: Omit<CookieConsent, 'version' | 'timestamp'> = {
@@ -145,9 +145,9 @@ type View = 'banner' | 'settings'
 export default function CookieBanner() {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<View>('banner')
-  const [maps, setMaps] = useState(true)
-  const [analytics, setAnalytics] = useState(true)
-  const [marketing, setMarketing] = useState(true)
+  const [maps, setMaps] = useState(false)
+  const [analytics, setAnalytics] = useState(false)
+  const [marketing, setMarketing] = useState(false)
   const prefersReducedMotion = useReducedMotion()
 
   // Initialize on mount: load existing consent if any, expose global API,
@@ -385,22 +385,14 @@ function BannerView({
 
 function SettingsView({
   maps,
-  analytics,
-  marketing,
   setMaps,
-  setAnalytics,
-  setMarketing,
   onSave,
   onAcceptAll,
   onRejectAll,
   onClose,
 }: {
   maps: boolean
-  analytics: boolean
-  marketing: boolean
   setMaps: (v: boolean) => void
-  setAnalytics: (v: boolean) => void
-  setMarketing: (v: boolean) => void
   onSave: () => void
   onAcceptAll: () => void
   onRejectAll: () => void
@@ -473,18 +465,6 @@ function SettingsView({
           description="Permite mostrar el iframe de Google Maps en la sección 'Encuéntranos'. Google puede instalar cookies propias."
           checked={maps}
           onChange={setMaps}
-        />
-        <ToggleRow
-          title="Analítica"
-          description="Estadísticas anónimas de uso del sitio (no activas actualmente, reservado para futuro)."
-          checked={analytics}
-          onChange={setAnalytics}
-        />
-        <ToggleRow
-          title="Marketing"
-          description="Personalización de campañas y mediciones publicitarias (no activas actualmente, reservado para futuro)."
-          checked={marketing}
-          onChange={setMarketing}
         />
       </div>
 

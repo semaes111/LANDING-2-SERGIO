@@ -75,7 +75,7 @@ export default function LegalLayout({ title, children }: LegalLayoutProps) {
             marginBottom: '60px',
           }}
         >
-          Última actualización: abril 2026
+          Última actualización: diciembre 2026
         </p>
         <div
           style={{

@@ -13,6 +13,7 @@ import {
 import WordsPullUp from '../components/effects/WordsPullUp'
 import TextRevealOnScroll from '../components/effects/TextRevealOnScroll'
 import { BentoGrid, BentoCard, BENTO_RESPONSIVE_CSS } from '../components/effects/BentoGrid'
+import AvisoIA from '../components/AvisoIA'
 import NumberTicker from '../components/effects/NumberTicker'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -53,19 +54,19 @@ const DIFFERENTIATORS: DiffValue[] = [
     icon: <Stethoscope size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />,
     title: 'Experiencia hospitalaria',
     detail:
-      'Más de dos décadas en medicina crítica e intensiva, donde el margen de error es cero y cada decisión se basa en evidencia.',
+      'Más de dos décadas en medicina crítica e intensiva, donde cada decisión se basa en la evidencia.',
   },
   {
     icon: <Sparkles size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />,
-    title: 'Innovación temprana',
+    title: 'Experiencia en obesidad',
     detail:
-      'Pioneros en GLP-1 desde 2017, cuando la evidencia clínica empezaba a consolidarse a nivel internacional.',
+      'Desde 2017 tratamos la obesidad como una enfermedad, con valoración médica, nutrición y seguimiento.',
   },
   {
     icon: <Award size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />,
-    title: 'Resultados reales',
+    title: 'Pacientes atendidos',
     detail:
-      'Más de 5.000 historias de éxito en pérdida de peso saludable y sostenible, con seguimiento personalizado a largo plazo.',
+      'Más de 5.000 pacientes, con seguimiento personalizado a largo plazo.',
   },
   {
     icon: <Layers size={28} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />,
@@ -88,8 +89,8 @@ const ACADEMIC_CREDENTIALS: Credential[] = [
   { title: 'Premio Mejor Tesis Doctoral 2004', detail: 'Ilustre Colegio de Médicos de Almería' },
   { title: 'Beca Río Hortega · ISCIII', detail: 'Bio-nanoingeniería' },
   { title: 'Especialista en Medicina Intensiva', detail: 'Hospital Torrecárdenas' },
-  { title: 'Visiting Professor', detail: 'Arizona State University · Bioengineering' },
-  { title: 'Visiting Professor', detail: 'Georgia Tech · Physics of Soft Matter' },
+  { title: 'Postdoctorado', detail: 'Arizona State University · Bioengineering' },
+  { title: 'Postdoctorado', detail: 'Georgia Tech · Physics of Soft Matter' },
 ]
 
 const CLINICAL_ROLES: string[] = [
@@ -99,9 +100,9 @@ const CLINICAL_ROLES: string[] = [
 ]
 
 const KPIS: { value: number; suffix?: string; prefix?: string; label: string }[] = [
-  { value: 5000, prefix: '+', label: 'Pacientes tratados con éxito' },
-  { value: 8, suffix: ' años', label: 'Innovando en GLP-1 desde 2017' },
-  { value: 35, prefix: '+', label: 'Publicaciones científicas internacionales' },
+  { value: 5000, prefix: '+', label: 'Pacientes atendidos' },
+  { value: new Date().getFullYear() - 2017, suffix: ' años', label: 'Tratando la obesidad, desde 2017' },
+  { value: 50, prefix: '+', label: 'Publicaciones internacionales indexadas' },
   { value: 25, prefix: '+', suffix: ' años', label: 'En medicina hospitalaria' },
 ]
 
@@ -176,7 +177,7 @@ export default function QuienesSomos() {
             Sobre nosotros
           </p>
           <WordsPullUp
-            text="Centro NextHorizont Health"
+            text="Diettissima"
             as="h1"
             style={{
               fontSize: 'clamp(40px, 6.5vw, 88px)',
@@ -322,14 +323,15 @@ export default function QuienesSomos() {
           >
             {/* Foto del Dr. con <picture> para fallback JPEG */}
             <div className="qs-fade-up">
+              <div style={{ position: 'relative' }}>
               <picture>
                 <source
-                  srcSet="/quienes-somos/dr-martinez.webp"
+                  srcSet="/equipo/dr-martinez.webp"
                   type="image/webp"
                 />
                 <img
-                  src="/quienes-somos/dr-martinez.jpg"
-                  alt="Dr. Sergio Martínez Escobar — director médico de Centro NextHorizont Health"
+                  src="/equipo/dr-martinez.jpg"
+                  alt="Dr. Sergio Martínez Escobar — director médico de Diettissima"
                   loading="lazy"
                   decoding="async"
                   style={{
@@ -343,6 +345,8 @@ export default function QuienesSomos() {
                   }}
                 />
               </picture>
+              <AvisoIA />
+              </div>
               <p
                 style={{
                   fontSize: '13px',
@@ -352,7 +356,7 @@ export default function QuienesSomos() {
                   marginBlockStart: '20px',
                 }}
               >
-                Director Médico de Centro NextHorizont Health · Especialista en Medicina Intensiva · Doctor en
+                Director Médico de Diettissima · Especialista en Medicina Intensiva · Doctor en
                 Medicina por la Universidad de Granada (Suma Cum Laude).
               </p>
             </div>
@@ -622,7 +626,7 @@ export default function QuienesSomos() {
               Ver planes y precios
             </a>
             <a
-              href="https://wa.me/34640056272?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20Sobre%20Nosotros%20del%20Centro%20NextHorizont%20Health.%20Me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
+              href="https://wa.me/34640056272?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20Sobre%20Nosotros%20de%20Diettissima.%20Me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
               target="_blank"
               rel="noopener noreferrer"
               style={{

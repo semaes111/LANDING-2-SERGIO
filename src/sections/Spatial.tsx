@@ -97,7 +97,7 @@ export default function Spatial() {
             textTransform: 'uppercase',
           }}
         >
-          Salud Metabólica · Centro NextHorizont Health · El Ejido
+          Salud Metabólica · Diettissima · El Ejido
         </span>
 
         <h1
@@ -125,9 +125,7 @@ export default function Spatial() {
             maxWidth: '520px',
           }}
         >
-          Programa médico de pérdida de peso con GLP-1 dirigido por el Dr. Sergio
-          Martínez Escobar — especialista en Medicina Intensiva. Seguimiento
-          continuo asistido por IA. Resultados clínicos medibles.
+          Tratamiento médico de la obesidad dirigido por el Dr. Sergio Martínez Escobar, especialista en Medicina Intensiva. Plan individual, seguimiento médico y apoyo de inteligencia artificial.
         </p>
 
         <div style={{ display: 'flex', gap: '16px', marginTop: '12px', flexWrap: 'wrap' }}>
@@ -149,7 +147,7 @@ export default function Spatial() {
               fontFamily: '"Helvetica Neue", sans-serif',
             }}
           >
-            Reservar consulta 99€
+            Reserva tu consulta
           </button>
           <button
             onClick={() => document.querySelector('#works')?.scrollIntoView({ behavior: 'smooth' })}

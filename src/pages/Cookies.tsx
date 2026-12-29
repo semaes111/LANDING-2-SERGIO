@@ -19,7 +19,7 @@ export default function Cookies() {
           <p>
             Son imprescindibles para el funcionamiento básico del sitio web. Permiten la navegación
             por la página y el uso de sus servicios esenciales (como el acceso a áreas seguras).
-            No pueden desactivarse. Se instalan por imperativo legal según art. 22.2 LSSI.
+            No pueden desactivarse y están exentas de consentimiento (art. 22.2 LSSI).
           </p>
         </div>
         <div style={{ marginBottom: '24px' }}>
@@ -33,10 +33,8 @@ export default function Cookies() {
         <div style={{ marginBottom: '24px' }}>
           <h3 style={{ fontSize: '16px', fontWeight: 500, color: '#000000', marginBottom: '8px' }}>2.3 Cookies analíticas</h3>
           <p>
-            Nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico
-            de la utilización que hacen los usuarios del sitio. Utilizamos <strong>PostHog</strong> para
-            análisis de comportamiento, siempre con anonimización de IP y solo tras obtener tu
-            consentimiento explícito. Puedes gestionar tu consentimiento en cualquier momento.
+            No utilizamos cookies analíticas. Si algún día las incorporamos, te pediremos antes tu
+            consentimiento.
           </p>
         </div>
         <div>
@@ -55,7 +53,7 @@ export default function Cookies() {
           permitirá aceptar o rechazar las cookies no esenciales de forma granular:
         </p>
         <ul style={{ listStyle: 'disc', paddingLeft: '24px', marginBottom: '16px' }}>
-          <li><strong>Aceptar todo:</strong> consientes todas las cookies analíticas y funcionales.</li>
+          <li><strong>Aceptar todo:</strong> consientes también el mapa de Google.</li>
           <li><strong>Rechazar todo:</strong> solo se instalan cookies técnicas necesarias.</li>
           <li><strong>Configurar:</strong> eliges categoría por categoría qué cookies aceptas.</li>
         </ul>
@@ -82,11 +80,8 @@ export default function Cookies() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>5. Cookies de terceros</h2>
         <p>
-          Actualmente no utilizamos cookies de terceros para fines de publicidad comportamental.
-          Las únicas cookies de terceros que pueden instalarse son las de <strong>PostHog</strong>
-          (analíticas propias, auto-alojadas en la UE) y las de <strong>Stripe</strong> (procesamiento
-          de pagos, solo en páginas de checkout). Ambas requieren consentimiento previo, salvo las
-          de Stripe que se limitan a la sesión de pago.
+          No utilizamos cookies de terceros con fines publicitarios. Las únicas que pueden instalarse son
+          las de Google Maps, en la sección de ubicación, y solo si aceptas el mapa.
         </p>
       </section>
 

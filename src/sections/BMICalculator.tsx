@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -9,9 +10,7 @@ export default function BMICalculator() {
   const [step, setStep] = useState(1)
   const [form, setForm] = useState({ weight: '', height: '', age: '', sex: 'mujer' })
   const [comorbidities, setComorbidities] = useState<string[]>([])
-  const [email, setEmail] = useState('')
   const [bmi, setBmi] = useState<number | null>(null)
-  const [submitted, setSubmitted] = useState(false)
 
   const computeBMI = () => {
     const w = parseFloat(form.weight)
@@ -19,6 +18,9 @@ export default function BMICalculator() {
     if (w && h) return parseFloat((w / (h * h)).toFixed(1))
     return null
   }
+
+  const esMenor = parseFloat(form.age) < 18
+  const imc = bmi ?? 0
 
   const nextStep = () => {
     if (step === 1) {
@@ -30,11 +32,6 @@ export default function BMICalculator() {
     } else if (step === 2) {
       setStep(3)
     }
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setSubmitted(true)
   }
 
   useEffect(() => {
@@ -85,49 +82,10 @@ export default function BMICalculator() {
               color: '#000000',
             }}
           >
-            ¿Eres candidato/a al programa? Calcula tu IMC y recibe una pre-evaluación médica gratuita.
+            Calcula tu IMC y, si quieres, sigue con el cuestionario clínico gratuito.
           </h2>
         </div>
 
-        {submitted ? (
-          <div
-            style={{
-              border: '1px solid #1a1a1a',
-              padding: '36px 28px',
-              textAlign: 'center',
-              backgroundColor: '#ffffff',
-            }}
-          >
-            <p style={{ fontSize: '18px', fontWeight: 500, color: '#000000', marginBottom: '12px' }}>
-              Informe enviado
-            </p>
-            <p style={{ fontSize: '14px', color: '#555555', lineHeight: 1.6 }}>
-              Hemos enviado tu pre-evaluación a {email}. Nuestro equipo médico revisará tus datos y te contactará en 24-48 horas. Este informe es educativo y no constituye diagnóstico médico.
-            </p>
-            <button
-              onClick={() => {
-                setSubmitted(false)
-                setStep(1)
-                setBmi(null)
-                setForm({ weight: '', height: '', age: '', sex: 'mujer' })
-                setComorbidities([])
-                setEmail('')
-              }}
-              style={{
-                marginTop: '24px',
-                fontSize: '13px',
-                letterSpacing: '0.14em',
-                padding: '14px 32px',
-                border: '1px solid #000',
-                backgroundColor: 'transparent',
-                cursor: 'pointer',
-                textTransform: 'uppercase',
-              }}
-            >
-              Calcular de nuevo
-            </button>
-          </div>
-        ) : (
           <div
             style={{
               border: '1px solid #1a1a1a',
@@ -283,34 +241,47 @@ export default function BMICalculator() {
             )}
 
             {step === 3 && (
-              <form className="bmi-animate" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <p style={{ fontSize: '14px', color: '#555555', marginBottom: '8px' }}>Paso 3 · Recibe tu informe</p>
-                <div>
-                  <label style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#666666', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="tu@email.com"
-                    style={{
-                      width: '100%',
-                      padding: '10px 0',
-                      fontSize: '15px',
-                      border: 'none',
-                      borderBottom: '1px solid #000000',
-                      background: 'transparent',
-                      outline: 'none',
-                      fontFamily: 'inherit',
-                    }}
-                  />
-                </div>
-                <p style={{ fontSize: '12px', color: '#777777', lineHeight: 1.5 }}>
-                  Al enviar, aceptas recibir comunicaciones de NextHorizont con fines informativos y educativos. Puedes ejercer tus derechos RGPD en dpo@nexthorizont.com.
+              <div className="bmi-animate" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <p style={{ fontSize: '14px', color: '#555555', marginBottom: '8px' }}>Paso 3 · Tu resultado</p>
+                {esMenor ? (
+                  <p style={{ fontSize: '14px', color: '#333333', lineHeight: 1.6 }}>
+                    Las categorías de IMC de esta calculadora son para adultos. Si tienes menos de 18 años, consulta con tu
+                    pediatra o tu médico de familia.
+                  </p>
+                ) : (
+                  <>
+                    <div style={{ padding: '16px', backgroundColor: '#f4f4f5', borderLeft: '3px solid #000000' }}>
+                      <p style={{ fontSize: '16px', color: '#000000' }}>
+                        Tu IMC: <strong>{String(imc).replace('.', ',')}</strong> —{' '}
+                        <span style={{ display: 'inline-block' }}>{bmiCategory(imc)}</span>
+                      </p>
+                    </div>
+                    {imc < 18.5 ? (
+                      <p style={{ fontSize: '14px', color: '#333333', lineHeight: 1.6 }}>
+                        Con este resultado no está indicado perder peso. Si te preocupa tu peso o tu alimentación, habla con tu
+                        médico.
+                      </p>
+                    ) : (
+                      <>
+                        {comorbidities.length > 0 && (
+                          <p style={{ fontSize: '14px', color: '#333333', lineHeight: 1.6 }}>
+                            Has marcado: {comorbidities.join(', ')}. Indícalo también en el cuestionario, porque influye en la
+                            valoración.
+                          </p>
+                        )}
+                        <p style={{ fontSize: '14px', color: '#333333', lineHeight: 1.6 }}>
+                          El IMC es orientativo: no distingue grasa de músculo ni sustituye una valoración médica. El siguiente
+                          paso es el cuestionario clínico: es gratis, se tarda unos 5 minutos y el doctor lo lee antes de tu
+                          consulta.
+                        </p>
+                      </>
+                    )}
+                  </>
+                )}
+                <p style={{ fontSize: '12px', color: '#666666', lineHeight: 1.5 }}>
+                  Esta calculadora no guarda ni envía lo que has escrito.
                 </p>
-                <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
                   <button
                     type="button"
                     onClick={() => setStep(2)}
@@ -328,27 +299,29 @@ export default function BMICalculator() {
                   >
                     ← Atrás
                   </button>
-                  <button
-                    type="submit"
-                    style={{
-                      padding: '14px 28px',
-                      fontSize: '13px',
-                      fontWeight: 500,
-                      letterSpacing: '0.14em',
-                      color: '#ffffff',
-                      backgroundColor: '#000000',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    Enviar y recibir informe
-                  </button>
+                  {!esMenor && imc >= 18.5 && (
+                    <Link
+                      to="/empezar"
+                      style={{
+                        display: 'inline-block',
+                        padding: '14px 28px',
+                        fontSize: '13px',
+                        fontWeight: 500,
+                        letterSpacing: '0.14em',
+                        color: '#ffffff',
+                        backgroundColor: '#000000',
+                        border: '1px solid #000000',
+                        textDecoration: 'none',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      Empezar evaluación gratis →
+                    </Link>
+                  )}
                 </div>
-              </form>
+              </div>
             )}
           </div>
-        )}
       </div>
     </section>
   )

@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+import AvisoIA from '../components/AvisoIA'
+
 gsap.registerPlugin(ScrollTrigger)
 
 const capabilities = [
@@ -96,12 +98,13 @@ export default function TechnologySection() {
           }}
         >
           {/* Left: biomarcadores image */}
-          <div className="tech-animate">
+          <div className="tech-animate" style={{ position: 'relative' }}>
             <img
               src="/images/biomarcadores-clinicos.png"
               alt="Dashboard de biomarcadores clínicos con monitor de tendencias, fonendoscopio y receta médica"
               style={{ width: '100%', height: 'auto', display: 'block' }}
             />
+            <AvisoIA />
           </div>
 
           {/* Right: capabilities grid */}
@@ -181,8 +184,8 @@ export default function TechnologySection() {
               color: 'rgba(255,255,255,0.65)',
             }}
           >
-            <strong style={{ color: 'rgba(255,255,255,0.9)' }}>Disclaimer:</strong>{' '}
-            El diagnóstico, la indicación de tratamiento y cualquier decisión clínica son siempre realizados por el Dr. Martínez Escobar. Los sistemas de IA actúan como apoyo educativo y administrativo, conformes con EU AI Act 2024/1689 · Green Zone. No toman decisiones diagnósticas autónomas.
+            <strong style={{ color: 'rgba(255,255,255,0.9)' }}>Aviso:</strong>{' '}
+            El diagnóstico, la indicación de tratamiento y cualquier decisión clínica corresponden siempre al Dr. Martínez Escobar. Los sistemas de inteligencia artificial sirven de apoyo educativo y administrativo y no toman decisiones clínicas.
           </p>
         </div>
       </div>

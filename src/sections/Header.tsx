@@ -53,8 +53,8 @@ type NavItem =
 
 const navItems: NavItem[] = [
   { label: 'Programas',      target: '#works' },
+  { label: 'Libros',         href: 'https://libros.diettissima.es/' },
   { label: 'Cómo funciona',  target: '#capabilities' },
-  { label: 'Cursos',         href: 'https://cursos.nexthorizont.com', external: true },
   { label: 'Contacto',       target: '#footer' },
   { label: 'Sobre nosotros', route: '/quienes-somos' },
 ]
@@ -199,7 +199,7 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
           }
         }}
       >
-        NEXTHORIZONT
+        DIETTISSIMA
       </div>
 
       <nav
@@ -215,8 +215,9 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
             <NavItem
               key={item.label}
               label={item.label}
+              href={'href' in item ? item.href : undefined}
               overHero={overHero}
-              onClick={() => handleNavItemClick(item)}
+              onClick={'href' in item ? undefined : () => handleNavItemClick(item)}
             />
           ))}
         </div>
@@ -284,9 +285,14 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
           - >=900px: hide hamburger (default), show desktop items
           The CTA stays visible at all widths (per UX decision). */}
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 1200px) {
           .header-nav-items { display: none !important; }
           .header-hamburger { display: inline-flex !important; }
+          .header-hamburger { align-self: center; }
+        }
+        @media (max-width: 480px) {
+          .cta-halo-button { padding: 10px 12px !important; font-size: 11px !important; letter-spacing: 0.04em !important; }
+          .cta-halo-button > span[aria-hidden] { display: none !important; }
         }
       `}</style>
     </header>
@@ -299,10 +305,12 @@ function NavItem({
   label,
   overHero,
   onClick,
+  href,
 }: {
   label: string
   overHero: boolean
-  onClick: () => void
+  onClick?: () => void
+  href?: string
 }) {
   const [hovered, setHovered] = useState(false)
 
@@ -310,12 +318,8 @@ function NavItem({
   const hoverBg = overHero ? '#ffffff' : '#000000'
   const hoverFg = overHero ? '#000000' : '#ffffff'
 
-  return (
-    <button
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={onClick}
-      style={{
+  const estilo: React.CSSProperties = {
+        textDecoration: 'none',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -331,8 +335,21 @@ function NavItem({
         whiteSpace: 'nowrap',
         fontFamily: '"Helvetica Neue", sans-serif',
         textTransform: 'uppercase',
-      }}
-    >
+      }
+  const alPasar = {
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => setHovered(false),
+  }
+
+  if (href) {
+    return (
+      <a href={href} {...alPasar} style={estilo}>
+        {label}
+      </a>
+    )
+  }
+  return (
+    <button {...alPasar} onClick={onClick} style={estilo}>
       {label}
     </button>
   )
@@ -605,11 +622,9 @@ function MobileOverlay({
             flex: 1,
           }}
         >
-          {items.map((item, idx) => (
-            <button
-              key={item.label}
-              onClick={() => onItemClick(item)}
-              style={{
+          {items.map((item, idx) => {
+            const estilo: React.CSSProperties = {
+                textDecoration: 'none',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -627,12 +642,23 @@ function MobileOverlay({
                 textAlign: 'left',
                 fontFamily: 'inherit',
                 width: '100%',
-              }}
-            >
+              }
+            const contenido = (
+              <>
               <span>{item.label}</span>
               <span aria-hidden="true" style={{ opacity: 0.4, fontSize: '18px' }}>→</span>
-            </button>
-          ))}
+              </>
+            )
+            return 'href' in item ? (
+              <a key={item.label} href={item.href} style={estilo}>
+                {contenido}
+              </a>
+            ) : (
+              <button key={item.label} onClick={() => onItemClick(item)} style={estilo}>
+                {contenido}
+              </button>
+            )
+          })}
         </nav>
 
         {/* Bottom CTA — same Evaluación gratis with subtle blue glow */}

@@ -1,13 +1,29 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Fuente from '../components/Fuente'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const stats = [
-  { value: '70%', label: 'españoles con exceso de peso' },
-  { value: '95%', label: 'fracaso de dietas convencionales a 5 años' },
-  { value: '-15%', label: 'pérdida media con GLP-1 + seguimiento médico' },
+  {
+    value: '55,8 %',
+    label: 'de los adultos en España tiene sobrepeso u obesidad',
+    src: 'AESAN, estudio ENE-COVID (2020)',
+    url: 'https://www.aesan.gob.es/nutricion/datos-sobrepeso-obesidad',
+  },
+  {
+    value: '>3 kg',
+    label: 'es la pérdida que se mantiene, de media, 5 años después de un programa estructurado',
+    src: 'Anderson y cols., Am J Clin Nutr (2001), con estudios de EE. UU.',
+    url: 'https://doi.org/10.1093/ajcn/74.5.579',
+  },
+  {
+    value: '5–10 %',
+    label: 'de peso perdido ya se asocia a mejor glucosa, tensión y triglicéridos en personas con diabetes tipo 2',
+    src: 'Wing y cols., Diabetes Care (2011)',
+    url: 'https://doi.org/10.2337/dc10-2415',
+  },
 ]
 
 export default function ProblemSection() {
@@ -95,13 +111,22 @@ export default function ProblemSection() {
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '520px' }}>
             <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'rgba(255,255,255,0.78)' }}>
-              El 70% de adultos en España tienen sobrepeso u obesidad, según datos de AESAN. No es un problema de voluntad: es un desajuste metabólico complejo.
+              La{' '}
+              <Fuente
+                texto="Organización Mundial de la Salud"
+                url="https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight"
+              />{' '}
+              considera la obesidad una enfermedad crónica, con tendencia a recaer. No es un problema de voluntad.
             </p>
             <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'rgba(255,255,255,0.78)' }}>
-              Las hormonas de hambre (grelina) y saciedad (leptina), junto con la resistencia a la insulina, hacen que el organismo luche contra la pérdida de peso.
+              Al perder peso, el cuerpo reacciona: baja la leptina, sube la grelina y aumenta el hambre. Un año después,
+              esos cambios seguían ahí (
+              <Fuente texto="Sumithran y cols., N Engl J Med, 2011" url="https://doi.org/10.1056/NEJMoa1105816" />
+              ).
             </p>
             <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'rgba(255,255,255,0.78)' }}>
-              Las dietas convencionales fracasan en el 95% de los casos a 5 años porque no abordan la fisiología subyacente. Nuestro enfoque sí lo hace.
+              Por eso es frecuente recuperar parte del peso, y por eso el seguimiento médico forma parte del tratamiento
+              desde el principio.
             </p>
           </div>
         </div>
@@ -143,6 +168,16 @@ export default function ProblemSection() {
                 }}
               >
                 {stat.label}
+              </p>
+              <p
+                style={{
+                  fontSize: '12px',
+                  lineHeight: 1.5,
+                  color: 'rgba(255,255,255,0.65)',
+                  marginTop: '6px',
+                }}
+              >
+                Fuente: <Fuente texto={stat.src} url={stat.url} />
               </p>
             </div>
           ))}
