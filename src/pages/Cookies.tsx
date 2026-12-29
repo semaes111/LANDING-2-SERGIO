@@ -88,7 +88,7 @@ export default function Cookies() {
       <section>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>6. Cambios en la política de cookies</h2>
         <p>
-          NextHorizont AI SL se reserva el derecho a modificar esta política de cookies en cualquier
+          NEXT HORIZONT AI, S.L. se reserva el derecho a modificar esta política de cookies en cualquier
           momento para adaptarla a novedades legislativas o cambios en nuestros servicios. Te
           recomendamos revisarla periódicamente. Cualquier cambio sustancial te será notificado
           mediante el banner de cookies en tu próxima visita.

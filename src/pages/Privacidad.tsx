@@ -84,7 +84,7 @@ export default function Privacidad() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>6. Seguridad de la información</h2>
         <p>
-          NextHorizont AI SL adopta las medidas técnicas y organizativas necesarias para garantizar
+          NEXT HORIZONT AI, S.L. adopta las medidas técnicas y organizativas necesarias para garantizar
           la seguridad de los datos de carácter personal y evitar su alteración, pérdida, tratamiento
           o acceso no autorizado, habida cuenta del estado de la tecnología, la naturaleza de los
           datos almacenados y los riesgos a que están expuestos. Los datos de salud se tratan como

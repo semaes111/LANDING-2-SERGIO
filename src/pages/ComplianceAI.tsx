@@ -6,7 +6,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>1. Alcance y aplicabilidad</h2>
         <p>
-          El presente documento describe el cumplimiento de NextHorizont AI SL con el{' '}
+          El presente documento describe el cumplimiento de NEXT HORIZONT AI, S.L. con el{' '}
           <strong>Reglamento (UE) 2024/1689</strong> del Parlamento Europeo y del Consejo, de 13 de
           junio de 2024, por el que se establecen normas armonizadas en materia de sistemas de
           inteligencia artificial (EU AI Act), aplicable con carácter general desde el{' '}
@@ -17,7 +17,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>2. Clasificación del sistema de IA</h2>
         <p style={{ marginBottom: '16px' }}>
-          Los sistemas de inteligencia artificial que NextHorizont AI SL usa en diettissima.es y en la
+          Los sistemas de inteligencia artificial que NEXT HORIZONT AI, S.L. usa en diettissima.es y en la
           plataforma de seguimiento clínico son de <strong>apoyo, sin decisión clínica</strong>. En
           concreto:
         </p>
@@ -69,7 +69,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>4. Medidas de mitigación de riesgos</h2>
         <p style={{ marginBottom: '16px' }}>
-          NextHorizont AI SL aplica las siguientes medidas de gobernanza de IA:
+          NEXT HORIZONT AI, S.L. aplica las siguientes medidas de gobernanza de IA:
         </p>
         <ul style={{ listStyle: 'disc', paddingLeft: '24px', marginBottom: '16px' }}>
           <li>
@@ -95,7 +95,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>5. Protección de datos en sistemas de IA</h2>
         <p>
-          Los sistemas de IA de NextHorizont AI SL procesan datos de salud (categoría especial
+          Los sistemas de IA de NEXT HORIZONT AI, S.L. procesan datos de salud (categoría especial
           según art. 9 RGPD). Garantizamos que dichos datos: (a) no se utilizan para entrenar
           modelos de IA de terceros sin consentimiento expreso; (b) se anonimizan cuando se
           utilizan para análisis estadístico o mejora de algoritmos; (c) se almacenan en
@@ -107,7 +107,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>6. Documentación técnica</h2>
         <p>
-          NextHorizont AI SL mantiene documentación técnica actualizada de todos los sistemas de
+          NEXT HORIZONT AI, S.L. mantiene documentación técnica actualizada de todos los sistemas de
           IA desplegados, incluyendo: descripción del sistema, datos de entrenamiento, métricas de
           rendimiento, medidas de mitigación de riesgos y procedimientos de supervisión humana.
           Dicha documentación está disponible para las autoridades competentes a solicitud.
@@ -117,7 +117,7 @@ export default function ComplianceAI() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>7. Reclasificación futura</h2>
         <p>
-          NextHorizont AI SL se compromete a reevaluar la clasificación de sus sistemas de IA
+          NEXT HORIZONT AI, S.L. se compromete a reevaluar la clasificación de sus sistemas de IA
           ante cualquier cambio significativo en su funcionalidad o en la regulación aplicable.
           En caso de que un sistema de IA evolucione hacia una categoría de riesgo superior
           (por ejemplo, sistema de IA de alto riesgo en el ámbito sanitario), se aplicarán

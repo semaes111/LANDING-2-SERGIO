@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { rooms } from '../data/rooms'
 import AvisoIA from '../components/AvisoIA'
-import { textoPrecio, usePrecios } from '../lib/precios'
+import { importe, textoPrecio, usePrecios } from '../lib/precios'
 import { enlaceWhatsApp } from '../lib/sitio'
 import NotFound from './NotFound'
 
@@ -132,6 +132,26 @@ export default function Programa() {
           >
             {room.tagline}
           </p>
+
+          {room.respuesta && (
+            <div
+              style={{
+                borderLeft: '3px solid #000000',
+                paddingLeft: '24px',
+                marginBottom: '48px',
+                maxWidth: '680px',
+              }}
+            >
+              <h2 style={{ fontSize: '20px', fontWeight: 500, letterSpacing: '-0.01em', color: '#000000', margin: '0 0 12px' }}>
+                {room.respuesta.q}
+              </h2>
+              <p style={{ fontSize: '17px', lineHeight: 1.65, color: '#333333', margin: 0 }}>
+                {room.respuesta.a
+                  .replace('{precio}', importe(prices[room.priceCode]))
+                  .replace('{seguimiento}', importe(prices.seguimiento))}
+              </p>
+            </div>
+          )}
 
           {room.description.map((p, i) => (
             <p

@@ -5,6 +5,8 @@ export interface Room {
   /** Título y descripción para buscadores. {precio} se cambia por el importe vigente. */
   seoTitle?: string
   seoDescription?: string
+  /** Respuesta directa al principio de la ficha. {precio} y {seguimiento} se cambian por los importes vigentes. */
+  respuesta?: { q: string; a: string }
   title: string
   client: string
   img: string
@@ -30,6 +32,10 @@ export const rooms: Room[] = [
     seoTitle: 'Reset Metabólico 90 días: programa médico | Diettissima',
     seoDescription:
       'Programa de 90 días para tratar la obesidad: 1 primera consulta, 4 seguimientos, plan de nutrición y app. {precio}, pago único. Presencial en El Ejido u online.',
+    respuesta: {
+      q: '¿Cuánto cuesta el Reset Metabólico 90 días?',
+      a: 'Cuesta {precio}, en un pago único. Incluye 1 primera consulta, 4 seguimientos, un plan de nutrición individual y la app con recordatorios. Es presencial en El Ejido (Almería) u online. Los medicamentos no están incluidos.',
+    },
     title: 'Reset Metabólico 90 días',
     client: 'Pacientes',
     img: '/images/program-reset.webp',
@@ -58,6 +64,10 @@ export const rooms: Room[] = [
     seoTitle: 'Primera consulta de obesidad en El Ejido | Diettissima',
     seoDescription:
       'Historia clínica, valoración de tu caso y plan de tratamiento individual con el Dr. Sergio Martínez Escobar. {precio}. Presencial en El Ejido u online.',
+    respuesta: {
+      q: '¿Cuánto cuesta la primera consulta de obesidad?',
+      a: 'Cuesta {precio}, presencial en El Ejido (Almería) u online. La hace el Dr. Sergio Martínez Escobar e incluye la historia clínica completa, la valoración de tu caso y un plan de tratamiento individual. Cada consulta de seguimiento cuesta {seguimiento}.',
+    },
     title: 'Primera consulta',
     client: 'Pacientes',
     img: '/images/program-glp1.webp',
@@ -87,6 +97,10 @@ export const rooms: Room[] = [
     seoTitle: 'Curso de Nutrición Clínica (próximamente) | Diettissima',
     seoDescription:
       'Curso digital para aprender a comer desde la evidencia científica, sin dogmas ni dietas milagro. En preparación: todavía no se puede contratar.',
+    respuesta: {
+      q: '¿Ya se puede contratar el curso?',
+      a: 'No, todavía está en preparación. Será un curso 100 % online para pacientes, con 12 módulos en vídeo.',
+    },
     title: 'Curso de Nutrición Clínica',
     client: 'Pacientes',
     img: '/images/program-nutricion.webp',
@@ -141,6 +155,10 @@ export const rooms: Room[] = [
     seoTitle: 'Control del Peso Premium: seguimiento mensual | Diettissima',
     seoDescription:
       'Revisión médica al mes, control de la analítica, ajuste del tratamiento y app de seguimiento. {precio}, sin permanencia. Presencial en El Ejido u online.',
+    respuesta: {
+      q: '¿Cuánto cuesta el seguimiento médico mensual?',
+      a: 'Control del Peso Premium cuesta {precio}, sin permanencia. Incluye una revisión médica al mes, control de la analítica, ajuste del tratamiento y la app de seguimiento. Es presencial en El Ejido (Almería) u online.',
+    },
     title: 'Control del Peso Premium',
     client: 'Pacientes',
     img: '/images/program-peso.webp',
@@ -170,6 +188,10 @@ export const rooms: Room[] = [
     seoTitle: 'Formación en obesidad para profesionales | Diettissima',
     seoDescription:
       'Formación continua en medicina metabólica y tratamiento de la obesidad para médicos, endocrinos, nutricionistas y farmacéuticos. 20 horas online, {precio}.',
+    respuesta: {
+      q: '¿Cuánto cuesta y cuánto dura la formación?',
+      a: 'Cuesta {precio}, en un pago único. Son 20 horas de vídeo online, con acceso durante 1 año, para médicos, endocrinos, nutricionistas y farmacéuticos.',
+    },
     title: 'Programa para Profesionales',
     client: 'Profesionales',
     img: '/images/dr-receta-biomarcadores.webp',
