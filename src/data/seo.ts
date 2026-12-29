@@ -11,7 +11,7 @@ const PAGINAS: Record<string, Ficha> = {
       'Valoración y tratamiento médico de la obesidad en El Ejido con el Dr. Sergio Martínez Escobar. Primera consulta {primera_consulta}, seguimiento {seguimiento}. Presencial u online.',
   },
   '/quienes-somos': {
-    titulo: 'Quiénes somos: clínica de obesidad en El Ejido | Diettissima',
+    titulo: 'Quiénes somos: consulta de obesidad en El Ejido | Diettissima',
     descripcion:
       'Tratamos la obesidad como una enfermedad desde 2017, con valoración médica, nutrición y seguimiento. Dirección médica: Dr. Sergio Martínez Escobar.',
   },

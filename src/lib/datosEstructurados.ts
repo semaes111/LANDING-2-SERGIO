@@ -1,4 +1,4 @@
-import { ACADEMIC_CREDENTIALS, DOCTOR } from '../data/doctor'
+import { DOCTOR } from '../data/doctor'
 import { PREGUNTAS_CONSULTA, PREGUNTAS_CUESTIONARIO } from '../data/faq'
 import { rooms, type Room } from '../data/rooms'
 import { metaDe, rutaDe } from '../data/seo'
@@ -93,11 +93,20 @@ const doctor: Nodo = {
   identifier: { '@type': 'PropertyValue', propertyID: `Nº de colegiado (${DOCTOR.colegio})`, value: DOCTOR.colegiado },
   memberOf: { '@type': 'Organization', name: DOCTOR.colegio },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de Granada' },
-  hasCredential: ACADEMIC_CREDENTIALS.map(({ title, detail }) => ({
-    '@type': 'EducationalOccupationalCredential',
-    name: title,
-    description: detail,
-  })),
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Especialista en Medicina Intensiva',
+      credentialCategory: 'Especialidad médica',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Doctorado en Medicina (Suma Cum Laude)',
+      credentialCategory: 'Doctorado',
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Universidad de Granada' },
+    },
+  ],
+  award: 'Premio Mejor Tesis Doctoral 2004, Ilustre Colegio de Médicos de Almería',
   knowsAbout: ['Obesidad', 'Medicina metabólica', 'Medicina Intensiva'],
 }
 
