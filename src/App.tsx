@@ -11,12 +11,21 @@ import { metaDe } from './data/seo'
 import { ponerCabecera } from './lib/cabecera'
 import { PRECIOS_GUARDADOS } from './lib/precios'
 
-const Inicio = lazy(() => import('./pages/Inicio'))
-const Programa = lazy(() => import('./pages/Programa'))
-const Doctor = lazy(() => import('./pages/Doctor'))
-const QuienesSomos = lazy(() => import('./pages/QuienesSomos'))
-const PreguntasFrecuentes = lazy(() => import('./pages/PreguntasFrecuentes'))
-const Empezar = lazy(() => import('./pages/Empezar'))
+// Cada página va en su archivo. Las más visitadas se traen por adelantado: ver useAdelantar.
+const PRINCIPALES = {
+  Inicio: () => import('./pages/Inicio'),
+  Programa: () => import('./pages/Programa'),
+  Doctor: () => import('./pages/Doctor'),
+  QuienesSomos: () => import('./pages/QuienesSomos'),
+  PreguntasFrecuentes: () => import('./pages/PreguntasFrecuentes'),
+  Empezar: () => import('./pages/Empezar'),
+}
+const Inicio = lazy(PRINCIPALES.Inicio)
+const Programa = lazy(PRINCIPALES.Programa)
+const Doctor = lazy(PRINCIPALES.Doctor)
+const QuienesSomos = lazy(PRINCIPALES.QuienesSomos)
+const PreguntasFrecuentes = lazy(PRINCIPALES.PreguntasFrecuentes)
+const Empezar = lazy(PRINCIPALES.Empezar)
 const AvisoLegal = lazy(() => import('./pages/AvisoLegal'))
 const Privacidad = lazy(() => import('./pages/Privacidad'))
 const Cookies = lazy(() => import('./pages/Cookies'))
@@ -73,12 +82,26 @@ function useDesplazamiento() {
   }, [key])
 }
 
+/** Con la página ya abierta y en calma, trae las demás (unos 40 KB) para que cambiar de una a otra sea inmediato. */
+function useAdelantar() {
+  useEffect(() => {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+    if (connection?.saveData) return
+    const id = window.setTimeout(() => {
+      // Si falla, no pasa nada: se pedirán al abrirlas.
+      for (const traer of Object.values(PRINCIPALES)) traer().catch(() => {})
+    }, 3000)
+    return () => window.clearTimeout(id)
+  }, [])
+}
+
 export default function App() {
   const scrollRef = useRef({ y: 0, speed: 0 })
   const { pathname } = useLocation()
   const [abiertaPorPortada] = useState(pathname === '/')
 
   useDesplazamiento()
+  useAdelantar()
   useEffect(() => ponerCabecera(metaDe(pathname, PRECIOS_GUARDADOS)), [pathname])
 
   useEffect(() => {

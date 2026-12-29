@@ -38,6 +38,11 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(png|jpe?g|webp|svg|ico|mp4|webm|woff2?)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
+  # Archivos que solo usaba la web anterior: si un navegador los pide, es que guarda una copia vieja de la página.
+  # Con esta cabecera la borra y la próxima vez abre la nueva. Se puede quitar en febrero de 2027.
+  <FilesMatch "^(index-(CETzIQG2|libros-|fase1-|fase2-).*\.js|index-DdHA487C\.css|(hero|spatial)-medical\.mp4)$">
+    Header set Clear-Site-Data '"cache"'
+  </FilesMatch>
   # Paginas: el navegador pregunta siempre si hay version nueva
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
