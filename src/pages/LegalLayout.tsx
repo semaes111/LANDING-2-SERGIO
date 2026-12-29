@@ -33,7 +33,7 @@ export default function LegalLayout({ title, children }: LegalLayoutProps) {
             textTransform: 'uppercase',
           }}
         >
-          NEXTHORIZONT
+          DIETTISSIMA
         </Link>
         <Link
           to="/"
@@ -71,7 +71,7 @@ export default function LegalLayout({ title, children }: LegalLayoutProps) {
         <p
           style={{
             fontSize: '13px',
-            color: '#888888',
+            color: '#666666',
             marginBottom: '60px',
           }}
         >

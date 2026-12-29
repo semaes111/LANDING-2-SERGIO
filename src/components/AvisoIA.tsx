@@ -4,12 +4,15 @@ import type { CSSProperties } from 'react'
 export default function AvisoIA({
   texto = 'Imagen creada con IA',
   posicion = { top: '14px', right: '14px' },
+  className,
 }: {
   texto?: string
   posicion?: CSSProperties
+  className?: string
 }) {
   return (
     <span
+      className={className}
       style={{
         position: 'absolute',
         ...posicion,

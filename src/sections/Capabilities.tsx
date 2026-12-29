@@ -21,8 +21,10 @@ export default function Capabilities() {
       }}
     >
       <img
-        src="/images/program-glp1.jpg"
+        src="/images/program-glp1.webp"
         alt=""
+        loading="lazy"
+        decoding="async"
         style={{
           position: 'absolute',
           top: 0,
@@ -140,7 +142,7 @@ export default function Capabilities() {
                     fontWeight: 500,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.45)',
+                    color: 'rgba(255,255,255,0.7)',
                     margin: '0 0 4px',
                   }}
                 >

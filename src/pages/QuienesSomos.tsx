@@ -1,8 +1,6 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef } from 'react'
+import { Link } from 'react-router'
 import {
-  GraduationCap,
   Microscope,
   Stethoscope,
   Sparkles,
@@ -15,8 +13,10 @@ import TextRevealOnScroll from '../components/effects/TextRevealOnScroll'
 import { BentoGrid, BentoCard, BENTO_RESPONSIVE_CSS } from '../components/effects/BentoGrid'
 import AvisoIA from '../components/AvisoIA'
 import NumberTicker from '../components/effects/NumberTicker'
-
-gsap.registerPlugin(ScrollTrigger)
+import { CargosHospitalarios, TrayectoriaAcademica } from '../components/Credenciales'
+import LlamadaFinal from '../components/LlamadaFinal'
+import { useAparicion } from '../hooks/useAparicion'
+import { useEnNavegador } from '../hooks/useEnNavegador'
 
 /**
  * Quiénes Somos — about page for Centro NextHorizont Health.
@@ -82,74 +82,17 @@ const DIFFERENTIATORS: DiffValue[] = [
   },
 ]
 
-type Credential = { title: string; detail: string }
-
-const ACADEMIC_CREDENTIALS: Credential[] = [
-  { title: 'Doctorado Suma Cum Laude', detail: 'Universidad de Granada' },
-  { title: 'Premio Mejor Tesis Doctoral 2004', detail: 'Ilustre Colegio de Médicos de Almería' },
-  { title: 'Beca Río Hortega · ISCIII', detail: 'Bio-nanoingeniería' },
-  { title: 'Especialista en Medicina Intensiva', detail: 'Hospital Torrecárdenas' },
-  { title: 'Postdoctorado', detail: 'Arizona State University · Bioengineering' },
-  { title: 'Postdoctorado', detail: 'Georgia Tech · Physics of Soft Matter' },
-]
-
-const CLINICAL_ROLES: string[] = [
-  'Director Médico Asistencial del Hospital de Poniente (El Ejido) y Hospital de Alta Resolución del Toyo (Almería)',
-  'Director del Área Integrada de Cuidados Críticos y Urgencias · APHPO',
-  'Responsable de UCI · Agencia Pública Hospital de Poniente',
-]
-
-const KPIS: { value: number; suffix?: string; prefix?: string; label: string }[] = [
-  { value: 5000, prefix: '+', label: 'Pacientes atendidos' },
-  { value: new Date().getFullYear() - 2017, suffix: ' años', label: 'Tratando la obesidad, desde 2017' },
-  { value: 50, prefix: '+', label: 'Publicaciones internacionales indexadas' },
-  { value: 25, prefix: '+', suffix: ' años', label: 'En medicina hospitalaria' },
-]
-
 export default function QuienesSomos() {
   const sectionRef = useRef<HTMLDivElement>(null)
+  const anio = useEnNavegador(() => new Date().getFullYear(), __ANIO__)
+  useAparicion(sectionRef, 'qs-fade-up')
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [])
-
-  useEffect(() => {
-    const root = sectionRef.current
-    if (!root) return
-
-    const ctx = gsap.context(() => {
-      // Each .qs-fade-up gets its OWN ScrollTrigger so animations fire as
-      // each element enters viewport, not all at once. Using toArray + per-
-      // element trigger is the canonical GSAP pattern for stagger-on-scroll
-      // across long pages (the previous single-trigger approach animated
-      // everything together as soon as the first element entered viewport,
-      // making elements below the fold appear pre-animated).
-      const elements = gsap.utils.toArray<HTMLElement>('.qs-fade-up')
-      elements.forEach((el) => {
-        gsap.from(el, {
-          y: 32,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
-        })
-      })
-    }, root)
-
-    // Force a refresh so triggers register against the current Lenis-driven
-    // scroll position. Without this, triggers created right after a route
-    // change can be evaluated against stale layout measurements.
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 50)
-
-    return () => {
-      window.clearTimeout(refreshTimer)
-      ctx.revert()
-    }
-  }, [])
+  const kpis = [
+    { value: 5000, prefix: '+', label: 'Pacientes atendidos' },
+    { value: anio - 2017, suffix: ' años', label: 'Tratando la obesidad, desde 2017' },
+    { value: 50, prefix: '+', label: 'Publicaciones internacionales indexadas' },
+    { value: 25, prefix: '+', suffix: ' años', label: 'En medicina hospitalaria' },
+  ]
 
   return (
     <div ref={sectionRef} style={{ backgroundColor: '#ffffff' }}>
@@ -289,7 +232,7 @@ export default function QuienesSomos() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.5)',
+              color: 'rgba(0,0,0,0.6)',
               textTransform: 'uppercase',
               margin: 0,
               marginBlockEnd: '20px',
@@ -357,118 +300,19 @@ export default function QuienesSomos() {
                 }}
               >
                 Director Médico de Diettissima · Especialista en Medicina Intensiva · Doctor en
-                Medicina por la Universidad de Granada (Suma Cum Laude).
+                Medicina por la Universidad de Granada (Suma Cum Laude).{' '}
+                <Link
+                  to="/dr-sergio-martinez-escobar"
+                  style={{ color: '#0a0a0a', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                >
+                  Ver su perfil
+                </Link>
               </p>
             </div>
 
             <div>
-              <div
-                className="qs-fade-up"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  marginBlockEnd: '20px',
-                }}
-              >
-                <GraduationCap size={20} color="#0a0a0a" strokeWidth={1.5} />
-                <p
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 500,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    color: '#0a0a0a',
-                    margin: 0,
-                  }}
-                >
-                  Trayectoria académica
-                </p>
-              </div>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: 0,
-                  marginBlockEnd: '40px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                }}
-              >
-                {ACADEMIC_CREDENTIALS.map((c) => (
-                  <li
-                    key={c.title}
-                    className="qs-fade-up"
-                    style={{
-                      borderBottom: '1px solid rgba(0,0,0,0.08)',
-                      padding: '14px 0',
-                    }}
-                  >
-                    <p style={{ fontSize: '15px', fontWeight: 500, color: '#0a0a0a', margin: 0 }}>
-                      {c.title}
-                    </p>
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        color: '#555555',
-                        margin: 0,
-                        marginBlockStart: '4px',
-                      }}
-                    >
-                      {c.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-
-              <div
-                className="qs-fade-up"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  marginBlockEnd: '20px',
-                }}
-              >
-                <Stethoscope size={20} color="#0a0a0a" strokeWidth={1.5} />
-                <p
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 500,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    color: '#0a0a0a',
-                    margin: 0,
-                  }}
-                >
-                  Cargos hospitalarios desempeñados
-                </p>
-              </div>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: 0,
-                  display: 'flex',
-                  flexDirection: 'column',
-                }}
-              >
-                {CLINICAL_ROLES.map((role) => (
-                  <li
-                    key={role}
-                    className="qs-fade-up"
-                    style={{
-                      borderBottom: '1px solid rgba(0,0,0,0.08)',
-                      padding: '14px 0',
-                      fontSize: '14px',
-                      lineHeight: 1.5,
-                      color: '#333333',
-                    }}
-                  >
-                    {role}
-                  </li>
-                ))}
-              </ul>
+              <TrayectoriaAcademica clase="qs-fade-up" style={{ marginBlockEnd: '40px' }} />
+              <CargosHospitalarios clase="qs-fade-up" />
             </div>
           </div>
         </div>
@@ -519,7 +363,7 @@ export default function QuienesSomos() {
               gap: 'clamp(32px, 4vw, 48px)',
             }}
           >
-            {KPIS.map((kpi) => (
+            {kpis.map((kpi) => (
               <div
                 key={kpi.label}
                 className="qs-fade-up"
@@ -559,103 +403,7 @@ export default function QuienesSomos() {
         </div>
       </section>
 
-      {/* CTA final — light band */}
-      <section
-        style={{
-          backgroundColor: '#ffffff',
-          padding: 'clamp(100px, 12vh, 140px) clamp(20px, 4vw, 60px)',
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-          <h2
-            className="qs-fade-up"
-            style={{
-              fontSize: 'clamp(28px, 4vw, 48px)',
-              fontWeight: 400,
-              letterSpacing: '-0.025em',
-              lineHeight: 1.1,
-              color: '#0a0a0a',
-              margin: 0,
-              marginBlockEnd: '24px',
-            }}
-          >
-            ¿Listo para empezar?
-          </h2>
-          <p
-            className="qs-fade-up"
-            style={{
-              fontSize: '16px',
-              lineHeight: 1.6,
-              color: '#555555',
-              margin: 0,
-              marginBlockEnd: '40px',
-            }}
-          >
-            La primera consulta incluye una evaluación clínica completa y un plan personalizado.
-            Atención médica directa, sin formularios largos.
-          </p>
-          <div
-            className="qs-fade-up"
-            style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}
-          >
-            <a
-              href="/#precios"
-              style={{
-                display: 'inline-block',
-                padding: '14px 28px',
-                fontSize: '13px',
-                fontWeight: 500,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                color: '#ffffff',
-                backgroundColor: '#0a0a0a',
-                border: '1px solid #0a0a0a',
-                borderRadius: '10px',
-                textDecoration: 'none',
-                fontFamily: '"Helvetica Neue", sans-serif',
-                transition: 'transform 0.18s ease',
-              }}
-              onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-1px)'
-              }}
-              onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)'
-              }}
-            >
-              Ver planes y precios
-            </a>
-            <a
-              href="https://wa.me/34640056272?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20Sobre%20Nosotros%20de%20Diettissima.%20Me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-block',
-                padding: '14px 28px',
-                fontSize: '13px',
-                fontWeight: 500,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                color: '#0a0a0a',
-                backgroundColor: 'transparent',
-                border: '1px solid #0a0a0a',
-                borderRadius: '10px',
-                textDecoration: 'none',
-                fontFamily: '"Helvetica Neue", sans-serif',
-                transition: 'background-color 0.18s ease',
-              }}
-              onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(0,0,0,0.05)'
-              }}
-              onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent'
-              }}
-            >
-              Pregúntanos por WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
+      <LlamadaFinal clase="qs-fade-up" mensaje="Hola, vengo de la página Sobre Nosotros de Diettissima. Me gustaría más información." />
     </div>
   )
 }

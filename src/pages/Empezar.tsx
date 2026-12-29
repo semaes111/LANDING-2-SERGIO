@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { Clock, ShieldCheck, FileText, ChevronDown } from 'lucide-react'
 import WordsPullUp from '../components/effects/WordsPullUp'
 import TextRevealOnScroll from '../components/effects/TextRevealOnScroll'
+import { PREGUNTAS_CUESTIONARIO } from '../data/faq'
+import { useAparicion } from '../hooks/useAparicion'
 import { FUNCTIONS_URL, supabaseHeaders } from '../lib/supabase'
-
-gsap.registerPlugin(ScrollTrigger)
 
 /**
  * /empezar — Patient registration entry page for Centro NextHorizont Health.
@@ -39,7 +38,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Same regex as the Edge Function (api/registro.ts) for client-side
 // validation. Defense in depth: identical rules client and server.
-const NAME_REGEX = /^[\p{L}\p{M}\s'’\-\.]{3,80}$/u
+const NAME_REGEX = /^[\p{L}\p{M}\s'’\-.]{3,80}$/u
 const PHONE_REGEX = /^[+\d\s\-()]{6,20}$/
 
 type SubmitState =
@@ -60,40 +59,7 @@ export default function Empezar() {
   const telefonoValid = PHONE_REGEX.test(telefono.trim())
   const formValid = nombreValid && telefonoValid && consent
 
-  // ---------------------- Page entrance animations ----------------------
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [])
-
-  useEffect(() => {
-    const root = sectionRef.current
-    if (!root) return
-
-    const ctx = gsap.context(() => {
-      const elements = gsap.utils.toArray<HTMLElement>('.emp-fade-up')
-      elements.forEach((el) => {
-        gsap.from(el, {
-          y: 32,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
-        })
-      })
-    }, root)
-
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 50)
-
-    return () => {
-      window.clearTimeout(refreshTimer)
-      ctx.revert()
-    }
-  }, [])
+  useAparicion(sectionRef, 'emp-fade-up')
 
   // ---------------------- Submit handler ----------------------
 
@@ -131,7 +97,7 @@ export default function Empezar() {
           ? data.error
           : 'No se pudo crear el registro. Inténtalo de nuevo.'
       setSubmitState({ status: 'error', message: errorMsg })
-    } catch (err) {
+    } catch {
       // Network error
       setSubmitState({
         status: 'error',
@@ -227,8 +193,8 @@ export default function Empezar() {
           </div>
 
           {/* CTA scroll-to-form */}
-          <a
-            href="#registro-form"
+          <Link
+            to="#registro-form"
             className="emp-fade-up"
             style={{
               display: 'inline-flex',
@@ -256,8 +222,8 @@ export default function Empezar() {
             }}
           >
             Comenzar mi evaluación
-            <ChevronDown size={16} />
-          </a>
+            <ChevronDown size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -277,7 +243,7 @@ export default function Empezar() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(10,10,10,0.55)',
+              color: 'rgba(10,10,10,0.65)',
               textTransform: 'uppercase',
               margin: 0,
               marginBottom: '20px',
@@ -414,6 +380,7 @@ export default function Empezar() {
 
             {submitState.status === 'error' && (
               <div
+                role="alert"
                 style={{
                   border: '1px solid rgba(220, 38, 38, 0.4)',
                   backgroundColor: 'rgba(254, 226, 226, 0.4)',
@@ -446,7 +413,7 @@ export default function Empezar() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(10,10,10,0.55)',
+              color: 'rgba(10,10,10,0.65)',
               textTransform: 'uppercase',
               margin: 0,
               marginBottom: '20px',
@@ -469,26 +436,9 @@ export default function Empezar() {
           </h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            <FaqItem
-              q="¿Cuánto tarda realmente?"
-              a="Entre 4 y 7 minutos. El cuestionario tiene 5 pasos y la mayoría son botones (no escribir). Si te paras, lo retomas con el mismo enlace durante 7 días."
-            />
-            <FaqItem
-              q="¿Es realmente gratis? ¿Qué hay después?"
-              a="El cuestionario clínico es gratis y sin compromiso. Te sirve a ti (entiendes tu situación) y a tu doctor (te recibe sabiendo lo que importa). Si después decides venir a consulta, tienes los precios de primera consulta y seguimiento siempre actualizados en la sección de precios de esta web."
-            />
-            <FaqItem
-              q="¿Quién verá mis datos?"
-              a="Sólo el doctor que te atienda y el equipo clínico autorizado. Cumplimos RGPD: datos cifrados, derecho a borrado, no se venden ni se ceden a terceros. Política completa en el enlace de Privacidad."
-            />
-            <FaqItem
-              q="¿Y si no quiero ir a consulta presencial?"
-              a="Sin problema. El seguimiento puede hacerse íntegramente online por telemedicina. El cuestionario te sirve igual: te dice qué tipo de abordaje encaja con tu caso."
-            />
-            <FaqItem
-              q="¿Y si me equivoco al rellenar?"
-              a="Puedes ir hacia atrás en cualquier momento. Cuando llegues a tu consulta, el doctor revisará todo contigo y matizamos lo que haga falta. No es un examen."
-            />
+            {PREGUNTAS_CUESTIONARIO.map((p) => (
+              <FaqItem key={p.q} {...p} />
+            ))}
           </div>
         </div>
       </section>
@@ -513,7 +463,7 @@ function BenefitItem({
       style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
     >
       <div style={{ color: 'rgba(255,255,255,0.85)' }}>{icon}</div>
-      <h3
+      <h2
         style={{
           fontSize: '17px',
           fontWeight: 500,
@@ -523,7 +473,7 @@ function BenefitItem({
         }}
       >
         {title}
-      </h3>
+      </h2>
       <p
         style={{
           fontSize: '14px',
@@ -575,6 +525,9 @@ function Field({
       </label>
       <input
         id={name}
+        required
+        aria-invalid={hasError || undefined}
+        aria-describedby={hasError ? `${name}-error` : undefined}
         type={type}
         name={name}
         placeholder={placeholder}
@@ -609,6 +562,7 @@ function Field({
       />
       {hasError && errorMessage && (
         <span
+          id={`${name}-error`}
           style={{
             fontSize: '12px',
             color: '#dc2626',

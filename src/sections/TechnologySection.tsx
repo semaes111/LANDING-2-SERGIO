@@ -100,8 +100,12 @@ export default function TechnologySection() {
           {/* Left: biomarcadores image */}
           <div className="tech-animate" style={{ position: 'relative' }}>
             <img
-              src="/images/biomarcadores-clinicos.png"
+              src="/images/biomarcadores-clinicos.webp"
               alt="Dashboard de biomarcadores clínicos con monitor de tendencias, fonendoscopio y receta médica"
+              width={1400}
+              height={933}
+              loading="lazy"
+              decoding="async"
               style={{ width: '100%', height: 'auto', display: 'block' }}
             />
             <AvisoIA />

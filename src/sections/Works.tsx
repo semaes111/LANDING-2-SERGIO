@@ -1,31 +1,19 @@
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { rooms, type Room } from '../data/rooms'
+import { rutaDe } from '../data/seo'
 import AvisoIA from '../components/AvisoIA'
+import { useCerca } from '../hooks/useCerca'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface WorksProps {
-  scrollRef: React.MutableRefObject<{ y: number; speed: number }>
-  onSelectRoom: (id: string) => void
-}
+const azar = () => [Math.random(), Math.random(), Math.random(), Math.random()]
 
-export default function Works({ scrollRef: _scrollRef, onSelectRoom }: WorksProps) {
+export default function Works() {
   const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-  const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([])
-  const imageLoadedRef = useRef<boolean[]>(new Array(rooms.length).fill(false))
-  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(rooms.length).fill(null))
-  const strengthRef = useRef(0)
-  const prevScrollYRef = useRef(0)
-  const randsRef = useRef<number[][]>(
-    rooms.map(() => [Math.random(), Math.random(), Math.random(), Math.random()])
-  )
-
-  const setCanvasRef = useCallback((el: HTMLCanvasElement | null, index: number) => {
-    canvasRefs.current[index] = el
-  }, [])
+  const cerca = useCerca(sectionRef)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -49,72 +37,55 @@ export default function Works({ scrollRef: _scrollRef, onSelectRoom }: WorksProp
     return () => ctx.revert()
   }, [])
 
+  // Al desplazarse, las fotos se distorsionan un instante. El efecto se dibuja en un lienzo encima de cada foto,
+  // que queda vacío (y sin gastar batería) en cuanto la página se para.
   useEffect(() => {
-    rooms.forEach((room, i) => {
-      const img = new Image()
-      img.crossOrigin = 'anonymous'
-      img.onload = () => {
-        imagesRef.current[i] = img
-        imageLoadedRef.current[i] = true
-        const canvas = canvasRefs.current[i]
-        if (canvas) {
-          const rect = canvas.parentElement?.getBoundingClientRect()
-          if (rect) {
-            canvas.width = rect.width * Math.min(window.devicePixelRatio, 2)
-            canvas.height = rect.height * Math.min(window.devicePixelRatio, 2)
-          }
-          drawImage(canvas, img, 0, randsRef.current[i])
-        }
-      }
-      img.src = room.img
-    })
-  }, [])
+    const section = sectionRef.current
+    if (!section || !cerca || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  useEffect(() => {
+    const fotos = [...section.querySelectorAll<HTMLElement>('.work-foto')].map((foto) => ({
+      canvas: foto.querySelector('canvas')!,
+      img: foto.querySelector('img')!,
+      rands: azar(),
+      pintada: false,
+    }))
+    let fuerza = 0
+    let scrollAnterior = window.scrollY
     let rafId: number
+
     const animate = () => {
       const scrollY = window.scrollY
-      const scrollDelta = scrollY - prevScrollYRef.current
       const dt = 1 / 60
+      fuerza = fuerza * Math.exp(-dt * 10) + Math.min((Math.abs(scrollY - scrollAnterior) * 10) / window.innerHeight, 5)
+      scrollAnterior = scrollY
+      const strength = Math.min(1, fuerza)
 
-      const targetStrength = (Math.abs(scrollDelta) * 10) / window.innerHeight
-      strengthRef.current *= Math.exp(-dt * 10)
-      strengthRef.current += Math.min(targetStrength, 5)
-      const strength = Math.min(1, strengthRef.current)
-
-      canvasRefs.current.forEach((canvas, i) => {
-        if (!canvas || !imagesRef.current[i]) return
-
-        if (Math.random() > Math.exp(-dt * 25 * (1 + strength))) {
-          randsRef.current[i] = [Math.random(), Math.random(), Math.random(), Math.random()]
+      for (const foto of fotos) {
+        const { canvas, img } = foto
+        if (!img.complete || !img.naturalWidth) continue
+        if (strength < 0.01) {
+          if (foto.pintada) canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height)
+          foto.pintada = false
+          continue
         }
+        const dpr = Math.min(window.devicePixelRatio, 2)
+        const ancho = Math.round(canvas.clientWidth * dpr)
+        const alto = Math.round(canvas.clientHeight * dpr)
+        if (!ancho || !alto) continue // la página se está cerrando
+        if (canvas.width !== ancho || canvas.height !== alto) {
+          canvas.width = ancho
+          canvas.height = alto
+        }
+        if (Math.random() > Math.exp(-dt * 25 * (1 + strength))) foto.rands = azar()
+        drawImage(canvas, img, strength, foto.rands)
+        foto.pintada = true
+      }
 
-        drawImage(canvas, imagesRef.current[i]!, strength, randsRef.current[i])
-      })
-
-      prevScrollYRef.current = scrollY
       rafId = requestAnimationFrame(animate)
     }
     rafId = requestAnimationFrame(animate)
     return () => cancelAnimationFrame(rafId)
-  }, [])
-
-  useEffect(() => {
-    const handleResize = () => {
-      canvasRefs.current.forEach((canvas, i) => {
-        if (!canvas || !canvas.parentElement) return
-        const rect = canvas.parentElement.getBoundingClientRect()
-        const dpr = Math.min(window.devicePixelRatio, 2)
-        canvas.width = rect.width * dpr
-        canvas.height = rect.height * dpr
-        if (imagesRef.current[i]) {
-          drawImage(canvas, imagesRef.current[i]!, 0, randsRef.current[i])
-        }
-      })
-    }
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+  }, [cerca])
 
   return (
     <section
@@ -160,21 +131,14 @@ export default function Works({ scrollRef: _scrollRef, onSelectRoom }: WorksProp
         </div>
 
         <div
-          ref={gridRef}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 640px), 1fr))',
             gap: '2px',
           }}
         >
-          {rooms.map((room, i) => (
-            <RoomCard
-              key={room.id}
-              room={room}
-              index={i}
-              setCanvasRef={setCanvasRef}
-              onClick={() => onSelectRoom(room.id)}
-            />
+          {rooms.map((room) => (
+            <RoomCard key={room.id} room={room} />
           ))}
         </div>
       </div>
@@ -182,30 +146,21 @@ export default function Works({ scrollRef: _scrollRef, onSelectRoom }: WorksProp
   )
 }
 
-function RoomCard({
-  room,
-  index,
-  setCanvasRef,
-  onClick,
-}: {
-  room: Room
-  index: number
-  setCanvasRef: (el: HTMLCanvasElement | null, index: number) => void
-  onClick: () => void
-}) {
+function RoomCard({ room }: { room: Room }) {
   const estilo: React.CSSProperties = {
-        textDecoration: 'none',
-        border: '1px solid #000000',
-        backgroundColor: '#ffffff',
-        padding: 0,
-        cursor: 'pointer',
-        textAlign: 'left',
-        display: 'block',
-        fontFamily: 'inherit',
-      }
+    textDecoration: 'none',
+    border: '1px solid #000000',
+    backgroundColor: '#ffffff',
+    padding: 0,
+    cursor: 'pointer',
+    textAlign: 'left',
+    display: 'block',
+    fontFamily: 'inherit',
+  }
   const contenido = (
     <>
       <div
+        className="work-foto"
         style={{
           position: 'relative',
           width: '100%',
@@ -214,8 +169,14 @@ function RoomCard({
           backgroundColor: '#e5e5e5',
         }}
       >
+        <img
+          src={room.img}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+        />
         <canvas
-          ref={(el) => setCanvasRef(el, index)}
           style={{
             position: 'absolute',
             top: 0,
@@ -249,7 +210,7 @@ function RoomCard({
           >
             {room.id} · {room.client}
           </p>
-          <p
+          <h3
             style={{
               fontSize: '18px',
               fontWeight: 500,
@@ -259,7 +220,7 @@ function RoomCard({
             }}
           >
             {room.title}
-          </p>
+          </h3>
         </div>
         <span
           style={{
@@ -276,17 +237,15 @@ function RoomCard({
     </>
   )
 
-  if (room.href) {
-    return (
-      <a href={room.href} className="work-item" style={estilo}>
-        {contenido}
-      </a>
-    )
-  }
-  return (
-    <button onClick={onClick} className="work-item" style={estilo}>
+  const ruta = rutaDe(room)
+  return ruta ? (
+    <Link to={ruta} className="work-item" style={estilo}>
       {contenido}
-    </button>
+    </Link>
+  ) : (
+    <a href={room.href} className="work-item" style={estilo}>
+      {contenido}
+    </a>
   )
 }
 
@@ -302,27 +261,21 @@ function drawImage(
   const cw = canvas.width
   const ch = canvas.height
 
-  const imgRatio = img.width / img.height
+  const imgRatio = img.naturalWidth / img.naturalHeight
   const canvasRatio = cw / ch
-  let sw = img.width
-  let sh = img.height
+  let sw = img.naturalWidth
+  let sh = img.naturalHeight
   let sx = 0
   let sy = 0
   if (imgRatio > canvasRatio) {
-    sw = img.height * canvasRatio
-    sx = (img.width - sw) / 2
+    sw = img.naturalHeight * canvasRatio
+    sx = (img.naturalWidth - sw) / 2
   } else {
-    sh = img.width / canvasRatio
-    sy = (img.height - sh) / 2
+    sh = img.naturalWidth / canvasRatio
+    sy = (img.naturalHeight - sh) / 2
   }
 
   ctx.clearRect(0, 0, cw, ch)
-
-  if (strength < 0.01) {
-    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch)
-    return
-  }
-
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch)
 
   const numStrips = Math.floor(3 + strength * 12)

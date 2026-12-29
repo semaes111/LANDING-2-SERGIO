@@ -1,0 +1,42 @@
+{
+  "primera_consulta": {
+    "code": "primera_consulta",
+    "priceEur": 120,
+    "billingPeriod": "one_time"
+  },
+  "seguimiento": {
+    "code": "seguimiento",
+    "priceEur": 90,
+    "billingPeriod": "one_time"
+  },
+  "mantenimiento_mensual": {
+    "code": "mantenimiento_mensual",
+    "priceEur": 49,
+    "billingPeriod": "monthly"
+  },
+  "reset_metabolico_90": {
+    "code": "reset_metabolico_90",
+    "priceEur": 499,
+    "billingPeriod": "one_time"
+  },
+  "programa_profesionales": {
+    "code": "programa_profesionales",
+    "priceEur": 299,
+    "billingPeriod": "one_time"
+  },
+  "curso_nutricion_clinica": {
+    "code": "curso_nutricion_clinica",
+    "priceEur": 149,
+    "billingPeriod": "one_time"
+  },
+  "control_peso_premium": {
+    "code": "control_peso_premium",
+    "priceEur": 99,
+    "billingPeriod": "monthly"
+  },
+  "guia_aprender_comer": {
+    "code": "guia_aprender_comer",
+    "priceEur": 49,
+    "billingPeriod": "one_time"
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'motion/react'
+import { motion, AnimatePresence, useInView } from 'motion/react'
+import { useMovimientoReducido } from '../../hooks/useMovimientoReducido'
 
 /**
  * Video Quote Overlay — rotates 3 medical/AI evidence-based quotes on top of
@@ -59,7 +60,7 @@ type VideoQuoteOverlayProps = {
 export default function VideoQuoteOverlay({ style, className }: VideoQuoteOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const inView = useInView(containerRef, { margin: '0px 0px -10% 0px' })
-  const prefersReducedMotion = useReducedMotion()
+  const prefersReducedMotion = useMovimientoReducido()
   const [activeIndex, setActiveIndex] = useState(0)
   const [paused, setPaused] = useState(false)
 

@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CheckCheck, Stethoscope, Pill, Sparkles, ClipboardCheck, ShieldCheck, Video } from 'lucide-react'
-import NumberFlow from '@number-flow/react'
 import WordsPullUp from '../components/effects/WordsPullUp'
 import TiltCard from '../components/effects/TiltCard'
 import GlareCard from '../components/effects/GlareCard'
 import { Card, CardContent, CardHeader } from '../components/ui/card'
+import { PREGUNTAS_CONSULTA } from '../data/faq'
 import { usePrecios } from '../lib/precios'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -24,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger)
  *   - Programa 90D is the highlighted plan (Glare Card sheen + thick black border + 'Recomendado' badge)
  *   - 3D TiltCard wraps every card (max 6° tilt — subtle medical feel)
  *   - WordsPullUp on the section heading (kept from previous implementation)
- *   - NumberFlow for animated price numbers when card enters viewport
+ *   - Los precios van como texto normal, para que se lean en el HTML
  *
  * Architectural decisions:
  *   - Uses shadcn's Card from /src/components/ui/card.tsx (already in project).
@@ -152,7 +153,7 @@ export default function PricingSection() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.5)',
+              color: 'rgba(0,0,0,0.6)',
               textTransform: 'uppercase',
               marginBottom: '18px',
             }}
@@ -216,7 +217,7 @@ export default function PricingSection() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.5)',
+              color: 'rgba(0,0,0,0.6)',
               textTransform: 'uppercase',
               marginBottom: '28px',
               textAlign: 'center',
@@ -224,37 +225,31 @@ export default function PricingSection() {
           >
             Preguntas frecuentes
           </p>
-          <FAQItem
-            q="¿Incluye el medicamento?"
-            a="No. Si hay un medicamento indicado, se compra aparte en la farmacia con receta privada."
-          />
-          <FAQItem
-            q="¿Hay financiación?"
-            a="Consulta las opciones de pago y financiación disponibles al reservar tu consulta."
-          />
-          <FAQItem
-            q="¿Reembolso?"
-            a="30 días de garantía en Reset Metabólico 90 días. Cancelable en cualquier momento."
-          />
-          <FAQItem
-            q="¿Telemedicina?"
-            a="Sí. Todas las modalidades disponibles presencial u online, con horario flexible."
-          />
+          {PREGUNTAS_CONSULTA.map((p) => (
+            <FAQItem key={p.q} {...p} />
+          ))}
+          <p style={{ marginTop: '28px', textAlign: 'center', fontSize: '14px' }}>
+            <Link
+              to="/preguntas-frecuentes"
+              style={{ color: '#000000', textDecoration: 'underline', textUnderlineOffset: '5px' }}
+            >
+              Ver todas las preguntas
+            </Link>
+          </p>
         </div>
       </div>
     </section>
   )
 }
 
+const CIFRA: React.CSSProperties = { display: 'inline-block', padding: '0.25em 0' }
+
 function PricingCardContent({ plan }: { plan: Plan }) {
   const isHighlight = plan.highlighted
   const { prices } = usePrecios()
-  const precio = prices?.[plan.priceCode]
-  const precioSecundario = plan.secondaryPrice ? prices?.[plan.secondaryPrice.priceCode] : undefined
-
-  const handleCTA = () => {
-    document.querySelector('#hero')?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const precio = prices[plan.priceCode]?.priceEur ?? '—'
+  const precioSecundario = plan.secondaryPrice ? prices[plan.secondaryPrice.priceCode]?.priceEur ?? '—' : null
+  const navigate = useNavigate()
 
   return (
     <Card
@@ -324,13 +319,13 @@ function PricingCardContent({ plan }: { plan: Plan }) {
               alignItems: 'baseline',
             }}
           >
-            {precio ? <NumberFlow value={precio.priceEur} /> : <span>—</span>}
+            <span style={CIFRA}>{precio}</span>
             <span style={{ marginLeft: '2px' }}>€</span>
           </span>
           <span
             style={{
               fontSize: '13px',
-              color: isHighlight ? 'rgba(255,255,255,0.6)' : '#888888',
+              color: isHighlight ? 'rgba(255,255,255,0.6)' : '#666666',
             }}
           >
             / {plan.period}
@@ -361,7 +356,7 @@ function PricingCardContent({ plan }: { plan: Plan }) {
                 alignItems: 'baseline',
               }}
             >
-              {precioSecundario ? <NumberFlow value={precioSecundario.priceEur} /> : <span>—</span>}
+              <span style={CIFRA}>{precioSecundario}</span>
               <span style={{ marginLeft: '2px' }}>€/mes</span>
             </span>
             <span
@@ -379,7 +374,7 @@ function PricingCardContent({ plan }: { plan: Plan }) {
 
       <CardContent className="flex-1 flex flex-col" style={{ padding: '12px 28px 28px' }}>
         <button
-          onClick={handleCTA}
+          onClick={() => navigate('/#hero')}
           style={{
             width: '100%',
             padding: '14px 24px',
@@ -519,6 +514,7 @@ function PricingCardContent({ plan }: { plan: Plan }) {
 
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
+  const id = useId()
 
   return (
     <div
@@ -528,6 +524,9 @@ function FAQItem({ q, a }: { q: string; a: string }) {
       }}
     >
       <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
         onClick={() => setOpen(!open)}
         style={{
           width: '100%',
@@ -545,21 +544,21 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         }}
       >
         {q}
-        <span style={{ fontSize: '18px', marginLeft: '12px' }}>{open ? '−' : '+'}</span>
+        <span aria-hidden="true" style={{ fontSize: '18px', marginLeft: '12px' }}>{open ? '−' : '+'}</span>
       </button>
-      {open && (
-        <p
-          style={{
-            fontSize: '14px',
-            lineHeight: 1.6,
-            color: '#555555',
-            marginTop: '12px',
-            maxWidth: '680px',
-          }}
-        >
-          {a}
-        </p>
-      )}
+      <p
+        id={id}
+        hidden={!open}
+        style={{
+          fontSize: '14px',
+          lineHeight: 1.6,
+          color: '#555555',
+          marginTop: '12px',
+          maxWidth: '680px',
+        }}
+      >
+        {a}
+      </p>
     </div>
   )
 }

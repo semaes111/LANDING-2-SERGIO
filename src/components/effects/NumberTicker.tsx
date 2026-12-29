@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { useInView } from 'motion/react'
+import { useEffect, useRef } from 'react'
 
 /**
  * Number Ticker — animates from 0 to target value when scrolled into view.
@@ -45,35 +44,46 @@ export default function NumberTicker({
   className,
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
-  const [displayValue, setDisplayValue] = useState(0)
 
+  // La cifra final va siempre en el HTML. Si el contador queda por debajo de la pantalla, se pone a 0 y cuenta
+  // cuando se llega a él.
   useEffect(() => {
-    if (!inView) return
+    const el = ref.current
+    if (!el || el.getBoundingClientRect().top <= window.innerHeight) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const start = performance.now()
-
-    function tick(now: number) {
-      const elapsed = now - start
-      const progress = Math.min(elapsed / duration, 1)
-      // ease-out cubic: 1 - (1 - t)^3
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setDisplayValue(Math.round(value * eased))
-
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick)
-      }
+    const pintar = (n: number) => {
+      el.textContent = prefix + n.toLocaleString(locale) + suffix
     }
+    pintar(0)
 
-    let rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
-  }, [inView, value, duration])
+    let rafId = 0
+    const io = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return
+        io.disconnect()
+        const inicio = performance.now()
+        const paso = (ahora: number) => {
+          const t = Math.min(Math.max((ahora - inicio) / duration, 0), 1)
+          pintar(Math.round(value * (1 - (1 - t) ** 3))) // rápido al principio, suave al final
+          if (t < 1) rafId = requestAnimationFrame(paso)
+        }
+        rafId = requestAnimationFrame(paso)
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    io.observe(el)
+
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(rafId)
+      pintar(value)
+    }
+  }, [value, prefix, suffix, duration, locale])
 
   return (
-    <span ref={ref} style={style} className={className}>
-      {prefix}
-      {displayValue.toLocaleString(locale)}
-      {suffix}
+    <span ref={ref} style={style} className={className} suppressHydrationWarning>
+      {prefix + value.toLocaleString(locale) + suffix}
     </span>
   )
 }

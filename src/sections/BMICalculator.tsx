@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -66,7 +66,7 @@ export default function BMICalculator() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.5)',
+              color: 'rgba(0,0,0,0.6)',
               textTransform: 'uppercase',
               marginBottom: '18px',
             }}
@@ -104,6 +104,7 @@ export default function BMICalculator() {
               {[1, 2, 3].map((s) => (
                 <div
                   key={s}
+                  aria-hidden="true"
                   style={{
                     flex: 1,
                     height: '3px',
@@ -122,10 +123,11 @@ export default function BMICalculator() {
                   <Input label="Altura (cm)" value={form.height} onChange={(v) => setForm({ ...form, height: v })} />
                   <Input label="Edad" value={form.age} onChange={(v) => setForm({ ...form, age: v })} />
                   <div>
-                    <label style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#666666', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+                    <label htmlFor="imc-sexo" style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#666666', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
                       Sexo
                     </label>
                     <select
+                      id="imc-sexo"
                       value={form.sex}
                       onChange={(e) => setForm({ ...form, sex: e.target.value })}
                       style={{
@@ -135,7 +137,6 @@ export default function BMICalculator() {
                         border: 'none',
                         borderBottom: '1px solid #000000',
                         background: 'transparent',
-                        outline: 'none',
                         fontFamily: 'inherit',
                       }}
                     >
@@ -174,8 +175,8 @@ export default function BMICalculator() {
             {step === 2 && (
               <div className="bmi-animate" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <p style={{ fontSize: '14px', color: '#555555', marginBottom: '8px' }}>Paso 2 · Comorbilidades</p>
-                <p style={{ fontSize: '13px', color: '#777777' }}>Selecciona las que apliquen (opcional):</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
+                <p id="imc-comorbilidades" style={{ fontSize: '13px', color: '#666666' }}>Selecciona las que apliquen (opcional):</p>
+                <div role="group" aria-labelledby="imc-comorbilidades" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
                   {['Diabetes tipo 2', 'Hipertensión', 'Dislipemia', 'SAOS', 'Hígado graso', 'Prediabetes'].map((c) => (
                     <label
                       key={c}
@@ -328,13 +329,16 @@ export default function BMICalculator() {
 }
 
 function Input({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const id = useId()
   return (
     <div>
-      <label style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#666666', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+      <label htmlFor={id} style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#666666', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
         {label}
       </label>
       <input
+        id={id}
         type="number"
+        inputMode="decimal"
         required
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -345,7 +349,6 @@ function Input({ label, value, onChange }: { label: string; value: string; onCha
           border: 'none',
           borderBottom: '1px solid #000000',
           background: 'transparent',
-          outline: 'none',
           fontFamily: 'inherit',
         }}
       />

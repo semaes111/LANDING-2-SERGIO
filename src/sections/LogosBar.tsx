@@ -53,7 +53,7 @@ export default function LogosBar() {
           fontSize: '11px',
           fontWeight: 500,
           letterSpacing: '0.24em',
-          color: 'rgba(0,0,0,0.45)',
+          color: 'rgba(0,0,0,0.6)',
           textTransform: 'uppercase',
           textAlign: 'center',
           marginBottom: '20px',
@@ -79,7 +79,7 @@ export default function LogosBar() {
                 fontWeight: 400,
                 letterSpacing: '0.06em',
                 color: '#000000',
-                opacity: 0.5,
+                opacity: 0.6,
                 whiteSpace: 'nowrap',
                 transition: 'opacity 0.3s ease',
                 cursor: 'default',
@@ -88,7 +88,7 @@ export default function LogosBar() {
                 (e.target as HTMLElement).style.opacity = '1'
               }}
               onMouseLeave={(e) => {
-                (e.target as HTMLElement).style.opacity = '0.5'
+                (e.target as HTMLElement).style.opacity = '0.6'
               }}
             >
               {name}

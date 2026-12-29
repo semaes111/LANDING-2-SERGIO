@@ -1,6 +1,7 @@
 import ContainerScroll from '../components/effects/ContainerScroll'
 import VideoQuoteOverlay from '../components/effects/VideoQuoteOverlay'
 import AvisoIA from '../components/AvisoIA'
+import VideoFondo from '../components/VideoFondo'
 
 /**
  * Tech Showcase section — uses Container Scroll to present the technology
@@ -76,30 +77,9 @@ export default function TechShowcase() {
           backgroundColor: '#000000',
         }}
       >
-        <video
-          src="/videos/spatial-medical.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-          }}
-        />
-        <AvisoIA texto="Vídeo creado con IA" />
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0.7) 100%)',
-            pointerEvents: 'none',
-          }}
-        />
+        <VideoFondo nombre="tecnologia" />
+        <AvisoIA texto="Vídeo creado con IA" posicion={{}} className="aviso-video" />
+        <div aria-hidden="true" className="velo-video" />
         <VideoQuoteOverlay />
       </div>
     </ContainerScroll>

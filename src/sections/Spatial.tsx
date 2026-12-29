@@ -1,44 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useState } from 'react'
+import { Link } from 'react-router'
+import VideoFondo from '../components/VideoFondo'
 
 export default function Spatial() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const content = contentRef.current
-    if (!section || !content) return
-
-    const ctx = gsap.context(() => {
-      gsap.from(content.children, {
-        y: 40,
-        opacity: 0,
-        duration: 1.1,
-        stagger: 0.18,
-        ease: 'power3.out',
-        delay: 0.4,
-      })
-    }, section)
-
-    return () => ctx.revert()
-  }, [])
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    video.play().catch(() => {})
-  }, [])
 
   return (
     <section
       id="spatial"
-      ref={sectionRef}
       style={{
         position: 'relative',
         width: '100%',
@@ -48,33 +17,19 @@ export default function Spatial() {
         backgroundColor: '#0b0b0b',
       }}
     >
-      <video
-        ref={videoRef}
-        src="/videos/hero-medical.mp4"
-        muted
-        loop
-        playsInline
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-        }}
-      />
+      <VideoFondo nombre="portada" principal />
 
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.55) 100%)',
+            'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.42) 40%, rgba(0,0,0,0.55) 100%)',
         }}
       />
 
       <div
-        ref={contentRef}
+        className="portada-texto"
         style={{
           position: 'relative',
           zIndex: 2,
@@ -93,7 +48,7 @@ export default function Spatial() {
             fontSize: '12px',
             fontWeight: 500,
             letterSpacing: '0.28em',
-            color: 'rgba(255,255,255,0.8)',
+            color: 'rgba(255,255,255,0.95)',
             textTransform: 'uppercase',
           }}
         >
@@ -121,7 +76,7 @@ export default function Spatial() {
             fontSize: 'clamp(15px, 1.2vw, 18px)',
             fontWeight: 300,
             lineHeight: 1.65,
-            color: 'rgba(255,255,255,0.88)',
+            color: 'rgba(255,255,255,0.96)',
             maxWidth: '520px',
           }}
         >
@@ -129,8 +84,8 @@ export default function Spatial() {
         </p>
 
         <div style={{ display: 'flex', gap: '16px', marginTop: '12px', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => document.querySelector('#hero')?.scrollIntoView({ behavior: 'smooth' })}
+          <Link
+            to="/#hero"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             style={{
@@ -148,9 +103,9 @@ export default function Spatial() {
             }}
           >
             Reserva tu consulta
-          </button>
-          <button
-            onClick={() => document.querySelector('#works')?.scrollIntoView({ behavior: 'smooth' })}
+          </Link>
+          <Link
+            to="/#works"
             style={{
               fontSize: '13px',
               fontWeight: 500,
@@ -167,7 +122,7 @@ export default function Spatial() {
             }}
           >
             Explorar programas →
-          </button>
+          </Link>
         </div>
       </div>
     </section>

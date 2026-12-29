@@ -38,7 +38,7 @@ export default function WordsPullUp({
   stagger = 0.12,
   yOffset = 20,
 }: WordsPullUpProps) {
-  const ref = useRef<HTMLSpanElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
   const words = text.split(' ')
 
@@ -46,7 +46,7 @@ export default function WordsPullUp({
 
   return (
     <Tag
-      ref={ref as React.RefObject<HTMLSpanElement>}
+      ref={ref}
       style={{
         ...style,
         display: style?.display ?? 'block',
@@ -66,7 +66,8 @@ export default function WordsPullUp({
             transition: `opacity 0.5s ease-out ${i * stagger}s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${i * stagger}s`,
           }}
         >
-          {word}
+          {/* El espacio no ocupa sitio, pero separa las palabras al leer o copiar el texto. */}
+          {word + ' '}
         </span>
       ))}
     </Tag>

@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEnNavegador } from '../../hooks/useEnNavegador'
 
 /**
  * Container Scroll — Apple-style "card lifts from background" scroll-driven effect.
@@ -46,7 +47,7 @@ export default function ContainerScroll({
     offset: ['start end', 'end start'],
   })
 
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+  const isMobile = useEnNavegador(() => window.innerWidth < 768, false)
 
   const rotateX = useTransform(
     scrollYProgress,

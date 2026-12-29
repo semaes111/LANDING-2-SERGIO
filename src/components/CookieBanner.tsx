@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
 /**
@@ -117,27 +117,21 @@ export function hasCookieConsent(category: CookieCategory): boolean {
   return consent[category] === true
 }
 
+function suscribirConsentimiento(avisar: () => void) {
+  window.addEventListener('cookieConsentChange', avisar)
+  return () => window.removeEventListener('cookieConsentChange', avisar)
+}
+
 /**
  * Helper hook for components that need to react to consent changes
  * (e.g. LocationSection re-rendering when user opens settings and toggles maps).
  */
 export function useCookieConsent(category: CookieCategory): boolean {
-  const [granted, setGranted] = useState(() => {
-    if (typeof window === 'undefined') return false
-    const c = readConsent()
-    return c?.[category] === true
-  })
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<CookieConsent>).detail
-      setGranted(detail?.[category] === true)
-    }
-    window.addEventListener('cookieConsentChange', handler)
-    return () => window.removeEventListener('cookieConsentChange', handler)
-  }, [category])
-
-  return granted
+  return useSyncExternalStore(
+    suscribirConsentimiento,
+    () => readConsent()?.[category] === true,
+    () => false,
+  )
 }
 
 type View = 'banner' | 'settings'
@@ -278,11 +272,7 @@ export default function CookieBanner() {
             ) : (
               <SettingsView
                 maps={maps}
-                analytics={analytics}
-                marketing={marketing}
                 setMaps={setMaps}
-                setAnalytics={setAnalytics}
-                setMarketing={setMarketing}
                 onSave={saveCustom}
                 onAcceptAll={acceptAll}
                 onRejectAll={rejectAll}

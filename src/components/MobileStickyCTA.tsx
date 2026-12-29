@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link } from 'react-router'
 
 /**
  * Mobile Sticky CTA — fixed bottom bar with a single high-conversion CTA.
@@ -34,7 +34,6 @@ const SHOW_AFTER_SCROLL = 200
 export default function MobileStickyCTA() {
   const [visible, setVisible] = useState(false)
   const [isMobileViewport, setIsMobileViewport] = useState(false)
-  const navigate = useNavigate()
 
   useEffect(() => {
     // Check viewport size — only render on mobile
@@ -60,11 +59,6 @@ export default function MobileStickyCTA() {
   // Don't render at all on desktop — saves DOM weight
   if (!isMobileViewport) return null
 
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    navigate('/empezar')
-  }
-
   return (
     <div
       role="region"
@@ -83,9 +77,8 @@ export default function MobileStickyCTA() {
         transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
       }}
     >
-      <a
-        href="/empezar"
-        onClick={handleClick}
+      <Link
+        to="/empezar"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -117,7 +110,7 @@ export default function MobileStickyCTA() {
           <span>5 min</span>
           <span style={{ fontSize: '18px', color: '#000000' }}>→</span>
         </span>
-      </a>
+      </Link>
     </div>
   )
 }

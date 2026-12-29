@@ -1,17 +1,21 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AvisoIA from '../components/AvisoIA'
 import NumberTicker from '../components/effects/NumberTicker'
+import { DOCTOR } from '../data/doctor'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function DoctorSection() {
+/** Bloque del doctor. En la portada es una sección más; con `pagina`, abre su página de perfil. */
+export default function DoctorSection({ pagina = false }: { pagina?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
+  const Titulo = pagina ? 'h1' : 'h2'
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section) return
+    if (!section || pagina) return
 
     const ctx = gsap.context(() => {
       gsap.from('.doctor-animate', {
@@ -29,7 +33,7 @@ export default function DoctorSection() {
     }, section)
 
     return () => ctx.revert()
-  }, [])
+  }, [pagina])
 
   return (
     <section
@@ -53,8 +57,12 @@ export default function DoctorSection() {
         {/* Left: image */}
         <div className="doctor-animate" style={{ position: 'relative' }}>
           <img
-            src="/images/dr-sergio-martinez.jpg"
+            src="/images/dr-sergio-martinez.webp"
             alt="Dr. Sergio Martínez Escobar"
+            width={1402}
+            height={1122}
+            loading={pagina ? undefined : 'lazy'}
+            decoding="async"
             style={{
               width: '100%',
               height: 'auto',
@@ -69,7 +77,7 @@ export default function DoctorSection() {
               left: '0',
               right: '0',
               padding: '40px 28px',
-              background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.6))',
+              background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.68) 45%, rgba(0,0,0,0.75))',
             }}
           >
             <p
@@ -93,14 +101,14 @@ export default function DoctorSection() {
               fontSize: '11px',
               fontWeight: 500,
               letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.5)',
+              color: 'rgba(0,0,0,0.6)',
               textTransform: 'uppercase',
               marginBottom: '18px',
             }}
           >
             Equipo médico
           </p>
-          <h2
+          <Titulo
             className="doctor-animate"
             style={{
               fontSize: 'clamp(32px, 4.5vw, 56px)',
@@ -111,8 +119,8 @@ export default function DoctorSection() {
               marginBottom: '16px',
             }}
           >
-            Dr. Sergio Martínez Escobar
-          </h2>
+            {DOCTOR.nombre}
+          </Titulo>
           <p
             className="doctor-animate"
             style={{
@@ -122,7 +130,7 @@ export default function DoctorSection() {
               marginBottom: '36px',
             }}
           >
-            Especialista en Medicina Intensiva · Nº Colegiado 04/1809464 · Colegio de Médicos de Almería
+            {`Especialista en Medicina Intensiva · Nº Colegiado ${DOCTOR.colegiado} · ${DOCTOR.colegio}`}
           </p>
 
           <ul
@@ -290,9 +298,19 @@ export default function DoctorSection() {
                 marginTop: '16px',
               }}
             >
-              — Dr. Sergio Martínez Escobar
+              {`— ${DOCTOR.nombre}`}
             </footer>
           </blockquote>
+          {!pagina && (
+            <p className="doctor-animate" style={{ marginTop: '32px', fontSize: '15px' }}>
+              <Link
+                to="/dr-sergio-martinez-escobar"
+                style={{ color: '#000000', textDecoration: 'underline', textUnderlineOffset: '5px' }}
+              >
+                Ver formación y trayectoria
+              </Link>
+            </p>
+          )}
         </div>
       </div>
     </section>

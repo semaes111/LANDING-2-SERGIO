@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { enlaceWhatsApp } from '../lib/sitio'
 
 /**
  * Floating WhatsApp button that opens a chat with the clinic in a new tab.
@@ -13,8 +14,6 @@ import { useEffect, useState } from 'react'
  * To customize: edit WHATSAPP_NUMBER and PREFILLED_MESSAGE constants below.
  */
 
-// E.164 format without spaces — Evolution API instance 'alma'
-const WHATSAPP_NUMBER = '34640056272'
 const PREFILLED_MESSAGE = 'Hola, me interesa el programa de Diettissima. ¿Pueden darme más información?'
 
 export default function WhatsAppFloat() {
@@ -31,11 +30,9 @@ export default function WhatsAppFloat() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(PREFILLED_MESSAGE)}`
-
   return (
     <a
-      href={href}
+      href={enlaceWhatsApp(PREFILLED_MESSAGE)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp con Diettissima"

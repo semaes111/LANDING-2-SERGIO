@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 interface HeaderProps {
   scrollRef: React.MutableRefObject<{ y: number; speed: number }>
@@ -8,55 +8,22 @@ interface HeaderProps {
 }
 
 /**
- * Header — Centro NextHorizont Health top navigation.
+ * Cabecera de la web.
  *
- * Layout:
- *   [Logo]        [Programas | Cómo funciona | Contacto | Sobre nosotros | EMPEZAR EVALUACIÓN]
- *
- * Behaviors:
- *   - Floating navbar: hides on scroll-down, reappears on scroll-up
- *     (after a 200px threshold from top to avoid hiding at page-load)
- *   - Compact mode: shrinks from 88px to 64px after scrolling >100px
- *   - Over-hero mode: while user is on the dark hero (first 85vh of home),
- *     header is transparent with white text. Otherwise, white bg + black text
- *   - forceLight prop: forces non-hero mode (used on /quienes-somos, /empezar
- *     and other inner pages where the page itself manages the dark hero)
- *   - Primary CTA on the right: navigates to /empezar regardless of context
- *
- * Item routing:
- *   Programas      -> #works            (Programs grid section on home)
- *   Cómo funciona  -> #capabilities      (Capabilities/Bento section on home)
- *   Contacto       -> #footer            (Footer with location + WhatsApp)
- *   Sobre nosotros -> /quienes-somos     (Dedicated page)
- *
- * If user clicks an in-home anchor while NOT on home (e.g. they're on
- * /quienes-somos), navigate('/') first, then scroll to the anchor after
- * a 100ms tick to allow React to mount the home content.
+ *   - Se esconde al bajar y reaparece al subir (a partir de 200 px).
+ *   - Se encoge de 88 a 64 px después de bajar 100 px.
+ *   - Sobre el vídeo de la portada es transparente con letras blancas. `forceLight` lo desactiva en las demás páginas.
+ *   - Todos los destinos son enlaces normales. Los que llevan ancla (/#works) bajan a su sección: ver
+ *     useDesplazamiento en App.tsx.
  */
-
-/**
- * Each nav item declares ONE of three navigation modes:
- *   - target:  in-home anchor (e.g. '#works'). If user is NOT on home,
- *              we navigate to '/' first then scroll after a tick.
- *   - route:   React Router internal path (e.g. '/quienes-somos')
- *   - href:    fully-external URL (opened in same tab unless `external: true`)
- *
- * The 'Cursos' subdomain is intentionally listed even though it does not
- * exist yet — it's a known future product and pretending it doesn't exist
- * in mobile would surprise users. It opens in a new tab so visitors don't
- * lose the current centro.nexthorizont.com session if cursos isn't live yet.
- */
-type NavItem =
-  | { label: string; target: string }
-  | { label: string; route: string }
-  | { label: string; href: string; external?: boolean }
+type NavItem = { label: string; to: string } | { label: string; href: string }
 
 const navItems: NavItem[] = [
-  { label: 'Programas',      target: '#works' },
-  { label: 'Libros',         href: 'https://libros.diettissima.es/' },
-  { label: 'Cómo funciona',  target: '#capabilities' },
-  { label: 'Contacto',       target: '#footer' },
-  { label: 'Sobre nosotros', route: '/quienes-somos' },
+  { label: 'Programas', to: '/#works' },
+  { label: 'Libros', href: 'https://libros.diettissima.es/' },
+  { label: 'Cómo funciona', to: '/#capabilities' },
+  { label: 'Contacto', to: '/#footer' },
+  { label: 'Sobre nosotros', to: '/quienes-somos' },
 ]
 
 export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
@@ -92,7 +59,7 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
   }, [scrollRef])
 
   const overHero = overHeroRaw && !forceLight
-  const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   /**
    * Body scroll lock while mobile overlay is open.
@@ -122,41 +89,6 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [mobileOpen])
 
-  const handleAnchorClick = (target: string) => {
-    if (window.location.pathname !== '/') {
-      navigate('/')
-      setTimeout(() => {
-        const el = document.querySelector(target)
-        if (el) el.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
-      return
-    }
-    const el = document.querySelector(target)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  /**
-   * Unified handler that routes a NavItem to its correct destination based
-   * on which discriminant key is set. Used by both the desktop nav and the
-   * mobile overlay so the behavior is identical in both contexts.
-   * Always closes the mobile overlay after firing — the user just chose a
-   * destination, leaving the overlay open would feel broken.
-   */
-  const handleNavItemClick = (item: NavItem) => {
-    setMobileOpen(false)
-    if ('target' in item) {
-      handleAnchorClick(item.target)
-    } else if ('route' in item) {
-      navigate(item.route)
-    } else if ('href' in item) {
-      if (item.external) {
-        window.open(item.href, '_blank', 'noopener,noreferrer')
-      } else {
-        window.location.href = item.href
-      }
-    }
-  }
-
   const textColor = overHero ? '#ffffff' : '#000000'
 
   return (
@@ -181,26 +113,26 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
           'height 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, border-color 0.4s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
-      <div
+      <Link
+        to="/"
+        aria-label="Diettissima, ir a la portada"
         style={{
           fontSize: 'clamp(14px, 1.4vw, 18px)',
           fontWeight: 500,
           letterSpacing: '0.22em',
-          cursor: 'pointer',
           color: textColor,
+          textDecoration: 'none',
           transition: 'color 0.4s ease',
           whiteSpace: 'nowrap',
         }}
-        onClick={() => {
-          if (window.location.pathname !== '/') {
-            navigate('/')
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }
+        onClick={(e) => {
+          if (pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return
+          e.preventDefault()
+          window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
       >
         DIETTISSIMA
-      </div>
+      </Link>
 
       <nav
         style={{
@@ -212,21 +144,12 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
         {/* Anchor items (hidden on small screens via the CSS rule below) */}
         <div className="header-nav-items" style={{ display: 'flex', height: '100%' }}>
           {navItems.map((item) => (
-            <NavItem
-              key={item.label}
-              label={item.label}
-              href={'href' in item ? item.href : undefined}
-              overHero={overHero}
-              onClick={'href' in item ? undefined : () => handleNavItemClick(item)}
-            />
+            <EnlaceMenu key={item.label} item={item} overHero={overHero} />
           ))}
         </div>
 
         {/* Primary CTA — always visible, even on small screens */}
-        <CtaButton
-          overHero={overHero}
-          onClick={() => navigate('/empezar')}
-        />
+        <CtaButton overHero={overHero} />
 
         {/* Hamburger trigger — visible only on small screens (CSS controlled) */}
         <button
@@ -268,15 +191,7 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
           transparent over the hero content with no background. */}
       {mobileOpen &&
         createPortal(
-          <MobileOverlay
-            items={navItems}
-            onItemClick={handleNavItemClick}
-            onClose={() => setMobileOpen(false)}
-            onCtaClick={() => {
-              setMobileOpen(false)
-              navigate('/empezar')
-            }}
-          />,
+          <MobileOverlay items={navItems} onClose={() => setMobileOpen(false)} />,
           document.body,
         )}
 
@@ -301,17 +216,7 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
 
 // ---------------------- Components ----------------------
 
-function NavItem({
-  label,
-  overHero,
-  onClick,
-  href,
-}: {
-  label: string
-  overHero: boolean
-  onClick?: () => void
-  href?: string
-}) {
+function EnlaceMenu({ item, overHero }: { item: NavItem; overHero: boolean }) {
   const [hovered, setHovered] = useState(false)
 
   const baseColor = overHero ? '#ffffff' : '#000000'
@@ -341,27 +246,18 @@ function NavItem({
     onMouseLeave: () => setHovered(false),
   }
 
-  if (href) {
-    return (
-      <a href={href} {...alPasar} style={estilo}>
-        {label}
-      </a>
-    )
-  }
-  return (
-    <button {...alPasar} onClick={onClick} style={estilo}>
-      {label}
-    </button>
+  return 'href' in item ? (
+    <a href={item.href} {...alPasar} style={estilo}>
+      {item.label}
+    </a>
+  ) : (
+    <Link to={item.to} {...alPasar} style={estilo}>
+      {item.label}
+    </Link>
   )
 }
 
-function CtaButton({
-  overHero,
-  onClick,
-}: {
-  overHero: boolean
-  onClick: () => void
-}) {
+function CtaButton({ overHero }: { overHero: boolean }) {
   const [hovered, setHovered] = useState(false)
   const [pressed, setPressed] = useState(false)
 
@@ -439,13 +335,13 @@ function CtaButton({
         }}
       />
 
-      <button
+      <Link
+        to="/empezar"
         className="cta-halo-button"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onMouseDown={() => setPressed(true)}
         onMouseUp={() => setPressed(false)}
-        onClick={onClick}
         style={{
           position: 'relative',
           display: 'inline-flex',
@@ -460,7 +356,7 @@ function CtaButton({
           backgroundColor: hovered ? 'transparent' : filledBg,
           color: hovered ? hoverFg : filledFg,
           border: `1px solid ${hovered ? hoverBorder : filledBg}`,
-          cursor: 'pointer',
+          textDecoration: 'none',
           transition:
             'background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease',
           whiteSpace: 'nowrap',
@@ -479,7 +375,7 @@ function CtaButton({
       >
         <span>Evaluación gratis</span>
         <span aria-hidden="true">→</span>
-      </button>
+      </Link>
     </span>
   )
 }
@@ -517,17 +413,7 @@ function CtaButton({
  *     critical: the header is position:fixed with transforms which create
  *     a stacking context that would clip any 'fixed' descendant.
  */
-function MobileOverlay({
-  items,
-  onItemClick,
-  onClose,
-  onCtaClick,
-}: {
-  items: NavItem[]
-  onItemClick: (item: NavItem) => void
-  onClose: () => void
-  onCtaClick: () => void
-}) {
+function MobileOverlay({ items, onClose }: { items: NavItem[]; onClose: () => void }) {
   return (
     <>
       <style>{`
@@ -593,6 +479,7 @@ function MobileOverlay({
         >
           <button
             onClick={onClose}
+            autoFocus
             aria-label="Cerrar menú"
             style={{
               width: '44px',
@@ -654,17 +541,18 @@ function MobileOverlay({
                 {contenido}
               </a>
             ) : (
-              <button key={item.label} onClick={() => onItemClick(item)} style={estilo}>
+              <Link key={item.label} to={item.to} onClick={onClose} style={estilo}>
                 {contenido}
-              </button>
+              </Link>
             )
           })}
         </nav>
 
         {/* Bottom CTA — same Evaluación gratis with subtle blue glow */}
         <div style={{ marginTop: '32px' }}>
-          <button
-            onClick={onCtaClick}
+          <Link
+            to="/empezar"
+            onClick={onClose}
             style={{
               width: '100%',
               padding: '18px 24px',
@@ -674,7 +562,7 @@ function MobileOverlay({
               color: '#0a0a0a',
               backgroundColor: '#ffffff',
               border: '1px solid #ffffff',
-              cursor: 'pointer',
+              textDecoration: 'none',
               textTransform: 'uppercase',
               fontFamily: '"Helvetica Neue", sans-serif',
               display: 'inline-flex',
@@ -686,7 +574,7 @@ function MobileOverlay({
           >
             <span>Evaluación gratis</span>
             <span aria-hidden="true">→</span>
-          </button>
+          </Link>
         </div>
       </aside>
     </>

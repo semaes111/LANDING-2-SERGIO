@@ -1,142 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
-import { useNavigate } from 'react-router'
+import { useState } from 'react'
+import { Link } from 'react-router'
+import FondoAnimado from '../components/effects/FondoAnimado'
+import { enlaceWhatsApp } from '../lib/sitio'
 
-const vertexShader = `
-varying vec2 vUv;
-void main() {
-  vUv = uv;
-  gl_Position = vec4(position, 1.0);
-}
-`
-
-const fragmentShader = `
-precision highp float;
-uniform vec2 resolution;
-uniform float time;
-
-void main() {
-  vec2 coord = gl_FragCoord.xy / resolution;
-  vec2 st = coord;
-  coord *= 10.0;
-
-  float len;
-  for (int i = 0; i < 5; i++) {
-    len = length(vec2(coord.x, coord.y));
-    coord.x += cos(coord.y + sin(len)) + cos(time * 0.07) * 0.2;
-    coord.y += sin(coord.x + cos(len)) + sin(time * 0.1);
-  }
-
-  len *= cos(len * 0.4);
-  len -= 10.0;
-
-  for (float i = 0.0; i < 5.0; i++) {
-    len += 1.0 / abs(mod(st.x, 0.09 * i) * 200.0) * 1.0;
-  }
-
-  float r = cos(len + 0.2) * 0.4 + 0.5;
-  float g = cos(len + 0.1) * 0.4 + 0.5;
-  float b = cos(len - 0.05) * 0.45 + 0.55;
-
-  vec3 color = vec3(r, g, b);
-  color = smoothstep(0.1, 0.9, color);
-  color *= 0.7;
-
-  gl_FragColor = vec4(color, 1.0);
-}
-`
+const WHATSAPP_CONSULTA = enlaceWhatsApp('Hola, me interesa Diettissima y querría preguntar por una consulta.')
 
 export default function Hero() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const canvasHostRef = useRef<HTMLDivElement>(null)
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
-  const uniformsRef = useRef<{ resolution: THREE.Uniform; time: THREE.Uniform }>({
-    resolution: new THREE.Uniform(new THREE.Vector2(1, 1)),
-    time: new THREE.Uniform(0),
-  })
-
   // Hover states for the two CTAs (primary registration, secondary WhatsApp).
   const [primaryHovered, setPrimaryHovered] = useState(false)
   const [secondaryHovered, setSecondaryHovered] = useState(false)
-
-  const navigate = useNavigate()
-
-  /**
-   * Build the prefilled WhatsApp message for the secondary CTA.
-   * The previous Hero collected name/email/phone/consultationType/message
-   * via a 5-field form. After moving the registration funnel to /empezar
-   * (which captures only name + phone for an Edge Function), the WhatsApp
-   * fallback no longer has form data to serialize. The message is now a
-   * plain greeting — the patient writes their question in WhatsApp itself.
-   */
-  const handleWhatsAppClick = () => {
-    const text = encodeURIComponent(
-      'Hola, me interesa Diettissima y querría preguntar por una consulta.',
-    )
-    const url = `https://wa.me/34640056272?text=${text}`
-    window.open(url, '_blank', 'noopener,noreferrer')
-  }
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const host = canvasHostRef.current
-    if (!canvas || !host) return
-
-    let renderer: THREE.WebGLRenderer
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: false })
-    } catch {
-      return // sin WebGL se queda el fondo negro
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    rendererRef.current = renderer
-
-    const scene = new THREE.Scene()
-    const camera = new THREE.Camera()
-
-    const geometry = new THREE.PlaneGeometry(2, 2)
-    const material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms: {
-        resolution: uniformsRef.current.resolution,
-        time: uniformsRef.current.time,
-      },
-      depthTest: false,
-      depthWrite: false,
-    })
-    const mesh = new THREE.Mesh(geometry, material)
-    scene.add(mesh)
-
-    const handleResize = () => {
-      const rect = host.getBoundingClientRect()
-      const w = rect.width
-      const h = rect.height
-      renderer.setSize(w, h, false)
-      uniformsRef.current.resolution.value.set(w, h)
-    }
-    handleResize()
-
-    const ro = new ResizeObserver(handleResize)
-    ro.observe(host)
-
-    let rafId: number
-    const startTime = performance.now()
-    const animate = () => {
-      uniformsRef.current.time.value = (performance.now() - startTime) / 1000
-      renderer.render(scene, camera)
-      rafId = requestAnimationFrame(animate)
-    }
-    rafId = requestAnimationFrame(animate)
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      ro.disconnect()
-      renderer.dispose()
-      geometry.dispose()
-      material.dispose()
-    }
-  }, [])
 
   return (
     <section
@@ -152,7 +24,6 @@ export default function Hero() {
     >
       {/* Left: shader */}
       <div
-        ref={canvasHostRef}
         style={{
           position: 'relative',
           width: '100%',
@@ -160,14 +31,14 @@ export default function Hero() {
           overflow: 'hidden',
         }}
       >
-        <canvas
-          ref={canvasRef}
+        <FondoAnimado />
+        {/* Oscurece la parte baja para que el texto se lea sobre los tonos claros */}
+        <div
+          aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
-            width: '100%',
-            height: '100%',
-            display: 'block',
+            background: 'linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,0.6) 100%)',
           }}
         />
         <div
@@ -261,9 +132,8 @@ export default function Hero() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {/* Primary CTA: navigates to /empezar */}
-            <button
-              type="button"
-              onClick={() => navigate('/empezar')}
+            <Link
+              to="/empezar"
               onMouseEnter={() => setPrimaryHovered(true)}
               onMouseLeave={() => setPrimaryHovered(false)}
               style={{
@@ -286,12 +156,13 @@ export default function Hero() {
             >
               <span>Evaluación gratis</span>
               <span aria-hidden="true">→</span>
-            </button>
+            </Link>
 
             {/* Secondary CTA: opens WhatsApp directly */}
-            <button
-              type="button"
-              onClick={handleWhatsAppClick}
+            <a
+              href={WHATSAPP_CONSULTA}
+              target="_blank"
+              rel="noopener noreferrer"
               onMouseEnter={() => setSecondaryHovered(true)}
               onMouseLeave={() => setSecondaryHovered(false)}
               style={{
@@ -313,7 +184,7 @@ export default function Hero() {
               }}
             >
               <span>Prefiero WhatsApp directo</span>
-            </button>
+            </a>
           </div>
 
           {/* Reassurance row */}

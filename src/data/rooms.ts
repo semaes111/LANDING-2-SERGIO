@@ -1,5 +1,10 @@
 export interface Room {
   id: string
+  /** Dirección propia: https://diettissima.es/<slug>. Sin slug, la tarjeta lleva a href. */
+  slug?: string
+  /** Título y descripción para buscadores. {precio} se cambia por el importe vigente. */
+  seoTitle?: string
+  seoDescription?: string
   title: string
   client: string
   img: string
@@ -21,9 +26,13 @@ export interface Room {
 export const rooms: Room[] = [
   {
     id: '01',
+    slug: 'reset-metabolico-90-dias',
+    seoTitle: 'Reset Metabólico 90 días: programa médico | Diettissima',
+    seoDescription:
+      'Programa de 90 días para tratar la obesidad: 1 primera consulta, 4 seguimientos, plan de nutrición y app. {precio}, pago único. Presencial en El Ejido u online.',
     title: 'Reset Metabólico 90 días',
     client: 'Pacientes',
-    img: '/images/program-reset.jpg',
+    img: '/images/program-reset.webp',
     tagline: 'Programa de 90 días para tratar la obesidad con seguimiento médico continuo.',
     description: [
       'Reset Metabólico 90 días es el programa principal de Diettissima. Empieza con una valoración médica completa y combina un plan de nutrición individual, seguimiento médico y apoyo de inteligencia artificial. Si hay un medicamento indicado, lo prescribe el médico y se compra aparte, en la farmacia y con receta.',
@@ -45,9 +54,13 @@ export const rooms: Room[] = [
   },
   {
     id: '02',
+    slug: 'primera-consulta',
+    seoTitle: 'Primera consulta de obesidad en El Ejido | Diettissima',
+    seoDescription:
+      'Historia clínica, valoración de tu caso y plan de tratamiento individual con el Dr. Sergio Martínez Escobar. {precio}. Presencial en El Ejido u online.',
     title: 'Primera consulta',
     client: 'Pacientes',
-    img: '/images/program-glp1.jpg',
+    img: '/images/program-glp1.webp',
     tagline: 'Valoración médica completa para decidir contigo el tratamiento de la obesidad.',
     description: [
       'La primera consulta con el Dr. Sergio Martínez Escobar incluye la historia clínica completa, la valoración de tu caso y un plan de tratamiento individual. Si hay un medicamento indicado, te lo prescribe.',
@@ -70,9 +83,13 @@ export const rooms: Room[] = [
   },
   {
     id: '03',
+    slug: 'curso-de-nutricion-clinica',
+    seoTitle: 'Curso de Nutrición Clínica (próximamente) | Diettissima',
+    seoDescription:
+      'Curso digital para aprender a comer desde la evidencia científica, sin dogmas ni dietas milagro. En preparación: todavía no se puede contratar.',
     title: 'Curso de Nutrición Clínica',
     client: 'Pacientes',
-    img: '/images/program-nutricion.jpg',
+    img: '/images/program-nutricion.webp',
     tagline: 'Para aprender a comer desde la evidencia científica, no desde la moda.',
     description: [
       'Curso digital en preparación, pensado para pacientes que quieren entender qué comer, cuándo y por qué, sin dogmas ni dietas milagro.',
@@ -98,7 +115,7 @@ export const rooms: Room[] = [
     href: 'https://libros.diettissima.es/',
     title: 'Guía para Aprender a Comer',
     client: 'Pacientes',
-    img: '/images/program-guias.jpg',
+    img: '/images/program-guias.webp',
     tagline: 'Una guía práctica para reconstruir tu relación con la comida.',
     description: [
       'Guía digital práctica enfocada en la reeducación alimentaria: comer con atención plena, identificar hambre emocional, gestionar antojos y construir hábitos sostenibles. Basada en terapia cognitivo-conductual y nutrición conductual.',
@@ -120,9 +137,13 @@ export const rooms: Room[] = [
   },
   {
     id: '05',
+    slug: 'control-del-peso-premium',
+    seoTitle: 'Control del Peso Premium: seguimiento mensual | Diettissima',
+    seoDescription:
+      'Revisión médica al mes, control de la analítica, ajuste del tratamiento y app de seguimiento. {precio}, sin permanencia. Presencial en El Ejido u online.',
     title: 'Control del Peso Premium',
     client: 'Pacientes',
-    img: '/images/program-peso.jpg',
+    img: '/images/program-peso.webp',
     tagline: 'Seguimiento médico mensual para consolidar lo conseguido.',
     description: [
       'Plan mensual con el Dr. Martínez Escobar. Incluye una revisión médica al mes, control de la analítica, ajuste del tratamiento, análisis de composición corporal y acceso a la app de seguimiento.',
@@ -145,9 +166,13 @@ export const rooms: Room[] = [
   },
   {
     id: '06',
+    slug: 'programa-para-profesionales',
+    seoTitle: 'Formación en obesidad para profesionales | Diettissima',
+    seoDescription:
+      'Formación continua en medicina metabólica y tratamiento de la obesidad para médicos, endocrinos, nutricionistas y farmacéuticos. 20 horas online, {precio}.',
     title: 'Programa para Profesionales',
     client: 'Profesionales',
-    img: '/images/dr-receta-biomarcadores.png',
+    img: '/images/dr-receta-biomarcadores.webp',
     tagline: 'Formación avanzada en medicina metabólica y tratamiento de la obesidad.',
     description: [
       'Programa de formación continua para médicos, endocrinos, nutricionistas y farmacéuticos que desean incorporar el tratamiento farmacológico de la obesidad a su práctica. Incluye casos clínicos reales, protocolos de tratamiento y manejo de efectos adversos.',

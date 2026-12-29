@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Link } from 'react-router'
 import { useCookieConsent } from '../components/CookieBanner'
+import { EMAIL, enlaceWhatsApp } from '../lib/sitio'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const DIRECCION = encodeURIComponent('Bulevar de El Ejido 231, 04700 El Ejido, Almería')
+const ENLACE: React.CSSProperties = { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' }
 
 export default function LocationSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -59,7 +64,7 @@ export default function LocationSection() {
             {mapsAllowed ? (
               <iframe
                 title="Diettissima"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3202.0!2d-2.8142!3d36.7793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDQ2JzQ1LjUiTiAywrA0OCc1MS4xIlc!5e0!3m2!1ses!2ses!4v1"
+                src={`https://www.google.com/maps?q=${DIRECCION}&z=16&hl=es&output=embed`}
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: 'grayscale(100%) invert(92%) contrast(83%)' }}
@@ -126,7 +131,7 @@ export default function LocationSection() {
                     Configurar cookies
                   </button>
                   <a
-                    href="https://www.google.com/maps/place/36%C2%B046'45.5%22N+2%C2%B048'51.1%22W"
+                    href={`https://www.google.com/maps/search/?api=1&query=${DIRECCION}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -205,9 +210,20 @@ export default function LocationSection() {
               Contacto directo
             </p>
             <p style={{ fontSize: '14px', lineHeight: 2, color: 'rgba(255,255,255,0.75)' }}>
-              ✉️ hola@diettissima.es
+              ✉️{' '}
+              <a href={`mailto:${EMAIL}`} style={ENLACE}>
+                {EMAIL}
+              </a>
               <br />
-              💬 WhatsApp Business
+              💬{' '}
+              <a
+                href={enlaceWhatsApp('Hola, me interesa Diettissima y querría preguntar por una consulta.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={ENLACE}
+              >
+                WhatsApp Business
+              </a>
               <br />
               📞 Teléfono disponible en consulta
             </p>
@@ -215,7 +231,7 @@ export default function LocationSection() {
 
           <div className="loc-animate" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href="https://maps.google.com/?q=Calle+Bulevar+de+El+Ejido+231,+04700+El+Ejido,+Almería"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${DIRECCION}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -232,8 +248,8 @@ export default function LocationSection() {
             >
               Cómo llegar
             </a>
-            <button
-              onClick={() => document.querySelector('#hero')?.scrollIntoView({ behavior: 'smooth' })}
+            <Link
+              to="/#hero"
               style={{
                 fontSize: '13px',
                 fontWeight: 500,
@@ -242,12 +258,13 @@ export default function LocationSection() {
                 backgroundColor: '#ffffff',
                 border: '1px solid #ffffff',
                 padding: '14px 28px',
-                cursor: 'pointer',
                 textTransform: 'uppercase',
+                textDecoration: 'none',
+                display: 'inline-block',
               }}
             >
               Reservar online
-            </button>
+            </Link>
           </div>
         </div>
       </div>

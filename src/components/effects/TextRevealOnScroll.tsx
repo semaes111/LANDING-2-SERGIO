@@ -8,7 +8,7 @@ import { useRef, type CSSProperties } from 'react'
  * Design choices for medical/sober brand:
  * - INLINE behavior (no sticky, no enforced minHeight) — respects existing layouts
  * - Word opacity tied to the natural scroll progress as the element enters viewport
- * - Starts at 0.18 opacity (very light gray, ghostly), ends at 1 (full color)
+ * - Empieza al 55 % (se lee bien desde el principio) y termina al 100 %
  * - useScroll + useTransform for native scroll-linked animation (60fps, no JS frame loops)
  * - Drop-in replacement for a <p> tag — preserves all parent styling
  *
@@ -51,7 +51,8 @@ export default function TextRevealOnScroll({
           progress={scrollYProgress}
           range={[i / words.length, (i + 1) / words.length]}
         >
-          {word}
+          {/* El espacio no ocupa sitio, pero separa las palabras al leer o copiar el texto. */}
+          {word + ' '}
         </Word>
       ))}
     </p>
@@ -67,7 +68,7 @@ function Word({
   progress: MotionValue<number>
   range: [number, number]
 }) {
-  const opacity = useTransform(progress, range, [0.18, 1])
+  const opacity = useTransform(progress, range, [0.55, 1])
   return (
     <motion.span
       style={{

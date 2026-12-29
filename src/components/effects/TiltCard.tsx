@@ -1,4 +1,5 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEnNavegador } from '../../hooks/useEnNavegador'
 
 /**
  * 3D Tilt Card — wrapper that applies a subtle perspective rotation following the cursor.
@@ -69,29 +70,24 @@ export default function TiltCard({
   }
 
   // Detect touch device once at mount — no tilt, just regular hover
-  const isTouchDevice =
-    typeof window !== 'undefined' && 'ontouchstart' in window
-
-  if (isTouchDevice) {
-    return (
-      <div style={style} className={className}>
-        {children}
-      </div>
-    )
-  }
+  const isTouchDevice = useEnNavegador(() => 'ontouchstart' in window, false)
 
   return (
     <div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        ...style,
-        transform: transform || 'perspective(1000px) rotateY(0) rotateX(0) scale(1)',
-        transformStyle: 'preserve-3d',
-        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-        willChange: 'transform',
-      }}
+      onMouseMove={isTouchDevice ? undefined : handleMouseMove}
+      onMouseLeave={isTouchDevice ? undefined : handleMouseLeave}
+      style={
+        isTouchDevice
+          ? style
+          : {
+              ...style,
+              transform: transform || 'perspective(1000px) rotateY(0) rotateX(0) scale(1)',
+              transformStyle: 'preserve-3d',
+              transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+              willChange: 'transform',
+            }
+      }
       className={className}
     >
       {children}

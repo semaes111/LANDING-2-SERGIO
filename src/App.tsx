@@ -1,37 +1,85 @@
-import { useEffect, useRef, useState } from 'react'
-import { Routes, Route } from 'react-router'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import Header from './sections/Header'
-import Hero from './sections/Hero'
-import Philosophy from './sections/Philosophy'
-import Works from './sections/Works'
-import Capabilities from './sections/Capabilities'
-import Spatial from './sections/Spatial'
 import Footer from './sections/Footer'
 import Preloader from './sections/Preloader'
-import RoomDetail from './pages/RoomDetail'
-import AvisoLegal from './pages/AvisoLegal'
-import Privacidad from './pages/Privacidad'
-import Cookies from './pages/Cookies'
-import ComplianceAI from './pages/ComplianceAI'
-import QuienesSomos from './pages/QuienesSomos'
-import Empezar from './pages/Empezar'
-import InformePaciente from './pages/InformePaciente'
-import ProblemSection from './sections/ProblemSection'
-import DoctorSection from './sections/DoctorSection'
-import PricingSection from './sections/PricingSection'
-import TechnologySection from './sections/TechnologySection'
-import BMICalculator from './sections/BMICalculator'
-import LocationSection from './sections/LocationSection'
-import LogosBar from './sections/LogosBar'
-import TechShowcase from './sections/TechShowcase'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import MobileStickyCTA from './components/MobileStickyCTA'
 import CookieBanner from './components/CookieBanner'
 import SmoothScroll from './components/effects/SmoothScroll'
+import { metaDe } from './data/seo'
+import { ponerCabecera } from './lib/cabecera'
+import { PRECIOS_GUARDADOS } from './lib/precios'
 
-function App() {
+const Inicio = lazy(() => import('./pages/Inicio'))
+const Programa = lazy(() => import('./pages/Programa'))
+const Doctor = lazy(() => import('./pages/Doctor'))
+const QuienesSomos = lazy(() => import('./pages/QuienesSomos'))
+const PreguntasFrecuentes = lazy(() => import('./pages/PreguntasFrecuentes'))
+const Empezar = lazy(() => import('./pages/Empezar'))
+const AvisoLegal = lazy(() => import('./pages/AvisoLegal'))
+const Privacidad = lazy(() => import('./pages/Privacidad'))
+const Cookies = lazy(() => import('./pages/Cookies'))
+const ComplianceAI = lazy(() => import('./pages/ComplianceAI'))
+const InformePaciente = lazy(() => import('./pages/InformePaciente'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+type ScrollRef = React.MutableRefObject<{ y: number; speed: number }>
+
+/** Cabecera, contenido y pie. En la portada la cabecera es transparente sobre el vídeo. */
+function Marco({ scrollRef }: { scrollRef: ScrollRef }) {
+  const { pathname } = useLocation()
+  return (
+    <>
+      <Header scrollRef={scrollRef} forceLight={pathname !== '/'} />
+      <main>
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
+/**
+ * Coloca la página al cambiar de dirección: arriba al abrir una nueva, en su sección si lleva ancla (/#works)
+ * y donde estaba al volver atrás. En la primera carga la coloca el navegador.
+ */
+function useDesplazamiento() {
+  const { pathname, hash, key } = useLocation()
+  const tipo = useNavigationType()
+  const posiciones = useRef(new Map<string, number>())
+  const anterior = useRef<string | null>(null)
+
+  useLayoutEffect(() => {
+    const venimosDe = anterior.current
+    anterior.current = pathname
+    if (venimosDe === null) return
+    if (tipo === 'POP') {
+      // Atrás o adelante dentro de la misma página ya lo resuelve el navegador.
+      if (venimosDe !== pathname) window.scrollTo(0, posiciones.current.get(key) ?? 0)
+      return
+    }
+    const seccion = hash ? document.getElementById(hash.slice(1)) : null
+    if (seccion) seccion.scrollIntoView({ behavior: venimosDe === pathname ? 'smooth' : 'auto' })
+    else window.scrollTo(0, 0)
+  }, [pathname, hash, key, tipo])
+
+  useEffect(() => {
+    const guardar = () => posiciones.current.set(key, window.scrollY)
+    window.addEventListener('scroll', guardar, { passive: true })
+    return () => window.removeEventListener('scroll', guardar)
+  }, [key])
+}
+
+export default function App() {
   const scrollRef = useRef({ y: 0, speed: 0 })
-  const [currentRoomId, setCurrentRoomId] = useState<string | null>(null)
+  const { pathname } = useLocation()
+  const [abiertaPorPortada] = useState(pathname === '/')
+
+  useDesplazamiento()
+  useEffect(() => ponerCabecera(metaDe(pathname, PRECIOS_GUARDADOS)), [pathname])
 
   useEffect(() => {
     let rafId: number
@@ -50,68 +98,32 @@ function App() {
     return () => cancelAnimationFrame(rafId)
   }, [])
 
-  const handleSelectRoom = (id: string) => setCurrentRoomId(id)
-  const handleBack = () => {
-    setCurrentRoomId(null)
-    setTimeout(() => {
-      document.querySelector('#works')?.scrollIntoView({ behavior: 'auto' })
-    }, 0)
-  }
-
   return (
     <SmoothScroll>
-      <Routes>
-        <Route path="/aviso-legal" element={<AvisoLegal />} />
-        <Route path="/privacidad" element={<Privacidad />} />
-        <Route path="/cookies" element={<Cookies />} />
-        <Route path="/compliance-ai" element={<ComplianceAI />} />
-        <Route path="/informe/:token" element={<InformePaciente />} />
-        <Route path="/quienes-somos" element={
-          <>
-            <Header scrollRef={scrollRef} forceLight />
-            <QuienesSomos />
-            <Footer />
-          </>
-        } />
-        <Route path="/empezar" element={
-          <>
-            <Header scrollRef={scrollRef} forceLight />
-            <Empezar />
-            <Footer />
-          </>
-        } />
-        <Route path="*" element={
-          <>
-            <Preloader />
-            <Header scrollRef={scrollRef} forceLight={currentRoomId !== null} />
-            {currentRoomId ? (
-              <RoomDetail roomId={currentRoomId} onBack={handleBack} />
-            ) : (
-              <main>
-                <Spatial />
-                <Philosophy />
-                <LogosBar />
-                <ProblemSection />
-                <Works scrollRef={scrollRef} onSelectRoom={handleSelectRoom} />
-                <DoctorSection />
-                <PricingSection />
-                <TechnologySection />
-                <Capabilities />
-                <TechShowcase />
-                <BMICalculator />
-                <Hero />
-                <LocationSection />
-              </main>
-            )}
-            <Footer />
-          </>
-        } />
-      </Routes>
-      <WhatsAppFloat />
+      {abiertaPorPortada && <Preloader />}
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        <Routes>
+          <Route path="/aviso-legal" element={<AvisoLegal />} />
+          <Route path="/privacidad" element={<Privacidad />} />
+          <Route path="/cookies" element={<Cookies />} />
+          <Route path="/compliance-ai" element={<ComplianceAI />} />
+          <Route path="/informe/:token" element={<InformePaciente />} />
+          <Route element={<Marco scrollRef={scrollRef} />}>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/programas/:slug" element={<Programa />} />
+            <Route path="/dr-sergio-martinez-escobar" element={<Doctor />} />
+            <Route path="/quienes-somos" element={<QuienesSomos />} />
+            <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />} />
+            <Route path="/empezar" element={<Empezar />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
+      <aside aria-label="Contacto por WhatsApp">
+        <WhatsAppFloat />
+      </aside>
       <MobileStickyCTA />
       <CookieBanner />
     </SmoothScroll>
   )
 }
-
-export default App

@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { EMAIL, INSTAGRAM, TIKTOK, enlaceWhatsApp } from '../lib/sitio'
 
 export default function Footer() {
   return (
@@ -46,6 +47,7 @@ export default function Footer() {
             <FooterLink to="/#capabilities">Cómo funciona</FooterLink>
             <FooterLink to="/#precios">Precios</FooterLink>
             <FooterLink to="/#calculadora">Calcula tu IMC</FooterLink>
+            <FooterLink to="/preguntas-frecuentes">Preguntas frecuentes</FooterLink>
             <FooterLink to="/#ubicacion">Llegar</FooterLink>
           </ul>
         </div>
@@ -66,7 +68,7 @@ export default function Footer() {
           </p>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <FooterLink to="/quienes-somos">Sobre nosotros</FooterLink>
-            <FooterLink to="/#equipo">Equipo</FooterLink>
+            <FooterLink to="/dr-sergio-martinez-escobar">Dr. Martínez Escobar</FooterLink>
             <FooterLink to="/#ubicacion">Diettissima</FooterLink>
             <FooterLink to="/#hero">Telemedicina</FooterLink>
             <FooterLink to="/#ubicacion">Contacto</FooterLink>
@@ -135,15 +137,14 @@ export default function Footer() {
           >
             Contacto
           </p>
-          <p style={{ fontSize: '14px', color: '#666666', lineHeight: 2 }}>
-            hola@diettissima.es
-            <br />
-            WhatsApp Business
-            <br />
-            Instagram: @noadelgazo
-            <br />
-            TikTok: @noadelgazo
-          </p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <FooterLink to={`mailto:${EMAIL}`}>{EMAIL}</FooterLink>
+            <FooterLink to={enlaceWhatsApp('Hola, me interesa Diettissima. ¿Pueden darme más información?')}>
+              WhatsApp Business
+            </FooterLink>
+            <FooterLink to={INSTAGRAM}>Instagram: @noadelgazo</FooterLink>
+            <FooterLink to={TIKTOK}>TikTok: @noadelgazo</FooterLink>
+          </ul>
         </div>
       </div>
 
@@ -171,7 +172,7 @@ export default function Footer() {
         <p
           style={{
             fontSize: '11px',
-            color: '#888888',
+            color: '#666666',
             lineHeight: 1.6,
             maxWidth: '900px',
           }}
@@ -210,65 +211,36 @@ export default function Footer() {
   )
 }
 
-function FooterLink({ to, children, external }: { to: string; children: React.ReactNode; external?: boolean }) {
-  const isHash = to.startsWith('/#')
-  const handleClick = (e: React.MouseEvent) => {
-    if (isHash) {
-      e.preventDefault()
-      const id = to.replace('/#', '')
-      document.querySelector(`#${id}`)?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+const ENLACE: React.CSSProperties = {
+  fontSize: '14px',
+  color: '#666666',
+  textDecoration: 'none',
+  transition: 'color 0.2s ease',
+  display: 'inline-block',
+}
 
-  // External links open in new tab and bypass react-router
-  if (external) {
-    return (
-      <li>
-        <a
-          href={to}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            fontSize: '14px',
-            color: '#666666',
-            textDecoration: 'none',
-            transition: 'color 0.2s ease',
-            display: 'inline-block',
-          }}
-          onMouseEnter={(e) => {
-            ;(e.target as HTMLElement).style.color = '#000000'
-          }}
-          onMouseLeave={(e) => {
-            ;(e.target as HTMLElement).style.color = '#666666'
-          }}
-        >
-          {children}
-        </a>
-      </li>
-    )
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+  const comun = {
+    style: ENLACE,
+    onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.currentTarget.style.color = '#000000'
+    },
+    onMouseLeave: (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.currentTarget.style.color = '#666666'
+    },
   }
 
   return (
     <li>
-      <Link
-        to={isHash ? '/' : to}
-        onClick={handleClick}
-        style={{
-          fontSize: '14px',
-          color: '#666666',
-          textDecoration: 'none',
-          transition: 'color 0.2s ease',
-          display: 'inline-block',
-        }}
-        onMouseEnter={(e) => {
-          (e.target as HTMLElement).style.color = '#000000'
-        }}
-        onMouseLeave={(e) => {
-          (e.target as HTMLElement).style.color = '#666666'
-        }}
-      >
-        {children}
-      </Link>
+      {to.startsWith('/') ? (
+        <Link to={to} {...comun}>
+          {children}
+        </Link>
+      ) : (
+        <a href={to} {...(to.startsWith('https:') && { target: '_blank', rel: 'noopener noreferrer' })} {...comun}>
+          {children}
+        </a>
+      )}
     </li>
   )
 }

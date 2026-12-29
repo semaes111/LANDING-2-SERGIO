@@ -6,10 +6,13 @@ import { defineConfig } from "vite"
 import { inspectAttr } from 'plugin-inspect-react-code'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, isSsrBuild }) => ({
   plugins: [
-    devServer({ entry: "api/boot.ts", exclude: [/^\/(?!api\/).*$/] }),
-    inspectAttr(), react()],
+    // Solo para desarrollar: servidor de la API y rutas del código en cada elemento.
+    ...(command === "serve" ? [devServer({ entry: "api/boot.ts", exclude: [/^\/(?!api\/).*$/] }), inspectAttr()] : []),
+    react(),
+  ],
+  define: { __ANIO__: new Date().getFullYear() },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -19,12 +22,12 @@ export default defineConfig({
     },
   },
   envDir: path.resolve(__dirname),
-  build: {
-    outDir: path.resolve(__dirname, "dist/public"),
-    emptyOutDir: true,
-  },
+  build: isSsrBuild
+    ? { outDir: path.resolve(__dirname, "dist/servidor"), emptyOutDir: true, copyPublicDir: false }
+    : { outDir: path.resolve(__dirname, "dist/public"), emptyOutDir: true, manifest: true },
+  ssr: { noExternal: true },
   server: {
     port: 3000,
     allowedHosts: true,
   },
-});
+}));

@@ -1,3 +1,35 @@
+# diettissima.es
+
+Web de Diettissima, consulta médica de obesidad en El Ejido (Almería). La rama `fase-3` es la que está publicada en
+Hostinger desde el 29 de diciembre de 2026.
+
+## Cómo se publica
+
+1. `pnpm build:web`. Hace cuatro cosas:
+   - lee los precios vigentes de la tabla `diettissima_products` y los guarda en `src/data/precios.json`;
+   - compila la web;
+   - escribe el HTML completo de cada página, con textos, precios y datos para buscadores (`scripts/generar.mjs`);
+   - crea `robots.txt`, `sitemap.xml`, `404.html` y `.htaccess`.
+2. Se sube el contenido de `dist/public` a `public_html`: primero `assets`, `images`, `videos` y `paginas`; después
+   `.htaccess`, y al final `index.html`.
+
+`publicado/` guarda una copia exacta del JavaScript, CSS y HTML que hay en el servidor.
+
+**Si cambia un precio en la tabla**, la web lo muestra enseguida a quien la abre. El HTML guardado, que es lo que leen
+Google y los asistentes de IA, sigue con el precio anterior hasta que se repiten los pasos 1 y 2.
+
+## Dónde está cada cosa
+
+- `src/data/rooms.ts`: programas, con su dirección, título y descripción para buscadores.
+- `src/data/faq.ts`: preguntas frecuentes. `src/data/doctor.ts`: formación y cargos.
+- `src/data/seo.ts`: título y descripción de las demás páginas.
+- `src/lib/datosEstructurados.ts`: datos schema.org.
+- `src/components/VideoFondo.tsx`: vídeos de fondo, con versión ligera para móvil.
+
+---
+
+Lo que sigue es la documentación de la plantilla original.
+
 # Video Hotel Fullstack Template
 
 A fullstack landing page for a luxury seaside hotel named **LUNAMARE**. Full-viewport video hero, a rooms & residences gallery with per-room detail pages, a services section on a second video, and a split shader / booking-form finale. Fullstack-wired reservation flow, Kimi auth, and a relational database.
