@@ -1,4 +1,29 @@
+import { importe, type Precios } from '../lib/precios'
+import { DOCTOR } from './doctor'
+
 export type Pregunta = { q: string; a: string }
+
+/** Lo primero que se pregunta: precio, dirección, médico y primera visita. Se ven en /preguntas-frecuentes. */
+export function preguntasBasicas(precios: Precios): Pregunta[] {
+  return [
+    {
+      q: '¿Cuánto cuesta la consulta de obesidad en El Ejido?',
+      a: `La primera consulta cuesta ${importe(precios.primera_consulta)} y cada consulta de seguimiento, ${importe(precios.seguimiento)}. Puede ser presencial, en El Ejido, u online.`,
+    },
+    {
+      q: '¿Dónde está la consulta y qué horario tiene?',
+      a: 'En C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería). De lunes a viernes, de 09:00 a 14:00 y de 16:30 a 20:30. Los sábados, de 09:00 a 14:00, solo por telemedicina.',
+    },
+    {
+      q: '¿Quién me atiende?',
+      a: `El Dr. Sergio Martínez Escobar, doctor en Medicina y especialista en Medicina Intensiva. Su número de colegiado es ${DOCTOR.colegiado}, del ${DOCTOR.colegio}.`,
+    },
+    {
+      q: '¿Qué incluye la primera consulta?',
+      a: 'La historia clínica completa, la valoración de tu caso y un plan de tratamiento individual, con un plan de nutrición inicial. Antes rellenas un cuestionario clínico gratuito, que el médico lee antes de verte. Incluye un seguimiento telefónico a los 7 días.',
+    },
+  ]
+}
 
 /** Preguntas sobre precios y consulta. Se ven en la portada y en /preguntas-frecuentes. */
 export const PREGUNTAS_CONSULTA: Pregunta[] = [

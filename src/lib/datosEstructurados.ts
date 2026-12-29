@@ -1,5 +1,5 @@
 import { DOCTOR } from '../data/doctor'
-import { PREGUNTAS_CONSULTA, PREGUNTAS_CUESTIONARIO } from '../data/faq'
+import { PREGUNTAS_CONSULTA, PREGUNTAS_CUESTIONARIO, preguntasBasicas } from '../data/faq'
 import { rooms, type Room } from '../data/rooms'
 import { metaDe, rutaDe } from '../data/seo'
 import type { Precio, Precios } from './precios'
@@ -175,7 +175,7 @@ export function datosDe(ruta: string, precios: Precios): Nodo {
     ...(!LEGALES.includes(ruta) && { lastReviewed: REVISADO, reviewedBy: id('doctor') }),
     ...(principal && { mainEntity: principal }),
     ...(ruta === '/preguntas-frecuentes' && {
-      mainEntity: [...PREGUNTAS_CONSULTA, ...PREGUNTAS_CUESTIONARIO].map(({ q, a }) => ({
+      mainEntity: [...preguntasBasicas(precios), ...PREGUNTAS_CONSULTA, ...PREGUNTAS_CUESTIONARIO].map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },

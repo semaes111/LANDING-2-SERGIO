@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { Link } from 'react-router'
-import { PREGUNTAS_CONSULTA, PREGUNTAS_CUESTIONARIO, type Pregunta } from '../data/faq'
+import { PREGUNTAS_CONSULTA, PREGUNTAS_CUESTIONARIO, preguntasBasicas, type Pregunta } from '../data/faq'
 import LlamadaFinal from '../components/LlamadaFinal'
 import { useAparicion } from '../hooks/useAparicion'
+import { usePrecios } from '../lib/precios'
 
 function Grupo({ titulo, preguntas, enlace }: { titulo: string; preguntas: Pregunta[]; enlace: { a: string; texto: string } }) {
   return (
@@ -52,6 +53,7 @@ function Grupo({ titulo, preguntas, enlace }: { titulo: string; preguntas: Pregu
 export default function PreguntasFrecuentes() {
   const ref = useRef<HTMLDivElement>(null)
   useAparicion(ref, 'faq-fade-up')
+  const { prices } = usePrecios()
 
   return (
     <div ref={ref}>
@@ -75,7 +77,12 @@ export default function PreguntasFrecuentes() {
             Preguntas frecuentes
           </h1>
           <Grupo
-            titulo="Precios y consulta"
+            titulo="Precio, dirección y primera visita"
+            preguntas={preguntasBasicas(prices)}
+            enlace={{ a: '/programas/primera-consulta', texto: 'Ver la primera consulta en detalle' }}
+          />
+          <Grupo
+            titulo="Medicación, pago y consulta online"
             preguntas={PREGUNTAS_CONSULTA}
             enlace={{ a: '/#precios', texto: 'Ver planes y precios' }}
           />

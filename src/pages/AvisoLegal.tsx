@@ -33,7 +33,7 @@ export default function AvisoLegal() {
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>3. Propiedad intelectual</h2>
         <p>
           Todos los contenidos textuales, gráficos, logotipos, iconos, imágenes y software son propiedad
-          de NextHorizont AI SL o de sus licenciantes, y están protegidos por la legislación española
+          de NEXT HORIZONT AI, S.L. o de sus licenciantes, y están protegidos por la legislación española
           e internacional de propiedad intelectual e industrial. Queda prohibida su reproducción,
           distribución, comunicación pública o transformación sin autorización expresa por escrito.
         </p>
@@ -42,7 +42,7 @@ export default function AvisoLegal() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>4. Responsabilidad</h2>
         <p style={{ marginBottom: '16px' }}>
-          NextHorizont AI SL realiza los máximos esfuerzos para garantizar la exactitud y actualización
+          NEXT HORIZONT AI, S.L. realiza los máximos esfuerzos para garantizar la exactitud y actualización
           de la información publicada, pero no puede garantizar la inexistencia de errores técnicos
           o tipográficos.
         </p>
@@ -56,7 +56,7 @@ export default function AvisoLegal() {
       <section style={{ marginBottom: '48px' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, color: '#000000', marginBottom: '16px' }}>5. Enlaces externos</h2>
         <p>
-          Este sitio puede contener enlaces a páginas web de terceros. NextHorizont AI SL no ejerce
+          Este sitio puede contener enlaces a páginas web de terceros. NEXT HORIZONT AI, S.L. no ejerce
           control sobre dichos sitios ni asume responsabilidad alguna sobre sus contenidos o políticas.
         </p>
       </section>
@@ -66,7 +66,7 @@ export default function AvisoLegal() {
         <p>
           Las presentes condiciones se rigen por la legislación española. Para la resolución de
           cualquier controversia que pudiera derivarse del acceso o uso del sitio web, el usuario
-          y NextHorizont AI SL se someten a los juzgados y tribunales de Almería, con renuncia
+          y NEXT HORIZONT AI, S.L. se someten a los juzgados y tribunales de Almería, con renuncia
           expresa a cualquier otro fuero que pudiera corresponderles.
         </p>
       </section>
