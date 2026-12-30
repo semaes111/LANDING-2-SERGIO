@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { rooms } from '../data/rooms'
+import { rutaDe } from '../data/seo'
 import { EMAIL, INSTAGRAM, TIKTOK, enlaceWhatsApp } from '../lib/sitio'
 
 export default function Footer() {
@@ -28,7 +30,7 @@ export default function Footer() {
           paddingBottom: '80px',
         }}
       >
-        {/* Col 1: Programa */}
+        {/* Col 1: Programas. Un enlace por cada programa con página propia */}
         <div>
           <p
             style={{
@@ -40,7 +42,29 @@ export default function Footer() {
               textTransform: 'uppercase',
             }}
           >
-            Programa
+            Programas
+          </p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {rooms.map((room) => {
+              const ruta = rutaDe(room)
+              return ruta && <FooterLink key={room.id} to={ruta}>{room.title}</FooterLink>
+            })}
+          </ul>
+        </div>
+
+        {/* Col 2: Información */}
+        <div>
+          <p
+            style={{
+              fontSize: '12px',
+              fontWeight: 500,
+              letterSpacing: '0.18em',
+              color: '#000000',
+              marginBottom: '20px',
+              textTransform: 'uppercase',
+            }}
+          >
+            Información
           </p>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <FooterLink to="/#works">Tratamiento</FooterLink>
@@ -52,7 +76,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 2: Clínica */}
+        {/* Col 3: Clínica */}
         <div>
           <p
             style={{
@@ -75,7 +99,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 3: Legal */}
+        {/* Col 4: Legal */}
         <div>
           <p
             style={{
@@ -123,7 +147,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 4: Contacto */}
+        {/* Col 5: Contacto */}
         <div>
           <p
             style={{
