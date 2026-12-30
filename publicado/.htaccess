@@ -4,7 +4,8 @@ Options -Indexes
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
-AddType 'text/markdown; charset=UTF-8' .md
+AddType text/markdown .md
+AddCharset UTF-8 .md
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
