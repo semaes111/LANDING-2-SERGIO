@@ -87,6 +87,7 @@ export default function BMICalculator() {
         </div>
 
           <div
+            data-solo-pantalla
             style={{
               border: '1px solid #1a1a1a',
               padding: '40px 32px',

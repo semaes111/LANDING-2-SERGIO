@@ -4,7 +4,7 @@ const ENLACES = [
   { a: '/', texto: 'Ir a la portada' },
   { a: '/#works', texto: 'Ver programas y servicios' },
   { a: '/preguntas-frecuentes', texto: 'Preguntas frecuentes' },
-  { a: '/#ubicacion', texto: 'Dirección y contacto' },
+  { a: '/contacto', texto: 'Dirección y contacto' },
 ]
 
 /** Dirección que no existe. El servidor la envía con el código 404. */

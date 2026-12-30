@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { rooms } from '../data/rooms'
 import AvisoIA from '../components/AvisoIA'
-import { importe, textoPrecio, usePrecios } from '../lib/precios'
+import { importe, usePrecios } from '../lib/precios'
 import { enlaceWhatsApp } from '../lib/sitio'
 import NotFound from './NotFound'
 
@@ -245,7 +245,7 @@ export default function Programa() {
               marginBottom: '12px',
             }}
           >
-            {room.pronto ? 'Disponibilidad' : 'Desde'}
+            {room.pronto ? 'Disponibilidad' : 'Precio'}
           </p>
           <p
             style={{
@@ -257,7 +257,7 @@ export default function Programa() {
               marginBottom: '6px',
             }}
           >
-            {room.pronto ? 'Próximamente' : textoPrecio(prices[room.priceCode])}
+            {room.pronto ? 'Próximamente' : importe(prices[room.priceCode]) || '—'}
           </p>
           <p
             style={{

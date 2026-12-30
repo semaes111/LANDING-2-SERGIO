@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "es.diettissima/consulta",
+  "version": "1.0.0",
+  "title": "Diettissima",
+  "description": "Precios, contacto y dudas frecuentes de una consulta médica de obesidad en El Ejido y online.",
+  "websiteUrl": "https://diettissima.es",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://diettissima.es/mcp",
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ]
+    }
+  ],
+  "protocolVersion": "2026-07-28",
+  "serverInfo": {
+    "name": "diettissima",
+    "title": "Diettissima",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://diettissima.es/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    {
+      "name": "consultar_precios",
+      "title": "Precios de la consulta",
+      "description": "Devuelve los precios de Diettissima, consulta médica de obesidad en El Ejido (Almería) y online: qué incluye cada opción, qué no está incluido y dónde ver más."
+    },
+    {
+      "name": "consultar_contacto",
+      "title": "Dirección, horario y contacto",
+      "description": "Devuelve la dirección, el horario, el WhatsApp y el correo de Diettissima, y el médico que atiende con su número de colegiado."
+    },
+    {
+      "name": "buscar_preguntas",
+      "title": "Preguntas frecuentes",
+      "description": "Busca en las preguntas frecuentes de Diettissima: precio, medicación, pago, garantía, consulta online y cuestionario inicial. Sin texto, las devuelve todas."
+    },
+    {
+      "name": "preparar_cita",
+      "title": "Preparar la petición de cita",
+      "description": "Prepara un enlace de WhatsApp con el mensaje ya escrito para pedir cita. No reserva ni envía nada: la persona abre el enlace, revisa el mensaje y lo envía ella."
+    }
+  ]
+}

@@ -91,7 +91,8 @@ export default function Philosophy() {
                 textTransform: 'uppercase',
               }}
             >
-              {tag}
+              {/* El espacio no ocupa sitio, pero separa las palabras al leer el texto sin estilos. */}
+              {tag + ' '}
             </span>
           ))}
         </div>

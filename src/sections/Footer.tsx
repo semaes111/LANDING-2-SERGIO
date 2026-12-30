@@ -71,7 +71,7 @@ export default function Footer() {
             <FooterLink to="/dr-sergio-martinez-escobar">Dr. Martínez Escobar</FooterLink>
             <FooterLink to="/#ubicacion">Diettissima</FooterLink>
             <FooterLink to="/#hero">Telemedicina</FooterLink>
-            <FooterLink to="/#ubicacion">Contacto</FooterLink>
+            <FooterLink to="/contacto">Contacto</FooterLink>
           </ul>
         </div>
 
@@ -142,7 +142,7 @@ export default function Footer() {
             <FooterLink to={enlaceWhatsApp('Hola, me interesa Diettissima. ¿Pueden darme más información?')}>
               WhatsApp Business
             </FooterLink>
-            <FooterLink to={INSTAGRAM}>Instagram: @noadelgazo</FooterLink>
+            <FooterLink to={INSTAGRAM}>Instagram: @dr.sergiomartinez_nutricion</FooterLink>
             <FooterLink to={TIKTOK}>TikTok: @noadelgazo</FooterLink>
           </ul>
         </div>

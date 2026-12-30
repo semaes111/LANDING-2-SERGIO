@@ -25,6 +25,11 @@ const PAGINAS: Record<string, Ficha> = {
     descripcion:
       'Medicamento, pago, garantía, consulta online y cuestionario clínico: respuestas a las dudas más habituales antes de pedir consulta en Diettissima.',
   },
+  '/contacto': {
+    titulo: 'Contacto y cita: consulta en El Ejido (Almería) | Diettissima',
+    descripcion:
+      'Dirección, horario, WhatsApp y correo de Diettissima, consulta médica de obesidad en Bulevar de El Ejido 231, El Ejido (Almería). También online.',
+  },
   '/empezar': {
     titulo: 'Evaluación gratis: cuestionario de 5 minutos | Diettissima',
     descripcion:

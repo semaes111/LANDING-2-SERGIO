@@ -22,7 +22,7 @@ const navItems: NavItem[] = [
   { label: 'Programas', to: '/#works' },
   { label: 'Libros', href: 'https://libros.diettissima.es/' },
   { label: 'Cómo funciona', to: '/#capabilities' },
-  { label: 'Contacto', to: '/#footer' },
+  { label: 'Contacto', to: '/contacto' },
   { label: 'Sobre nosotros', to: '/quienes-somos' },
 ]
 

@@ -4,10 +4,15 @@ import { prerenderToNodeStream } from 'react-dom/static'
 import { StaticRouter } from 'react-router'
 import App from './App'
 
-export { RUTAS, metaDe } from './data/seo'
-export { PRECIOS_GUARDADOS } from './lib/precios'
+export { RUTAS, metaDe, rutaDe } from './data/seo'
+export { PRECIOS_GUARDADOS, importe } from './lib/precios'
 export { datosDe } from './lib/datosEstructurados'
-export { SITIO } from './lib/sitio'
+export { DIRECCION, EMAIL, HORARIO, INSTAGRAM, SITIO, TIKTOK, WHATSAPP, enlaceWhatsApp } from './lib/sitio'
+export { DOCTOR } from './data/doctor'
+export { PREGUNTAS_CONSULTA, PREGUNTAS_CUESTIONARIO, preguntasBasicas } from './data/faq'
+export { TRANSPARENCIA, puertasDeEntrada, tarifasDeSeguimiento } from './data/puertas'
+export { rooms } from './data/rooms'
+export { default as HERRAMIENTAS } from './data/herramientas.json'
 
 /** HTML de una página, con todo su texto. */
 export async function pintar(ruta: string): Promise<string> {

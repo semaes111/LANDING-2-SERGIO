@@ -70,12 +70,6 @@ export function usePrecios(): { prices: Precios; error: boolean } {
   return { prices, error }
 }
 
-export function textoPrecio(precio: Precio | undefined): string {
-  if (!precio) return '—'
-  const base = `${Number.isInteger(precio.priceEur) ? precio.priceEur.toFixed(0) : precio.priceEur.toFixed(2)}€`
-  return precio.billingPeriod === 'monthly' ? `${base}/mes` : base
-}
-
 /** Precio para frases: «120 €», «99 €/mes». */
 export function importe(precio: Precio | undefined): string {
   if (!precio) return ''

@@ -4,6 +4,7 @@ Options -Indexes
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+AddType 'text/markdown; charset=UTF-8' .md
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -15,11 +16,25 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://diettissima.es/$1 [R=301,L]
   RewriteCond %{THE_REQUEST} \s/index\.html
   RewriteRule ^index\.html$ https://diettissima.es/ [R=301,L]
-  RewriteRule ^((?:quienes-somos|dr-sergio-martinez-escobar|preguntas-frecuentes|empezar|aviso-legal|privacidad|cookies|compliance-ai|programas)(?:/[a-z0-9-]+)?)/$ https://diettissima.es/$1 [R=301,L]
+  RewriteRule ^((?:quienes-somos|dr-sergio-martinez-escobar|preguntas-frecuentes|contacto|empezar|aviso-legal|privacidad|cookies|compliance-ai|programas)(?:/[a-z0-9-]+)?)/$ https://diettissima.es/$1 [R=301,L]
   RewriteRule ^programas$ https://diettissima.es/#works [R=301,NE,L]
 
+  # El asistente de IA que pide Markdown (Accept: text/markdown) lo recibe en la dirección de siempre
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ paginas/index.md [L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(quienes-somos|dr-sergio-martinez-escobar|preguntas-frecuentes|contacto|empezar|aviso-legal|privacidad|cookies|compliance-ai)$ paginas/$1.md [L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^programas/(reset-metabolico-90-dias|primera-consulta|curso-de-nutricion-clinica|control-del-peso-premium|programa-para-profesionales)$ paginas/programa-$1.md [L]
+  # Esa misma versión, con dirección propia: /index.md, /contacto.md
+  RewriteRule ^(index|quienes-somos|dr-sergio-martinez-escobar|preguntas-frecuentes|contacto|empezar|aviso-legal|privacidad|cookies|compliance-ai)\.md$ paginas/$1.md [L]
+  RewriteRule ^programas/(reset-metabolico-90-dias|primera-consulta|curso-de-nutricion-clinica|control-del-peso-premium|programa-para-profesionales)\.md$ paginas/programa-$1.md [L]
+  # Servidor MCP y su ficha
+  RewriteRule ^mcp$ paginas/mcp.php [L]
+  RewriteRule ^(\.well-known/mcp/server-card\.json|mcp/server-card)$ paginas/server-card.json [L]
+
   # Páginas
-  RewriteRule ^(quienes-somos|dr-sergio-martinez-escobar|preguntas-frecuentes|empezar|aviso-legal|privacidad|cookies|compliance-ai)$ paginas/$1.html [L]
+  RewriteRule ^(quienes-somos|dr-sergio-martinez-escobar|preguntas-frecuentes|contacto|empezar|aviso-legal|privacidad|cookies|compliance-ai)$ paginas/$1.html [L]
   RewriteRule ^programas/(reset-metabolico-90-dias|primera-consulta|curso-de-nutricion-clinica|control-del-peso-premium|programa-para-profesionales)$ paginas/programa-$1.html [L]
   # Informe del paciente: lo carga la aplicación con el código de la dirección
   RewriteRule ^informe/[^/]+/?$ paginas/informe.html [L]
@@ -43,8 +58,68 @@ ErrorDocument 404 /404.html
   <FilesMatch "^(hero|spatial)-medical\.mp4$">
     Header set Clear-Site-Data '"cache"'
   </FilesMatch>
-  # Paginas: el navegador pregunta siempre si hay version nueva
+  # Paginas: el navegador pregunta siempre si hay version nueva. HTML y Markdown comparten dirección, según lo que se pida
+  <FilesMatch "\.(html|md)$">
+    Header set Cache-Control "no-cache"
+    Header append Vary Accept
+  </FilesMatch>
+  # Para asistentes de IA: cada página anuncia llms.txt; la portada, además, su versión en Markdown y el servidor MCP
   <FilesMatch "\.html$">
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain"'
+  </FilesMatch>
+  <Files "index.html">
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+  </Files>
+  <FilesMatch "^(llms\.txt|server-card\.json)$|\.md$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  <FilesMatch "^(llms\.txt|robots\.txt|server-card\.json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # La versión en Markdown señala a la página: los buscadores no la cuentan como otra
+  <Files "index.md">
+    Header set Link '<https://diettissima.es/>; rel="canonical"'
+  </Files>
+  <Files "programa-reset-metabolico-90-dias.md">
+    Header set Link '<https://diettissima.es/programas/reset-metabolico-90-dias>; rel="canonical"'
+  </Files>
+  <Files "programa-primera-consulta.md">
+    Header set Link '<https://diettissima.es/programas/primera-consulta>; rel="canonical"'
+  </Files>
+  <Files "programa-curso-de-nutricion-clinica.md">
+    Header set Link '<https://diettissima.es/programas/curso-de-nutricion-clinica>; rel="canonical"'
+  </Files>
+  <Files "programa-control-del-peso-premium.md">
+    Header set Link '<https://diettissima.es/programas/control-del-peso-premium>; rel="canonical"'
+  </Files>
+  <Files "programa-programa-para-profesionales.md">
+    Header set Link '<https://diettissima.es/programas/programa-para-profesionales>; rel="canonical"'
+  </Files>
+  <Files "quienes-somos.md">
+    Header set Link '<https://diettissima.es/quienes-somos>; rel="canonical"'
+  </Files>
+  <Files "dr-sergio-martinez-escobar.md">
+    Header set Link '<https://diettissima.es/dr-sergio-martinez-escobar>; rel="canonical"'
+  </Files>
+  <Files "preguntas-frecuentes.md">
+    Header set Link '<https://diettissima.es/preguntas-frecuentes>; rel="canonical"'
+  </Files>
+  <Files "contacto.md">
+    Header set Link '<https://diettissima.es/contacto>; rel="canonical"'
+  </Files>
+  <Files "empezar.md">
+    Header set Link '<https://diettissima.es/empezar>; rel="canonical"'
+  </Files>
+  <Files "aviso-legal.md">
+    Header set Link '<https://diettissima.es/aviso-legal>; rel="canonical"'
+  </Files>
+  <Files "privacidad.md">
+    Header set Link '<https://diettissima.es/privacidad>; rel="canonical"'
+  </Files>
+  <Files "cookies.md">
+    Header set Link '<https://diettissima.es/cookies>; rel="canonical"'
+  </Files>
+  <Files "compliance-ai.md">
+    Header set Link '<https://diettissima.es/compliance-ai>; rel="canonical"'
+  </Files>
 </IfModule>

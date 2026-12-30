@@ -63,7 +63,7 @@ export default function Hero() {
               maxWidth: '520px',
             }}
           >
-            Reserva tu
+            Reserva tu{' '}
             <br />
             consulta médica
           </h2>

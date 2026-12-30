@@ -1,119 +1,40 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CheckCheck, Stethoscope, Pill, Sparkles, ClipboardCheck, ShieldCheck, Video } from 'lucide-react'
+import { Check } from 'lucide-react'
 import WordsPullUp from '../components/effects/WordsPullUp'
 import TiltCard from '../components/effects/TiltCard'
-import GlareCard from '../components/effects/GlareCard'
-import { Card, CardContent, CardHeader } from '../components/ui/card'
 import { PREGUNTAS_CONSULTA } from '../data/faq'
+import { TRANSPARENCIA, puertasDeEntrada, tarifasDeSeguimiento, type Puerta } from '../data/puertas'
 import { usePrecios } from '../lib/precios'
 
 gsap.registerPlugin(ScrollTrigger)
 
 /**
- * Pricing Section — Diettissima
+ * Precios de la portada: /#precios
  *
- * Visual style adapted from a 21st.dev/shadcn pricing component, but tailored
- * for a sober medical brand:
- *   - Black/white palette (no blue gradients) — matches the rest of the site
- *   - €, not $
- *   - 3 plans (no Monthly/Yearly toggle — irrelevant for a clinic)
- *   - los importes salen de la tabla diettissima_products (ver src/lib/precios.ts)
- *   - secondaryPrice en la tarjeta Seguimiento: plan de mantenimiento mensual
- *   - Programa 90D is the highlighted plan (Glare Card sheen + thick black border + 'Recomendado' badge)
- *   - 3D TiltCard wraps every card (max 6° tilt — subtle medical feel)
- *   - WordsPullUp on the section heading (kept from previous implementation)
- *   - Los precios van como texto normal, para que se lean en el HTML
- *
- * Architectural decisions:
- *   - Uses shadcn's Card from /src/components/ui/card.tsx (already in project).
- *   - Tailwind utility classes drive flex/sizing; inline styles cover colors/typography
- *     to stay consistent with the rest of the site's pattern.
- *   - 'features' array uses {text, icon} pairs with medical icons.
- *   - 'includes' subsection preserved from source pattern (with checkmarks).
+ *   - Tres puertas de entrada, de mayor a menor importe: programa, primera consulta y pre-evaluación gratuita. En el
+ *     móvil se apilan en ese mismo orden.
+ *   - Debajo, a la vista y no en las preguntas: lo que no está incluido y el pago fraccionado.
+ *   - Las tarifas de quien ya es paciente van en un bloque aparte, para no comparar visitas con programas.
+ *   - Textos e importes: src/data/puertas.ts. Van escritos en el HTML, y los botones son enlaces normales.
  */
+const ACENTO = '#0f766e'
+const FONDO_ACENTO = '#e9f5f2'
+const FUENTE = '"Helvetica Neue", sans-serif'
 
-type Feature = { text: string; icon: React.ReactNode }
-type Plan = {
-  name: string
-  description: string
-  priceCode: string
-  period: string
-  secondaryPrice: { priceCode: string; label: string } | null
-  buttonText: string
-  highlighted: boolean
-  features: Feature[]
-  includes: string[]
+const ANTETITULO: React.CSSProperties = {
+  fontSize: '11px',
+  fontWeight: 500,
+  letterSpacing: '0.24em',
+  color: 'rgba(0,0,0,0.6)',
+  textTransform: 'uppercase',
 }
-
-const plans: Plan[] = [
-  {
-    name: 'Primera consulta',
-    description: 'Para quienes empiezan: evaluación clínica completa y plan personalizado.',
-    priceCode: 'primera_consulta',
-    period: 'primera visita',
-    secondaryPrice: null,
-    buttonText: 'Reservar',
-    highlighted: false,
-    features: [
-      { text: 'Pre-evaluación con IA (gratuita)', icon: <Sparkles size={18} /> },
-      { text: 'Consulta médica con Dr. Martínez Escobar', icon: <Stethoscope size={18} /> },
-      { text: 'Plan individualizado y receta si está indicada', icon: <Pill size={18} /> },
-    ],
-    includes: [
-      'Incluye:',
-      'WhatsApp directo para preguntas',
-      'Modalidad presencial u online',
-      'Sin permanencia',
-    ],
-  },
-  {
-    name: 'Seguimiento',
-    description: 'Para pacientes en tratamiento: revisión clínica y ajuste del plan.',
-    priceCode: 'seguimiento',
-    period: 'visita seguimiento',
-    secondaryPrice: { priceCode: 'mantenimiento_mensual', label: 'plan de mantenimiento mensual' },
-    buttonText: 'Reservar',
-    highlighted: false,
-    features: [
-      { text: 'Revisión clínica con el Dr.', icon: <ClipboardCheck size={18} /> },
-      { text: 'Ajuste del tratamiento y revisión de la tolerancia', icon: <Pill size={18} /> },
-      { text: 'Renovación de prescripción incluida', icon: <ShieldCheck size={18} /> },
-    ],
-    includes: [
-      'Incluye:',
-      'WhatsApp directo para preguntas',
-      'Telemedicina disponible',
-      'Cancelación gratuita 24h antes',
-    ],
-  },
-  {
-    name: 'Reset Metabólico 90 días',
-    description: 'El programa completo: acompañamiento médico durante 90 días.',
-    priceCode: 'reset_metabolico_90',
-    period: 'pago único',
-    secondaryPrice: null,
-    buttonText: 'Inscribirme',
-    highlighted: true,
-    features: [
-      { text: '1 primera consulta + 4 seguimientos', icon: <Stethoscope size={18} /> },
-      { text: 'App de seguimiento con recordatorios', icon: <ClipboardCheck size={18} /> },
-      { text: 'Sesiones en directo con el equipo médico', icon: <Video size={18} /> },
-    ],
-    includes: [
-      'Todo lo anterior, más:',
-      'Comunidad privada premium',
-      'WhatsApp directo prioritario',
-      'Curso digital (próximamente)',
-      'Garantía 30 días',
-    ],
-  },
-]
 
 export default function PricingSection() {
   const sectionRef = useRef<HTMLElement>(null)
+  const { prices } = usePrecios()
 
   useEffect(() => {
     const section = sectionRef.current
@@ -147,84 +68,81 @@ export default function PricingSection() {
       }}
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: '72px' }}>
-          <p
-            style={{
-              fontSize: '11px',
-              fontWeight: 500,
-              letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.6)',
-              textTransform: 'uppercase',
-              marginBottom: '18px',
-            }}
-          >
-            Puertas de entrada
-          </p>
+        <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+          <p style={{ ...ANTETITULO, marginBottom: '18px' }}>Puertas de entrada</p>
           <WordsPullUp
-            text="Elige tu punto de partida"
+            text="Consigue 90 días de acompañamiento médico continuo"
             as="h2"
             style={{
               fontSize: 'clamp(32px, 4.5vw, 56px)',
               fontWeight: 400,
               letterSpacing: '-0.03em',
-              lineHeight: 1.05,
+              lineHeight: 1.08,
               color: '#000000',
-              margin: 0,
+              margin: '0 auto',
+              maxWidth: '900px',
             }}
           />
-          <p
-            style={{
-              fontSize: '15px',
-              lineHeight: 1.6,
-              color: '#666666',
-              marginTop: '20px',
-              maxWidth: '600px',
-              marginLeft: 'auto',
-              marginRight: 'auto',
-            }}
-          >
-            Elige cómo empezar. Todos los planes incluyen acceso directo al equipo médico.
+          <p style={{ fontSize: '16px', lineHeight: 1.6, color: '#555555', margin: '20px auto 0', maxWidth: '600px' }}>
+            Elige cómo empezar. Atención clínica sin culpa, presencial u online.
           </p>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-            gap: '24px',
-            alignItems: 'stretch',
-          }}
-        >
-          {plans.map((plan) => (
-            <div key={plan.name} className="pricing-card-anim" style={{ display: 'flex' }}>
+        <div className="grid gap-6 lg:grid-cols-3 max-lg:mx-auto max-lg:max-w-[560px]">
+          {puertasDeEntrada(prices).map((puerta) => (
+            <div key={puerta.titulo} className="pricing-card-anim" style={{ display: 'flex' }}>
               <TiltCard maxTilt={6} scaleOnHover={1.015} style={{ width: '100%', display: 'flex' }}>
-                {plan.highlighted ? (
-                  <GlareCard style={{ width: '100%', borderRadius: '16px' }}>
-                    <PricingCardContent plan={plan} />
-                  </GlareCard>
-                ) : (
-                  <PricingCardContent plan={plan} />
-                )}
+                <Tarjeta puerta={puerta} />
               </TiltCard>
             </div>
           ))}
         </div>
 
-        {/* FAQ */}
+        <p
+          style={{
+            position: 'relative', // por encima de la sombra de la tarjeta destacada
+            marginTop: '24px',
+            padding: '20px 24px',
+            border: '1px solid #d4d4d8',
+            borderRadius: '12px',
+            backgroundColor: '#ffffff',
+            fontSize: '14px',
+            lineHeight: 1.65,
+            color: '#444444',
+          }}
+        >
+          <strong style={{ fontWeight: 600, color: '#0a0a0a' }}>Transparencia antes de reservar:</strong> {TRANSPARENCIA}
+        </p>
+
+        <div
+          className="grid items-center gap-x-10 gap-y-5 md:grid-cols-[1fr_2fr]"
+          style={{
+            marginTop: '56px',
+            padding: '28px 32px',
+            border: '1px solid #d4d4d8',
+            borderLeft: '4px solid #52525b',
+            borderRadius: '12px',
+            backgroundColor: '#ffffff',
+          }}
+        >
+          <h3 style={{ fontSize: '20px', fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.25, color: '#0a0a0a', margin: 0 }}>
+            Para pacientes ya en seguimiento
+          </h3>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '14px' }}>
+            {tarifasDeSeguimiento(prices).map(({ nombre, precio, detalle }) => (
+              <li key={nombre} style={{ fontSize: '14px', lineHeight: 1.6, color: '#555555' }}>
+                <strong style={{ fontWeight: 600, color: '#0a0a0a' }}>
+                  {nombre}: {precio}
+                </strong>{' '}
+                ({detalle}).
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Preguntas frecuentes */}
         <div style={{ marginTop: '88px', maxWidth: '800px', marginLeft: 'auto', marginRight: 'auto' }}>
-          <p
-            style={{
-              fontSize: '11px',
-              fontWeight: 500,
-              letterSpacing: '0.24em',
-              color: 'rgba(0,0,0,0.6)',
-              textTransform: 'uppercase',
-              marginBottom: '28px',
-              textAlign: 'center',
-            }}
-          >
-            Preguntas frecuentes
-          </p>
+          <p style={{ ...ANTETITULO, marginBottom: '28px', textAlign: 'center' }}>Preguntas frecuentes</p>
           {PREGUNTAS_CONSULTA.map((p) => (
             <FAQItem key={p.q} {...p} />
           ))}
@@ -242,273 +160,134 @@ export default function PricingSection() {
   )
 }
 
-const CIFRA: React.CSSProperties = { display: 'inline-block', padding: '0.25em 0' }
-
-function PricingCardContent({ plan }: { plan: Plan }) {
-  const isHighlight = plan.highlighted
-  const { prices } = usePrecios()
-  const precio = prices[plan.priceCode]?.priceEur ?? '—'
-  const precioSecundario = plan.secondaryPrice ? prices[plan.secondaryPrice.priceCode]?.priceEur ?? '—' : null
-  const navigate = useNavigate()
+function Tarjeta({ puerta }: { puerta: Puerta }) {
+  const { destacada } = puerta
 
   return (
-    <Card
-      className="relative w-full h-full flex flex-col"
+    <div
       style={{
-        backgroundColor: isHighlight ? '#0a0a0a' : '#ffffff',
-        borderColor: isHighlight ? '#0a0a0a' : '#e5e5e5',
-        borderWidth: isHighlight ? '2px' : '1px',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
+        backgroundColor: destacada ? FONDO_ACENTO : '#ffffff',
+        border: destacada ? `2px solid ${ACENTO}` : '1px solid #d4d4d8',
         borderRadius: '16px',
-        boxShadow: isHighlight
-          ? '0 20px 50px rgba(0,0,0,0.18)'
-          : '0 4px 12px rgba(0,0,0,0.04)',
+        boxShadow: destacada ? '0 20px 44px rgba(15,118,110,0.18)' : '0 4px 12px rgba(0,0,0,0.04)',
       }}
     >
-      <CardHeader className="text-left" style={{ padding: '32px 28px 12px' }}>
-        <div className="flex items-start justify-between" style={{ gap: '12px' }}>
-          <h3
-            style={{
-              fontSize: 'clamp(22px, 2.4vw, 28px)',
-              fontWeight: 500,
-              letterSpacing: '-0.02em',
-              lineHeight: 1.1,
-              color: isHighlight ? '#ffffff' : '#0a0a0a',
-              margin: 0,
-            }}
-          >
-            {plan.name}
-          </h3>
-          {isHighlight && (
-            <span
-              style={{
-                fontSize: '10px',
-                fontWeight: 500,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                color: '#0a0a0a',
-                backgroundColor: '#ffffff',
-                padding: '6px 12px',
-                borderRadius: '999px',
-                whiteSpace: 'nowrap',
-                flexShrink: 0,
-              }}
-            >
-              Recomendado
-            </span>
-          )}
-        </div>
-        <p
+      <p
+        style={{
+          margin: 0,
+          padding: '11px 16px',
+          textAlign: 'center',
+          fontSize: '11px',
+          fontWeight: 600,
+          letterSpacing: '0.16em',
+          textTransform: 'uppercase',
+          color: destacada ? '#ffffff' : '#3f3f46',
+          backgroundColor: destacada ? ACENTO : '#ececee',
+        }}
+      >
+        {puerta.etiqueta}
+      </p>
+
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '30px 26px 26px' }}>
+        <h3
           style={{
-            fontSize: '13px',
-            lineHeight: 1.5,
-            color: isHighlight ? 'rgba(255,255,255,0.7)' : '#666666',
-            margin: '12px 0 22px',
+            fontSize: 'clamp(21px, 2vw, 25px)',
+            fontWeight: 500,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.15,
+            textAlign: 'center',
+            color: '#0a0a0a',
+            margin: 0,
           }}
         >
-          {plan.description}
-        </p>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+          {puerta.titulo}
+        </h3>
+        <p style={{ margin: '14px 0 0', textAlign: 'center', color: '#555555', fontSize: '14px' }}>
           <span
             style={{
-              fontSize: 'clamp(40px, 5vw, 56px)',
+              fontSize: 'clamp(44px, 5vw, 56px)',
               fontWeight: 500,
               letterSpacing: '-0.04em',
-              lineHeight: 1,
-              color: isHighlight ? '#ffffff' : '#0a0a0a',
-              display: 'inline-flex',
-              alignItems: 'baseline',
+              lineHeight: 1.1,
+              color: '#0a0a0a',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span style={CIFRA}>{precio}</span>
-            <span style={{ marginLeft: '2px' }}>€</span>
-          </span>
-          <span
-            style={{
-              fontSize: '13px',
-              color: isHighlight ? 'rgba(255,255,255,0.6)' : '#666666',
-            }}
-          >
-            / {plan.period}
-          </span>
-        </div>
-        {plan.secondaryPrice && (
-          <div
-            style={{
-              marginTop: '20px',
-              paddingTop: '16px',
-              borderTop: isHighlight
-                ? '1px solid rgba(255,255,255,0.18)'
-                : '1px solid #e5e5e5',
-              display: 'flex',
-              alignItems: 'baseline',
-              gap: '10px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <span
-              style={{
-                fontSize: 'clamp(20px, 2vw, 26px)',
-                fontWeight: 500,
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
-                color: isHighlight ? '#ffffff' : '#0a0a0a',
-                display: 'inline-flex',
-                alignItems: 'baseline',
-              }}
-            >
-              <span style={CIFRA}>{precioSecundario}</span>
-              <span style={{ marginLeft: '2px' }}>€/mes</span>
-            </span>
-            <span
-              style={{
-                fontSize: '12px',
-                lineHeight: 1.4,
-                color: isHighlight ? 'rgba(255,255,255,0.7)' : '#666666',
-              }}
-            >
-              {plan.secondaryPrice.label}
-            </span>
-          </div>
-        )}
-      </CardHeader>
+            {puerta.precio}
+          </span>{' '}
+          <span style={{ marginLeft: '4px' }}>{puerta.unidad}</span>
+        </p>
+        <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: '14px', lineHeight: 1.6, color: '#444444' }}>
+          {puerta.subtitulo}
+        </p>
 
-      <CardContent className="flex-1 flex flex-col" style={{ padding: '12px 28px 28px' }}>
-        <button
-          onClick={() => navigate('/#hero')}
-          style={{
-            width: '100%',
-            padding: '14px 24px',
-            fontSize: '14px',
-            fontWeight: 500,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            color: isHighlight ? '#0a0a0a' : '#ffffff',
-            backgroundColor: isHighlight ? '#ffffff' : '#0a0a0a',
-            border: 'none',
-            borderRadius: '10px',
-            cursor: 'pointer',
-            transition: 'transform 0.18s ease, box-shadow 0.18s ease',
-            fontFamily: '"Helvetica Neue", sans-serif',
-            marginBottom: '24px',
-            boxShadow: isHighlight ? '0 4px 14px rgba(255,255,255,0.18)' : '0 4px 14px rgba(0,0,0,0.18)',
-          }}
-          onMouseEnter={(e) => {
-            ;(e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-1px)'
-          }}
-          onMouseLeave={(e) => {
-            ;(e.currentTarget as HTMLButtonElement).style.transform = 'translateY(0)'
-          }}
-        >
-          {plan.buttonText}
-        </button>
-
-        <ul
-          style={{
-            listStyle: 'none',
-            padding: 0,
-            margin: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-          }}
-        >
-          {plan.features.map((f, i) => (
-            <li
-              key={i}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '12px',
-                fontSize: '13.5px',
-                lineHeight: 1.5,
-                color: isHighlight ? 'rgba(255,255,255,0.85)' : '#333333',
-              }}
-            >
-              <span
-                style={{
-                  flexShrink: 0,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: isHighlight ? 'rgba(255,255,255,0.85)' : '#0a0a0a',
-                  paddingTop: '2px',
-                }}
-              >
-                {f.icon}
-              </span>
-              <span>{f.text}</span>
+        <ul style={{ listStyle: 'none', padding: 0, margin: '24px 0 26px', display: 'grid', gap: '12px' }}>
+          {puerta.lista.map((punto) => (
+            <li key={punto} style={{ display: 'flex', gap: '10px', fontSize: '14px', lineHeight: 1.5, color: '#27272a' }}>
+              <Check size={17} strokeWidth={2.4} color={ACENTO} aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
+              {punto}
             </li>
           ))}
         </ul>
 
-        <div
-          style={{
-            marginTop: '28px',
-            paddingTop: '20px',
-            borderTop: isHighlight
-              ? '1px solid rgba(255,255,255,0.18)'
-              : '1px solid #e5e5e5',
-          }}
-        >
-          <h4
+        {/* Los botones quedan a la misma altura en las tres tarjetas. */}
+        <div style={{ marginTop: 'auto' }}>
+          <Boton puerta={puerta} />
+          <p
+            className="lg:min-h-[3em]"
             style={{
-              fontSize: '13px',
-              fontWeight: 500,
-              color: isHighlight ? '#ffffff' : '#0a0a0a',
-              margin: '0 0 14px',
+              margin: '14px 0 0',
+              textAlign: 'center',
+              fontSize: '12.5px',
+              lineHeight: 1.5,
+              color: '#52525b',
             }}
           >
-            {plan.includes[0]}
-          </h4>
-          <ul
-            style={{
-              listStyle: 'none',
-              padding: 0,
-              margin: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '10px',
-            }}
-          >
-            {plan.includes.slice(1).map((item, i) => (
-              <li
-                key={i}
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  fontSize: '13px',
-                  lineHeight: 1.5,
-                  color: isHighlight ? 'rgba(255,255,255,0.75)' : '#555555',
-                }}
-              >
-                <span
-                  style={{
-                    flexShrink: 0,
-                    display: 'inline-flex',
-                    width: '20px',
-                    height: '20px',
-                    borderRadius: '50%',
-                    border: isHighlight ? '1px solid rgba(255,255,255,0.4)' : '1px solid #0a0a0a',
-                    backgroundColor: isHighlight ? 'rgba(255,255,255,0.08)' : '#f4f4f5',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginTop: '1px',
-                  }}
-                >
-                  <CheckCheck
-                    size={12}
-                    color={isHighlight ? '#ffffff' : '#0a0a0a'}
-                    strokeWidth={2.4}
-                  />
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+            {puerta.pie}
+          </p>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
+  )
+}
+
+function Boton({ puerta: { boton, destino, destacada } }: { puerta: Puerta }) {
+  const [encima, setEncima] = useState(false)
+  const solido = destacada || encima
+  const comun = {
+    onMouseEnter: () => setEncima(true),
+    onMouseLeave: () => setEncima(false),
+    style: {
+      display: 'block',
+      padding: '15px 20px',
+      textAlign: 'center',
+      fontSize: '14px',
+      fontWeight: 500,
+      letterSpacing: '0.02em',
+      textDecoration: 'none',
+      color: solido ? '#ffffff' : '#0a0a0a',
+      backgroundColor: solido ? '#0a0a0a' : 'transparent',
+      border: '1.5px solid #0a0a0a',
+      borderRadius: '10px',
+      boxShadow: destacada ? '0 4px 14px rgba(0,0,0,0.18)' : 'none',
+      transition: 'background-color 0.18s ease, color 0.18s ease, transform 0.18s ease',
+      transform: encima ? 'translateY(-1px)' : 'none',
+      fontFamily: FUENTE,
+    } satisfies React.CSSProperties,
+  }
+
+  return destino.startsWith('/') ? (
+    <Link to={destino} {...comun}>
+      {boton}
+    </Link>
+  ) : (
+    <a href={destino} target="_blank" rel="noopener noreferrer" {...comun}>
+      {boton}
+    </a>
   )
 }
 

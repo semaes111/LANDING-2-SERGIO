@@ -26,6 +26,7 @@ const Doctor = lazy(PRINCIPALES.Doctor)
 const QuienesSomos = lazy(PRINCIPALES.QuienesSomos)
 const PreguntasFrecuentes = lazy(PRINCIPALES.PreguntasFrecuentes)
 const Empezar = lazy(PRINCIPALES.Empezar)
+const Contacto = lazy(() => import('./pages/Contacto'))
 const AvisoLegal = lazy(() => import('./pages/AvisoLegal'))
 const Privacidad = lazy(() => import('./pages/Privacidad'))
 const Cookies = lazy(() => import('./pages/Cookies'))
@@ -138,6 +139,7 @@ export default function App() {
             <Route path="/quienes-somos" element={<QuienesSomos />} />
             <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />} />
             <Route path="/empezar" element={<Empezar />} />
+            <Route path="/contacto" element={<Contacto />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

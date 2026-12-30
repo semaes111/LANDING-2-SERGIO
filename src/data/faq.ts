@@ -1,4 +1,5 @@
 import { importe, type Precios } from '../lib/precios'
+import { DIRECCION, HORARIO } from '../lib/sitio'
 import { DOCTOR } from './doctor'
 
 export type Pregunta = { q: string; a: string }
@@ -12,7 +13,7 @@ export function preguntasBasicas(precios: Precios): Pregunta[] {
     },
     {
       q: '¿Dónde está la consulta y qué horario tiene?',
-      a: 'En C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería). De lunes a viernes, de 09:00 a 14:00 y de 16:30 a 20:30. Los sábados, de 09:00 a 14:00, solo por telemedicina.',
+      a: `En ${DIRECCION}. ${HORARIO}`,
     },
     {
       q: '¿Quién me atiende?',

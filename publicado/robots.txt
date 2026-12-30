@@ -1,5 +1,7 @@
 # Buscadores y asistentes de IA pueden leer toda la web.
+# Uso del contenido: sí para buscar (search) y para responder citando la web (ai-input); no para entrenar modelos (ai-train).
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://diettissima.es/sitemap.xml

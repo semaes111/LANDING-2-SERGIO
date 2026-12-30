@@ -2,6 +2,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
+import { registrarHerramientas } from './lib/webmcp'
+
+registrarHerramientas()
 
 const raiz = document.getElementById('root')!
 const app = (

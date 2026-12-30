@@ -1,0 +1,53 @@
+[
+  {
+    "name": "consultar_precios",
+    "title": "Precios de la consulta",
+    "description": "Devuelve los precios de Diettissima, consulta médica de obesidad en El Ejido (Almería) y online: qué incluye cada opción, qué no está incluido y dónde ver más.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true, "openWorldHint": false }
+  },
+  {
+    "name": "consultar_contacto",
+    "title": "Dirección, horario y contacto",
+    "description": "Devuelve la dirección, el horario, el WhatsApp y el correo de Diettissima, y el médico que atiende con su número de colegiado.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "annotations": { "readOnlyHint": true, "openWorldHint": false }
+  },
+  {
+    "name": "buscar_preguntas",
+    "title": "Preguntas frecuentes",
+    "description": "Busca en las preguntas frecuentes de Diettissima: precio, medicación, pago, garantía, consulta online y cuestionario inicial. Sin texto, las devuelve todas.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "texto": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Palabras de la pregunta, por ejemplo «incluye el medicamento». No escribas datos personales ni de salud."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "openWorldHint": false }
+  },
+  {
+    "name": "preparar_cita",
+    "title": "Preparar la petición de cita",
+    "description": "Prepara un enlace de WhatsApp con el mensaje ya escrito para pedir cita. No reserva ni envía nada: la persona abre el enlace, revisa el mensaje y lo envía ella.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "servicio": {
+          "type": "string",
+          "enum": ["reset_90_dias", "primera_consulta", "seguimiento"],
+          "description": "Qué quiere reservar. «seguimiento» es solo para quien ya es paciente."
+        },
+        "modalidad": { "type": "string", "enum": ["presencial", "online"], "description": "Presencial en El Ejido u online." },
+        "franja": { "type": "string", "enum": ["mañana", "tarde"], "description": "Franja que prefiere." }
+      },
+      "required": ["servicio"],
+      "additionalProperties": false
+    },
+    "annotations": { "readOnlyHint": true, "openWorldHint": false }
+  }
+]

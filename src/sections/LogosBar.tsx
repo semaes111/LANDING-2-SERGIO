@@ -74,6 +74,7 @@ export default function LogosBar() {
           {[...logos, ...logos].map((name, i) => (
             <span
               key={`${name}-${i}`}
+              aria-hidden={i >= logos.length || undefined}
               style={{
                 fontSize: 'clamp(14px, 2vw, 20px)',
                 fontWeight: 400,
@@ -91,7 +92,7 @@ export default function LogosBar() {
                 (e.target as HTMLElement).style.opacity = '0.6'
               }}
             >
-              {name}
+              {name + ' '}
             </span>
           ))}
         </div>

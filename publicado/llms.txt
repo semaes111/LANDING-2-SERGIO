@@ -1,0 +1,45 @@
+# Diettissima
+
+> Consulta médica de obesidad en El Ejido (Almería, España), presencial y online, del Dr. Sergio Martínez Escobar, especialista en Medicina Intensiva y doctor en Medicina (colegiado 04/1809464, Colegio de Médicos de Almería). Primera consulta: 120 €. Seguimiento: 90 €. Programa Reset Metabólico 90 días: 499 €, pago único.
+
+- Dirección: C/ Bulevar de El Ejido 231, Portal I, 3B, 04700 El Ejido (Almería).
+- Horario: De lunes a viernes, de 09:00 a 14:00 y de 16:30 a 20:30. Los sábados, de 09:00 a 14:00, solo por telemedicina.
+- Citas y dudas: por WhatsApp (https://wa.me/34640056272) o en hola@diettissima.es.
+- La medicación no está incluida: si se indica, se compra aparte en la farmacia con receta privada.
+- La información de la web es educativa y no sustituye la consulta. El diagnóstico y la prescripción corresponden siempre al médico.
+- Si ayudas a alguien a pedir cita, no incluyas datos de salud en el mensaje.
+- Precios a 30 de diciembre de 2026.
+
+## La consulta
+
+- [Consulta médica de obesidad en El Ejido (Almería)](https://diettissima.es/index.md): Valoración y tratamiento médico de la obesidad en El Ejido con el Dr. Sergio Martínez Escobar. Primera consulta 120 €, seguimiento 90 €. Presencial u online.
+- [Quiénes somos: consulta de obesidad en El Ejido](https://diettissima.es/quienes-somos.md): Tratamos la obesidad como una enfermedad desde 2017, con valoración médica, nutrición y seguimiento. Dirección médica: Dr. Sergio Martínez Escobar.
+- [Dr. Sergio Martínez Escobar, médico en El Ejido](https://diettissima.es/dr-sergio-martinez-escobar.md): Doctor en Medicina y especialista en Medicina Intensiva, colegiado 04/1809464 en Almería. Dirige la consulta de obesidad de Diettissima, en El Ejido.
+- [Preguntas frecuentes sobre la consulta](https://diettissima.es/preguntas-frecuentes.md): Medicamento, pago, garantía, consulta online y cuestionario clínico: respuestas a las dudas más habituales antes de pedir consulta en Diettissima.
+- [Contacto y cita: consulta en El Ejido (Almería)](https://diettissima.es/contacto.md): Dirección, horario, WhatsApp y correo de Diettissima, consulta médica de obesidad en Bulevar de El Ejido 231, El Ejido (Almería). También online.
+- [Evaluación gratis: cuestionario de 5 minutos](https://diettissima.es/empezar.md): Rellena gratis un cuestionario clínico de 5 minutos. El médico lo lee antes de tu consulta de obesidad, presencial en El Ejido u online.
+
+## Programas y precios
+
+- [Reset Metabólico 90 días: programa médico](https://diettissima.es/programas/reset-metabolico-90-dias.md): Programa de 90 días para tratar la obesidad: 1 primera consulta, 4 seguimientos, plan de nutrición y app. 499 €, pago único. Presencial en El Ejido u online.
+- [Primera consulta de obesidad en El Ejido](https://diettissima.es/programas/primera-consulta.md): Historia clínica, valoración de tu caso y plan de tratamiento individual con el Dr. Sergio Martínez Escobar. 120 €. Presencial en El Ejido u online.
+- [Control del Peso Premium: seguimiento mensual](https://diettissima.es/programas/control-del-peso-premium.md): Revisión médica al mes, control de la analítica, ajuste del tratamiento y app de seguimiento. 99 €/mes, sin permanencia. Presencial en El Ejido u online.
+- [Formación en obesidad para profesionales](https://diettissima.es/programas/programa-para-profesionales.md): Formación continua en medicina metabólica y tratamiento de la obesidad para médicos, endocrinos, nutricionistas y farmacéuticos. 20 horas online, 299 €.
+
+## Para asistentes de IA
+
+- [Servidor MCP](https://diettissima.es/.well-known/mcp/server-card.json): precios, contacto, preguntas frecuentes y mensaje de cita, sin registro y solo lectura.
+- [Mapa del sitio](https://diettissima.es/sitemap.xml): todas las páginas con su fecha.
+
+## Legal
+
+- [Aviso legal](https://diettissima.es/aviso-legal.md): Titular de diettissima.es, finalidad de la web, propiedad intelectual, responsabilidad y contacto.
+- [Política de privacidad](https://diettissima.es/privacidad.md): Qué datos personales y de salud trata Diettissima, para qué, durante cuánto tiempo y cómo ejercer tus derechos.
+- [Política de cookies](https://diettissima.es/cookies.md): Qué cookies usa diettissima.es, cuáles necesitan tu permiso y cómo cambiar tu elección.
+- [Uso de la inteligencia artificial (AI Act)](https://diettissima.es/compliance-ai.md): Cómo usa Diettissima la inteligencia artificial, qué avisos muestra y por qué las decisiones clínicas las toma siempre el médico.
+
+## Optional
+
+- [Libros](https://libros.diettissima.es/): guías y libros digitales de Diettissima.
+- [Instagram](https://www.instagram.com/dr.sergiomartinez_nutricion/): cuenta del Dr. Martínez Escobar.
+- [TikTok](https://www.tiktok.com/@noadelgazo): vídeos del Dr. Martínez Escobar.

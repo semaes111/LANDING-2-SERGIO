@@ -49,12 +49,13 @@ export default function LocationSection() {
           alignItems: 'start',
         }}
       >
-        {/* Left: map placeholder with iframe embed */}
-        <div className="loc-animate">
+        {/* Left: map placeholder with iframe embed. data-solo-pantalla: no va en la versión en Markdown */}
+        <div className="loc-animate" data-solo-pantalla>
           <div
             style={{
               width: '100%',
               aspectRatio: '16/10',
+              minHeight: '320px', // en el móvil, para que quepa el aviso del mapa
               backgroundColor: '#1a1a1a',
               position: 'relative',
               overflow: 'hidden',

@@ -33,6 +33,14 @@ const CONSULTAS = [
   { codigo: 'mantenimiento_mensual', nombre: 'Plan de mantenimiento mensual' },
 ]
 
+/** Del importe más bajo al más alto de lo que paga un paciente: «49 € - 499 €». */
+function rangoDePrecios(precios: Precios): string {
+  const importes = ['mantenimiento_mensual', 'seguimiento', 'primera_consulta', 'reset_metabolico_90'].flatMap(
+    (codigo) => precios[codigo]?.priceEur ?? [],
+  )
+  return `${Math.min(...importes)} € - ${Math.max(...importes)} €`
+}
+
 function clinica(precios: Precios): Nodo {
   const programas = rooms
     .filter((room) => room.slug && !room.pronto && precios[room.priceCode])
@@ -40,18 +48,24 @@ function clinica(precios: Precios): Nodo {
       ...oferta(precios[room.priceCode], rutaDe(room) ?? '/'),
       itemOffered: { '@type': 'Service', name: room.title, url: SITIO + rutaDe(room) },
     }))
+  const evaluacion = {
+    ...oferta({ code: 'evaluacion', priceEur: 0, billingPeriod: 'one_time' }, '/empezar'),
+    itemOffered: { '@type': 'Service', name: 'Pre-evaluación con IA (cuestionario inicial)', url: `${SITIO}/empezar` },
+  }
   const consultas = CONSULTAS.filter(({ codigo }) => precios[codigo]).map(({ codigo, nombre }) => ({
     ...oferta(precios[codigo], '/#precios'),
     itemOffered: { '@type': 'Service', name: nombre },
   }))
   return {
-    '@type': 'MedicalClinic',
+    // MedicalClinic ya es un LocalBusiness; se escribe también porque algunos lectores no conocen la jerarquía.
+    '@type': ['MedicalClinic', 'LocalBusiness'],
     ...id('clinica'),
     name: 'Diettissima',
     legalName: 'NEXT HORIZONT AI, S.L.',
     taxID: 'B22793418',
     description: 'Consulta médica de obesidad en El Ejido (Almería), presencial y online.',
     url: `${SITIO}/`,
+    logo: `${SITIO}/apple-touch-icon.png`,
     image: `${SITIO}/images/diettissima-social.png`,
     email: EMAIL,
     contactPoint: {
@@ -74,10 +88,11 @@ function clinica(precios: Precios): Nodo {
       { '@type': 'OpeningHoursSpecification', dayOfWeek: LABORABLES, opens: '09:00', closes: '14:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: LABORABLES, opens: '16:30', closes: '20:30' },
     ],
+    priceRange: rangoDePrecios(precios),
     medicalSpecialty: 'https://schema.org/DietNutrition',
     employee: id('doctor'),
     sameAs: [INSTAGRAM, TIKTOK],
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Programas y servicios', itemListElement: [...programas, ...consultas] },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Programas y servicios', itemListElement: [...programas, ...consultas, evaluacion] },
   }
 }
 
@@ -89,6 +104,7 @@ const doctor: Nodo = {
   jobTitle: 'Director médico',
   description: `Especialista en Medicina Intensiva y doctor en Medicina. Nº de colegiado ${DOCTOR.colegiado}, ${DOCTOR.colegio}.`,
   url: `${SITIO}/dr-sergio-martinez-escobar`,
+  sameAs: [INSTAGRAM, TIKTOK],
   worksFor: id('clinica'),
   identifier: { '@type': 'PropertyValue', propertyID: `Nº de colegiado (${DOCTOR.colegio})`, value: DOCTOR.colegiado },
   memberOf: { '@type': 'Organization', name: DOCTOR.colegio },
@@ -150,6 +166,7 @@ const TIPO_DE_PAGINA: Record<string, string> = {
   '/quienes-somos': 'AboutPage',
   '/dr-sergio-martinez-escobar': 'ProfilePage',
   '/preguntas-frecuentes': 'FAQPage',
+  '/contacto': 'ContactPage',
 }
 
 export function datosDe(ruta: string, precios: Precios): Nodo {
@@ -158,7 +175,7 @@ export function datosDe(ruta: string, precios: Precios): Nodo {
   const room = rooms.find((r) => rutaDe(r) === ruta)
   const principal = room
     ? servicio(room, precios)[0] && { '@id': `${url}#servicio` }
-    : ruta === '/'
+    : ruta === '/' || ruta === '/contacto'
       ? id('clinica')
       : ruta === '/dr-sergio-martinez-escobar'
         ? id('doctor')
