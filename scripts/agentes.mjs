@@ -8,7 +8,6 @@ import {
 } from '../dist/servidor/entry-server.js'
 
 const hoy = new Date()
-const FECHA = hoy.toISOString().slice(0, 10)
 const FECHA_LARGA = hoy.toLocaleDateString('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' })
 const VERSION = '1.0.0'
 
@@ -57,7 +56,7 @@ turndown.addRule('enlaces', {
 /** Dirección de la versión en Markdown: / -> /index.md, /contacto -> /contacto.md */
 export const rutaMarkdown = (ruta) => (ruta === '/' ? '/index.md' : `${ruta}.md`)
 
-export function markdownDe(ruta, html) {
+export function markdownDe(ruta, html, fecha) {
   const { titulo, descripcion } = metaDe(ruta, PRECIOS_GUARDADOS)
   const contenido = turndown
     .turndown(html.match(/<main[\s\S]*<\/main>/)[0])
@@ -69,7 +68,7 @@ title: ${JSON.stringify(titulo)}
 description: ${JSON.stringify(descripcion)}
 canonical: ${SITIO}${ruta}
 lang: es
-date: ${FECHA}
+date: ${fecha}
 ---
 
 ${contenido}

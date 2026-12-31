@@ -3,7 +3,7 @@ title: "Uso de la inteligencia artificial (AI Act) | Diettissima"
 description: "Cómo usa Diettissima la inteligencia artificial, qué avisos muestra y por qué las decisiones clínicas las toma siempre el médico."
 canonical: https://diettissima.es/compliance-ai
 lang: es
-date: 2026-12-30
+date: 2026-12-31
 ---
 
 # Compliance EU AI Act
@@ -30,7 +30,7 @@ De conformidad con el artículo 50 del EU AI Act, informamos expresamente a los 
 -   Cada componente de IA de la plataforma incluye un **aviso visible** que indica: "Sistema educativo y administrativo. No toma decisiones clínicas autónomas."
 -   La pre-evaluación incluye el **aviso**: "Este informe es educativo y no constituye diagnóstico médico."
 -   Los resultados generados por IA están claramente **etiquetados** y son revisados por personal médico antes de cualquier acción clínica.
--   Las imágenes y los vídeos de esta web están creados con inteligencia artificial; los que podrían parecer reales llevan un aviso. El Dr. Sergio Martínez Escobar ha revisado los textos.
+-   Las imágenes y los vídeos de esta web están creados con inteligencia artificial; los que podrían parecer reales llevan un aviso. El pie de cada página dice si el Dr. Sergio Martínez Escobar ha revisado sus textos.
 
 ## 4\. Medidas de mitigación de riesgos
 

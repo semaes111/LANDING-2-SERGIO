@@ -91,20 +91,33 @@ const archivoDe = (ruta) => (ruta === '/' ? 'index.html' : `paginas/${ruta.slice
 /** Su versión en Markdown. / -> paginas/index.md */
 const archivoMarkdown = (ruta) => (ruta === '/' ? 'paginas/index.md' : archivoDe(ruta).replace('.html', '.md'))
 
+// La fecha de una página solo cambia si su texto es distinto del que hay en publicado/: es la que lee Google en el
+// mapa del sitio para saber qué páginas tiene que volver a visitar.
+const hoy = new Date().toISOString().slice(0, 10)
+const LINEA_FECHA = /^date: (.*)$/m
+const fechas = {}
+function fechaDe(ruta, contenido) {
+  const copia = path.resolve(import.meta.dirname, '../publicado', archivoMarkdown(ruta))
+  if (!fs.existsSync(copia)) return hoy
+  const anterior = fs.readFileSync(copia, 'utf8')
+  const fecha = anterior.match(LINEA_FECHA)?.[1] ?? hoy
+  return markdownDe(ruta, contenido, fecha) === anterior ? fecha : hoy
+}
+
 for (const ruta of RUTAS) {
   const contenido = await pintar(ruta)
+  fechas[ruta] = fechaDe(ruta, contenido)
   guardar(archivoDe(ruta), pagina(ruta, contenido))
-  guardar(archivoMarkdown(ruta), markdownDe(ruta, contenido))
+  guardar(archivoMarkdown(ruta), markdownDe(ruta, contenido, fechas[ruta]))
 }
 guardar('404.html', pagina('/404', await pintar('/404')))
 guardar('paginas/informe.html', pagina('/informe/-', ''))
 
-const hoy = new Date().toISOString().slice(0, 10)
 guardar(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${RUTAS.map((ruta) => `  <url><loc>${SITIO}${ruta}</loc><lastmod>${hoy}</lastmod></url>`).join('\n')}
+${RUTAS.map((ruta) => `  <url><loc>${SITIO}${ruta}</loc><lastmod>${fechas[ruta]}</lastmod></url>`).join('\n')}
 </urlset>
 `,
 )

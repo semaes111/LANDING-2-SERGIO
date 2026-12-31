@@ -11,6 +11,7 @@ Hostinger desde el 29 de diciembre de 2026.
    - escribe el HTML completo de cada página, con textos, precios y datos para buscadores (`scripts/generar.mjs`), y su
      versión en Markdown, `llms.txt` y los datos del servidor MCP (`scripts/agentes.mjs`);
    - crea `robots.txt`, `sitemap.xml`, `404.html` y `.htaccess`.
+   - en el mapa del sitio, cada página conserva su fecha mientras su texto sea igual al de `publicado/`.
 2. Se sube el contenido de `dist/public` a `public_html`: primero `assets`, `images`, `videos` y `paginas`; después
    `.htaccess`, y al final `index.html`.
 
@@ -23,9 +24,11 @@ se repiten los pasos 1 y 2.
 ## Dónde está cada cosa
 
 - `src/data/puertas.ts`: textos de la sección de precios. Los importes, también los calculados, salen de la tabla.
-- `src/data/rooms.ts`: programas, con su dirección, título y descripción para buscadores.
+- `src/data/rooms.ts`: programas, con su dirección, lo que incluyen y su título y descripción para buscadores.
+- `src/data/fichas.ts`: apartados, preguntas y fuentes de la página de cada programa.
 - `src/data/faq.ts`: preguntas frecuentes. `src/data/doctor.ts`: formación y cargos.
-- `src/data/seo.ts`: título y descripción de las demás páginas.
+- `src/data/seo.ts`: título y descripción de las demás páginas, y cuáles tienen textos que el médico aún no ha revisado
+  (`sinRevisar`).
 - `src/lib/datosEstructurados.ts`: datos schema.org.
 - `src/components/VideoFondo.tsx`: vídeos de fondo, con versión ligera para móvil.
 

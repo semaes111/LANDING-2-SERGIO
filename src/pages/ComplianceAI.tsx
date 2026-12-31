@@ -60,8 +60,8 @@ export default function ComplianceAI() {
           </li>
           <li>
             Las imágenes y los vídeos de esta web están creados con inteligencia artificial; los que
-            podrían parecer reales llevan un aviso. El Dr. Sergio Martínez Escobar ha revisado los
-            textos.
+            podrían parecer reales llevan un aviso. El pie de cada página dice si el Dr. Sergio
+            Martínez Escobar ha revisado sus textos.
           </li>
         </ul>
       </section>

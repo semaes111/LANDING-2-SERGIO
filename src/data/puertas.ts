@@ -24,10 +24,13 @@ export type Puerta = {
 const DIAS = 90
 const SEGUIMIENTOS = 4
 
+/** Lo que costarían sueltas las consultas del Reset: la primera y los seguimientos. */
+export const costePorSeparado = (precios: Precios): number =>
+  precios.primera_consulta.priceEur + SEGUIMIENTOS * precios.seguimiento.priceEur
+
 export function puertasDeEntrada(vigentes: Precios): Puerta[] {
   const precios = { ...PRECIOS_GUARDADOS, ...vigentes }
   const reset = precios.reset_metabolico_90
-  const porSeparado = precios.primera_consulta.priceEur + SEGUIMIENTOS * precios.seguimiento.priceEur
   const alDia = Math.floor(reset.priceEur / DIAS) + 1
 
   return [
@@ -36,7 +39,7 @@ export function puertasDeEntrada(vigentes: Precios): Puerta[] {
       titulo: 'Reset Metabólico 90 días',
       precio: importe(reset),
       unidad: 'pago único',
-      subtitulo: `Menos de ${alDia} € al día durante ${DIAS} días. Incluye primera consulta y ${SEGUIMIENTOS} seguimientos (${porSeparado} € por separado) + app, sesiones, comunidad y WhatsApp prioritario.`,
+      subtitulo: `Menos de ${alDia} € al día durante ${DIAS} días. Incluye primera consulta y ${SEGUIMIENTOS} seguimientos (${costePorSeparado(precios)} € por separado) + app, sesiones, comunidad y WhatsApp prioritario.`,
       lista: [
         `1 primera consulta + ${SEGUIMIENTOS} seguimientos`,
         'App, sesiones en directo y comunidad',

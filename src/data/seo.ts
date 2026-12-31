@@ -62,6 +62,13 @@ const INFORME: Ficha = { titulo: 'Tu informe | Diettissima', descripcion: 'Infor
 
 export const rutaDe = (room: Room): string | undefined => (room.slug ? `/programas/${room.slug}` : undefined)
 
+/**
+ * Páginas con textos nuevos que el Dr. Martínez Escobar todavía no ha leído (fichas de programas, 31 de diciembre de
+ * 2026): ni el pie ni los datos para buscadores dicen que los ha revisado. Cuando los revise, quitar esto y poner la
+ * fecha nueva en el pie (sections/Footer.tsx) y en REVISADO (lib/datosEstructurados.ts).
+ */
+export const sinRevisar = (ruta: string): boolean => ruta.startsWith('/programas/')
+
 /** Páginas que deben salir en buscadores, en el orden del sitemap. */
 export const RUTAS: string[] = [
   '/',

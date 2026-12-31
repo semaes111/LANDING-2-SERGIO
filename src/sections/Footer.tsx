@@ -1,9 +1,10 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { rooms } from '../data/rooms'
-import { rutaDe } from '../data/seo'
+import { rutaDe, sinRevisar } from '../data/seo'
 import { EMAIL, INSTAGRAM, TIKTOK, enlaceWhatsApp } from '../lib/sitio'
 
 export default function Footer() {
+  const { pathname } = useLocation()
   return (
     <footer
       id="footer"
@@ -190,8 +191,9 @@ export default function Footer() {
             marginBottom: '12px',
           }}
         >
-          Textos revisados por el Dr. Sergio Martínez Escobar, especialista en Medicina Intensiva, el 29 de diciembre de
-          2026. Imágenes y vídeos creados con inteligencia artificial.
+          {sinRevisar(pathname)
+            ? 'Textos, imágenes y vídeos creados con ayuda de inteligencia artificial.'
+            : 'Textos revisados por el Dr. Sergio Martínez Escobar, especialista en Medicina Intensiva, el 29 de diciembre de 2026. Imágenes y vídeos creados con inteligencia artificial.'}
         </p>
         <p
           style={{

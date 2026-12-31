@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { fichaDe } from '../data/fichas'
 import { rooms } from '../data/rooms'
 import AvisoIA from '../components/AvisoIA'
+import DetallePrograma from '../components/DetallePrograma'
 import { importe, usePrecios } from '../lib/precios'
 import { enlaceWhatsApp } from '../lib/sitio'
 import NotFound from './NotFound'
@@ -13,7 +15,7 @@ export default function Programa() {
   const [hovered, setHovered] = useState(false)
   const room = rooms.find((r) => r.slug === slug)
 
-  if (!room) return <NotFound />
+  if (!room?.slug) return <NotFound />
 
   return (
     <div style={{ backgroundColor: '#ffffff', minHeight: '100vh' }}>
@@ -105,20 +107,17 @@ export default function Programa() {
         </div>
       </div>
 
-      {/* Body */}
+      {/* Introducción, precio y detalle. En pantalla ancha, el precio acompaña al lado; si no, va tras la introducción. */}
       <div
+        className="grid items-start gap-y-4 lg:grid-cols-[minmax(0,1fr)_clamp(320px,32vw,440px)] lg:grid-rows-[auto_1fr] lg:gap-y-0"
         style={{
           maxWidth: '1400px',
           margin: '0 auto',
           padding: '80px clamp(24px, 4vw, 60px) 120px',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-          gap: 'clamp(40px, 5vw, 80px)',
-          alignItems: 'flex-start',
+          columnGap: 'clamp(40px, 5vw, 80px)',
         }}
       >
-        {/* Left: description + features */}
-        <div style={{ flex: '2 1 600px', minWidth: 0 }}>
+        <div>
           <p
             style={{
               fontSize: 'clamp(20px, 2.2vw, 30px)',
@@ -167,70 +166,12 @@ export default function Programa() {
               {p}
             </p>
           ))}
-
-          <div
-            style={{
-              marginTop: '64px',
-              paddingTop: '32px',
-              borderTop: '1px solid #1a1a1a',
-            }}
-          >
-            <h2
-              style={{
-                fontSize: '11px',
-                letterSpacing: '0.22em',
-                color: '#000000',
-                textTransform: 'uppercase',
-                marginBottom: '28px',
-              }}
-            >
-              Características del programa
-            </h2>
-            <ul
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: 0,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: '14px 40px',
-              }}
-            >
-              {room.features.map((f) => (
-                <li
-                  key={f}
-                  style={{
-                    fontSize: '15px',
-                    lineHeight: 1.6,
-                    color: '#333333',
-                    paddingLeft: '20px',
-                    position: 'relative',
-                  }}
-                >
-                  <span
-                    style={{
-                      position: 'absolute',
-                      left: 0,
-                      top: '12px',
-                      width: '8px',
-                      height: '1px',
-                      backgroundColor: '#000000',
-                    }}
-                  />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        {/* Right: booking panel */}
         <aside
+          aria-label="Precio y reserva"
+          className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           style={{
-            flex: '1 1 320px',
-            minWidth: 0,
-            position: 'sticky',
-            top: '112px',
             border: '1px solid #000000',
             padding: '32px 28px',
             backgroundColor: '#ffffff',
@@ -297,11 +238,11 @@ export default function Programa() {
               width: '100%',
               fontSize: '13px',
               fontWeight: 500,
-              letterSpacing: '0.16em',
+              letterSpacing: '0.06em',
               color: hovered ? '#ffffff' : '#000000',
               backgroundColor: hovered ? '#000000' : '#ffffff',
               border: '1px solid #000000',
-              padding: '16px 24px',
+              padding: '16px 12px',
               cursor: 'pointer',
               textTransform: 'uppercase',
               transition: 'all 0.25s ease',
@@ -345,6 +286,12 @@ export default function Programa() {
             ← Volver a programas
           </Link>
         </aside>
+
+        <DetallePrograma
+          incluye={room.features}
+          tituloIncluye={room.pronto ? 'Qué incluirá' : 'Qué incluye'}
+          ficha={fichaDe(room.slug, prices)}
+        />
       </div>
     </div>
   )
